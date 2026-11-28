@@ -60,7 +60,11 @@ on push.
 
 ## Linking a figure from a report
 
-A figure caption in a `.docx` can link to its source here instead of a Google Drive folder, e.g.
-`https://github.com/ichisadashioko/SEP490_G45_diagrams/blob/main/report3/diagrams/fig_1_2_3_1_attendance_workflow.py`
-(the script) or the `png` branch address above (the latest image). These links do not go out of date when a
-figure is redrawn.
+The report builds link each figure caption to the figure's `.drawio` file here, on `main`, so the link never goes
+out of date when a figure is redrawn; a figure without one (Report 2) links to its script. `sources.py` finds the
+file of a PNG (`python3 sources.py` lists them all):
+
+- Report 2 (`docs/final/report2_dev/docx/build_pmp_docx.py`) and Report 4 (`docs/final/report4_sdd/docx/ooxml.py`,
+  `Document.figure`): every figure built here.
+- Report 3 (`docs/final/report3_srs/src/srs_edits.py`, edits W): our figures; the team's figures, which have no
+  source here, keep their captions.
