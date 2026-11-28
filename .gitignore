@@ -1,0 +1,8 @@
+*.png
+*.zip
+*.jpg
+__pycache__
+node_modules
+
+dist/
+_page.drawio

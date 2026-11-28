@@ -1,0 +1,193 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="fig_3_1_1_auth_classes" id="fig_3_1_1_auth_classes">
+    <mxGraphModel dx="1285.1" dy="1008.2" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1285.1" pageHeight="1008.2" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="C_ctl" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«controller»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;AuthController&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="20" y="160" width="291.2" height="120.7" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ctl_a" value="- _authService: IAuthService" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_ctl">
+          <mxGeometry y="43.3" width="291.2" height="23.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ctl_o" value="+ Login(LoginRequestDto): IActionResult&lt;br&gt;+ ChangePassword(ChangePasswordRequestDto)&lt;br&gt;+ GetCurrentUser(): IActionResult" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#D79B00;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_ctl">
+          <mxGeometry y="66.6" width="291.2" height="54.1" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ext" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«static»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;ClaimsPrincipalExtensions&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="20" y="330.7" width="240.5" height="120.7" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ext_a" value="" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_ext">
+          <mxGeometry y="43.3" width="240.5" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ext_o" value="+ GetUserId(): int?&lt;br&gt;+ GetRequiredUserId(): int&lt;br&gt;+ GetRoles(): IReadOnlyList&amp;lt;UserRoles&amp;gt;&lt;br&gt;+ HasRole(UserRoles): bool" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#666666;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_ext">
+          <mxGeometry y="51.3" width="240.5" height="69.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_iauth" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«interface»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;IAuthService&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="401.2" y="160" width="363.9" height="120.7" as="geometry" />
+        </mxCell>
+        <mxCell id="C_iauth_a" value="" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_iauth">
+          <mxGeometry y="43.3" width="363.9" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_iauth_o" value="+ LoginAsync(LoginRequestDto)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;: ApiResponse&amp;lt;LoginResponseDto&amp;gt;&lt;br&gt;+ ChangePasswordAsync(userId, ChangePasswordRequestDto)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;: ApiResponse&amp;lt;bool&amp;gt;" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#82B366;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_iauth">
+          <mxGeometry y="51.3" width="363.9" height="69.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_auth" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«service»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;AuthService&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="401.2" y="340.7" width="285.5" height="151.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_auth_a" value="- _unitOfWork: IUnitOfWork&lt;br&gt;- _configuration: IConfiguration" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_auth">
+          <mxGeometry y="43.3" width="285.5" height="38.7" as="geometry" />
+        </mxCell>
+        <mxCell id="C_auth_o" value="+ LoginAsync(LoginRequestDto)&lt;br&gt;+ ChangePasswordAsync(userId, dto)&lt;br&gt;- GenerateJwtToken(User, roles, expiresAt): string&lt;br&gt;- ValidatePasswordPolicy(string): bool" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#82B366;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_auth">
+          <mxGeometry y="82" width="285.5" height="69.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_uow" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«interface»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;IUnitOfWork&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="855.1" y="340.7" width="204.2" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C_uow_a" value="+ Users: IUserRepository" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_uow">
+          <mxGeometry y="43.3" width="204.2" height="23.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_uow_o" value="+ SaveChangesAsync(): Task&amp;lt;int&amp;gt;" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#D6B656;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_uow">
+          <mxGeometry y="66.6" width="204.2" height="23.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_urepo" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«interface»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;IUserRepository&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="855.1" y="490.7" width="263.8" height="105.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_urepo_a" value="" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_urepo">
+          <mxGeometry y="43.3" width="263.8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_urepo_o" value="+ GetByUsernameOrEmailWithRolesAsync(s)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;: User?&lt;br&gt;+ GetByIdWithRolesAsync(id): User?" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#D6B656;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_urepo">
+          <mxGeometry y="51.3" width="263.8" height="54.1" as="geometry" />
+        </mxCell>
+        <mxCell id="C_user" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«entity»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;User&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="855.1" y="656.1" width="195.1" height="166.8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_user_a" value="+ Id: int&lt;br&gt;+ Username: string&lt;br&gt;+ Email: string&lt;br&gt;+ PasswordHash: string (BCrypt)&lt;br&gt;+ FullName: string&lt;br&gt;+ PhoneNumber: string?&lt;br&gt;+ IsActive: bool" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_user">
+          <mxGeometry y="43.3" width="195.1" height="115.5" as="geometry" />
+        </mxCell>
+        <mxCell id="C_user_o" value="" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#6C8EBF;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_user">
+          <mxGeometry y="158.8" width="195.1" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ur" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«entity»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;UserRole&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="855.1" y="882.9" width="150" height="105.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ur_a" value="+ UserId: int&lt;br&gt;+ RoleId: int&lt;br&gt;+ AssignedAt: DateTime" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_ur">
+          <mxGeometry y="43.3" width="150" height="54.1" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ur_o" value="" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#6C8EBF;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_ur">
+          <mxGeometry y="97.4" width="150" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_role" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«entity»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Role&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="1095.1" y="882.9" width="170" height="105.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_role_a" value="+ Id: int&lt;br&gt;+ Name: string&lt;br&gt;+ Description: string?" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_role">
+          <mxGeometry y="43.3" width="170" height="54.1" as="geometry" />
+        </mxCell>
+        <mxCell id="C_role_o" value="" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#6C8EBF;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_role">
+          <mxGeometry y="97.4" width="170" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_enum" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«enumeration»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;UserRoles&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="20" y="501.4" width="170" height="151.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_enum_a" value="Admin = 1&lt;br&gt;SchoolBoard = 2&lt;br&gt;OfficeStaff = 3&lt;br&gt;Teacher = 4&lt;br&gt;ServiceStaff = 5&lt;br&gt;Parent = 6" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_enum">
+          <mxGeometry y="43.3" width="170" height="100.2" as="geometry" />
+        </mxCell>
+        <mxCell id="C_enum_o" value="" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#666666;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_enum">
+          <mxGeometry y="143.4" width="170" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_dto" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«DTO»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;LoginResponseDto&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="401.2" y="552.2" width="280.4" height="120.7" as="geometry" />
+        </mxCell>
+        <mxCell id="C_dto_a" value="+ Token: string (JWT, HS256)&lt;br&gt;+ Username, FullName: string&lt;br&gt;+ Roles: List&amp;lt;string&amp;gt;&lt;br&gt;+ ExpiresAt: DateTime (now + Jwt:ExpiresHours)" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_dto">
+          <mxGeometry y="43.3" width="280.4" height="69.4" as="geometry" />
+        </mxCell>
+        <mxCell id="C_dto_o" value="" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#666666;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_dto">
+          <mxGeometry y="112.7" width="280.4" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="C_req" value="&lt;i&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#555555&quot;&gt;«DTO»&lt;/font&gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;LoginRequestDto&lt;/b&gt;" style="swimlane;html=1;whiteSpace=nowrap;collapsible=0;startSize=43.3;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.3;rounded=0;swimlaneFillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=0;fontSize=14;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="170" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C_req_a" value="+ Username: string&lt;br&gt;+ Password: string" style="text;strokeColor=none;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_req">
+          <mxGeometry y="43.3" width="170" height="38.7" as="geometry" />
+        </mxCell>
+        <mxCell id="C_req_o" value="" style="shape=partialRectangle;top=1;left=0;right=0;bottom=0;strokeColor=#666666;strokeWidth=1;fillColor=none;html=1;whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=9;spacingTop=4;fontSize=12;fontColor=#1F1F1F;" vertex="1" parent="C_req">
+          <mxGeometry y="82" width="170" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" value="«use»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=1.0000;exitY=0.5000;entryX=0.0000;entryY=0.5000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_ctl" target="C_iauth">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.5000;exitY=0.0000;entryX=0.3923;entryY=1.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_auth" target="C_iauth">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E3" value="«use»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.4129;exitY=1.0000;entryX=0.5000;entryY=0.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_ctl" target="C_ext">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.2919;exitY=0.0000;entryX=0.5000;entryY=1.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_ctl" target="C_req">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E5" value="«use»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=1.0000;exitY=0.2971;entryX=0.0000;entryY=0.5000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_auth" target="C_uow">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E6" value="Users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.5000;exitY=1.0000;entryX=0.3872;entryY=0.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;" edge="1" parent="1" source="C_uow" target="C_urepo">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E7" value="returns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.3698;exitY=1.0000;entryX=0.5000;entryY=0.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_urepo" target="C_user">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.5000;exitY=0.0000;entryX=0.3844;entryY=1.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;" edge="1" parent="1" source="C_ur" target="C_user">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E8_a" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" vertex="1" connectable="0" parent="E8">
+          <mxGeometry x="-0.067" relative="1" as="geometry">
+            <mxPoint x="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E8_b" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" vertex="1" connectable="0" parent="E8">
+          <mxGeometry x="0.067" relative="1" as="geometry">
+            <mxPoint x="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=1.0000;exitY=0.5000;entryX=0.0000;entryY=0.5000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;" edge="1" parent="1" source="C_ur" target="C_role">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E9_a" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" vertex="1" connectable="0" parent="E9">
+          <mxGeometry x="-0.378" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E9_b" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;" vertex="1" connectable="0" parent="E9">
+          <mxGeometry x="0.378" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E10" value="«create»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.4910;exitY=1.0000;entryX=0.5000;entryY=0.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_auth" target="C_dto">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.2;exitX=0.3535;exitY=1.0000;entryX=0.5000;entryY=0.0000;fontSize=11;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=8;startArrow=none;" edge="1" parent="1" source="C_ext" target="C_enum">
+          <mxGeometry x="0.000" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

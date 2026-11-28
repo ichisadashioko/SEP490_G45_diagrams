@@ -1,0 +1,2371 @@
+{
+  "source": "code/SAWP.Backend/Infrastructure/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
+  "ef_core_version": "8.0.13",
+  "migrations": [
+    "20261015040111_InitialCreate",
+    "20261019040650_Wf2Attendance",
+    "20261019111535_AddGuardianLinkDetailAndPlacement",
+    "20261020165332_AddLeaveRequestWorkflowAndSession",
+    "20261020181556_AddLunchLockingToServiceDay",
+    "20261021153347_AttendancePerSessionUniqueIndex"
+  ],
+  "tables": [
+    {
+      "entity": "AdministrativeRequest",
+      "table": "AdministrativeRequests",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "RequestNumber",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "RequesterUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "StudentId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "RequestType",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "SubmissionDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ProcessedDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewerUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewerNotes",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "RequestNumber"
+          ],
+          "unique": true,
+          "filter": null
+        },
+        {
+          "columns": [
+            "RequesterUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ReviewerUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "StudentId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "RequesterUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "RequesterUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "ReviewerUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "ReviewerUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        },
+        {
+          "column": "StudentId",
+          "ref_entity": "Student",
+          "ref_table": "Students",
+          "ref_column": "Id",
+          "navigation": "Student",
+          "inverse": "AdministrativeRequests",
+          "cardinality": "many-to-one",
+          "on_delete": "SetNull",
+          "required": false
+        }
+      ]
+    },
+    {
+      "entity": "AttendanceRecord",
+      "table": "AttendanceRecords",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "StudentId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ClassId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "clr": "DateTime",
+          "type": "date",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Session",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Remarks",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "RecordedByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "UpdatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "UpdatedByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CorrectionReason",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "LeaveRequestId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "LeaveRequestId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "RecordedByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "UpdatedByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ClassId",
+            "Date"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "StudentId",
+            "Date",
+            "Session"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "ClassId",
+          "ref_entity": "Class",
+          "ref_table": "Classes",
+          "ref_column": "Id",
+          "navigation": "Class",
+          "inverse": "AttendanceRecords",
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "LeaveRequestId",
+          "ref_entity": "LeaveRequest",
+          "ref_table": "LeaveRequests",
+          "ref_column": "Id",
+          "navigation": "LeaveRequest",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        },
+        {
+          "column": "RecordedByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "RecordedByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "StudentId",
+          "ref_entity": "Student",
+          "ref_table": "Students",
+          "ref_column": "Id",
+          "navigation": "Student",
+          "inverse": "AttendanceRecords",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        },
+        {
+          "column": "UpdatedByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "UpdatedByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        }
+      ]
+    },
+    {
+      "entity": "AuditLog",
+      "table": "AuditLogs",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "UserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Action",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "EntityName",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "EntityId",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": true,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "OldValues",
+          "clr": "string",
+          "type": "nvarchar(max)",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "NewValues",
+          "clr": "string",
+          "type": "nvarchar(max)",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IpAddress",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": true,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "Timestamp",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "UserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "User",
+          "inverse": "AuditLogs",
+          "cardinality": "many-to-one",
+          "on_delete": "SetNull",
+          "required": false
+        }
+      ]
+    },
+    {
+      "entity": "Class",
+      "table": "Classes",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "SchoolYearId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "HomeroomTeacherId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ClassName",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "Grade",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "RoomNumber",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": true,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "Capacity",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "IsPlacementPublished",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "HomeroomTeacherId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "SchoolYearId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "HomeroomTeacherId",
+          "ref_entity": "StaffProfile",
+          "ref_table": "StaffProfiles",
+          "ref_column": "Id",
+          "navigation": "HomeroomTeacher",
+          "inverse": "HomeroomClasses",
+          "cardinality": "many-to-one",
+          "on_delete": "SetNull",
+          "required": false
+        },
+        {
+          "column": "SchoolYearId",
+          "ref_entity": "SchoolYear",
+          "ref_table": "SchoolYears",
+          "ref_column": "Id",
+          "navigation": "SchoolYear",
+          "inverse": "Classes",
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "ClassAssignment",
+      "table": "ClassAssignments",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "ClassId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "StudentId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "AcademicYear",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "StartDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "EndDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "ClassId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "StudentId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "ClassId",
+          "ref_entity": "Class",
+          "ref_table": "Classes",
+          "ref_column": "Id",
+          "navigation": "Class",
+          "inverse": "ClassAssignments",
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "StudentId",
+          "ref_entity": "Student",
+          "ref_table": "Students",
+          "ref_column": "Id",
+          "navigation": "Student",
+          "inverse": "ClassAssignments",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "ClassSchedule",
+      "table": "ClassSchedules",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "ClassId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "SchoolYearId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "DayOfWeek",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Period",
+          "clr": "byte",
+          "type": "tinyint",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Subject",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "TeacherStaffId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "EffectiveFrom",
+          "clr": "DateTime",
+          "type": "date",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "EffectiveTo",
+          "clr": "DateTime",
+          "type": "date",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "SchoolYearId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "TeacherStaffId",
+            "DayOfWeek"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ClassId",
+            "DayOfWeek",
+            "Period",
+            "EffectiveFrom"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "ClassId",
+          "ref_entity": "Class",
+          "ref_table": "Classes",
+          "ref_column": "Id",
+          "navigation": "Class",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "SchoolYearId",
+          "ref_entity": "SchoolYear",
+          "ref_table": "SchoolYears",
+          "ref_column": "Id",
+          "navigation": "SchoolYear",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "TeacherStaffId",
+          "ref_entity": "StaffProfile",
+          "ref_table": "StaffProfiles",
+          "ref_column": "Id",
+          "navigation": "TeacherStaff",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "ClassTransferDetail",
+      "table": "ClassTransferDetails",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "AdministrativeRequestId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "FromClassId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ToClassId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "TransferReason",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": false,
+          "max_length": 500,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "AdministrativeRequestId"
+          ],
+          "unique": true,
+          "filter": null
+        },
+        {
+          "columns": [
+            "FromClassId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ToClassId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "AdministrativeRequestId",
+          "ref_entity": "AdministrativeRequest",
+          "ref_table": "AdministrativeRequests",
+          "ref_column": "Id",
+          "navigation": "AdministrativeRequest",
+          "inverse": "ClassTransferDetail",
+          "cardinality": "one-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        },
+        {
+          "column": "FromClassId",
+          "ref_entity": "Class",
+          "ref_table": "Classes",
+          "ref_column": "Id",
+          "navigation": "FromClass",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "ToClassId",
+          "ref_entity": "Class",
+          "ref_table": "Classes",
+          "ref_column": "Id",
+          "navigation": "ToClass",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "DocumentRequestDetail",
+      "table": "DocumentRequestDetails",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "AdministrativeRequestId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "DocumentType",
+          "clr": "string",
+          "type": "nvarchar(150)",
+          "nullable": false,
+          "max_length": 150,
+          "identity": false
+        },
+        {
+          "name": "NumberOfCopies",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Purpose",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": false,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "IssuedDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "AdministrativeRequestId"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "AdministrativeRequestId",
+          "ref_entity": "AdministrativeRequest",
+          "ref_table": "AdministrativeRequests",
+          "ref_column": "Id",
+          "navigation": "AdministrativeRequest",
+          "inverse": "DocumentRequestDetail",
+          "cardinality": "one-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "Guardian",
+      "table": "Guardians",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "UserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IdentityCardNumber",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "Occupation",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": true,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "Address",
+          "clr": "string",
+          "type": "nvarchar(250)",
+          "nullable": true,
+          "max_length": 250,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "UserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "User",
+          "inverse": "Guardian",
+          "cardinality": "one-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "GuardianLinkDetail",
+      "table": "GuardianLinkDetails",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "AdministrativeRequestId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "StudentCode",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "StudentDateOfBirth",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Relationship",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "GuardianPhone",
+          "clr": "string",
+          "type": "nvarchar(20)",
+          "nullable": true,
+          "max_length": 20,
+          "identity": false
+        },
+        {
+          "name": "GuardianIdentityCard",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": true,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "ProofDocumentUrl",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "AutoVerificationPassed",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "VerificationDetails",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "AdministrativeRequestId"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "AdministrativeRequestId",
+          "ref_entity": "AdministrativeRequest",
+          "ref_table": "AdministrativeRequests",
+          "ref_column": "Id",
+          "navigation": "AdministrativeRequest",
+          "inverse": "GuardianLinkDetail",
+          "cardinality": "one-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "LeaveRequest",
+      "table": "LeaveRequests",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "AdministrativeRequestId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "StartDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "EndDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Session",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "KeepLunchService",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsLunchCancelled",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Reason",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": false,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "DoctorNoteAttachmentUrl",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "AdministrativeRequestId"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "AdministrativeRequestId",
+          "ref_entity": "AdministrativeRequest",
+          "ref_table": "AdministrativeRequests",
+          "ref_column": "Id",
+          "navigation": "AdministrativeRequest",
+          "inverse": "LeaveRequest",
+          "cardinality": "one-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "LunchRegistration",
+      "table": "LunchRegistrations",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "StudentId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "clr": "DateTime",
+          "type": "date",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "MealType",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Remarks",
+          "clr": "string",
+          "type": "nvarchar(250)",
+          "nullable": true,
+          "max_length": 250,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CancellationSource",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CancelledAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CancelledByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CancellationReason",
+          "clr": "string",
+          "type": "nvarchar(300)",
+          "nullable": true,
+          "max_length": 300,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "CancelledByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "StudentId",
+            "Date"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "CancelledByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "CancelledByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        },
+        {
+          "column": "StudentId",
+          "ref_entity": "Student",
+          "ref_table": "Students",
+          "ref_column": "Id",
+          "navigation": "Student",
+          "inverse": "LunchRegistrations",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "LunchServiceDay",
+      "table": "LunchServiceDays",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "Date",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsServing",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CutoffTime",
+          "clr": "TimeSpan",
+          "type": "time",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsLocked",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "LockedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Remarks",
+          "clr": "string",
+          "type": "nvarchar(250)",
+          "nullable": true,
+          "max_length": 250,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [],
+      "fks": []
+    },
+    {
+      "entity": "Notification",
+      "table": "Notifications",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "UserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Title",
+          "clr": "string",
+          "type": "nvarchar(200)",
+          "nullable": false,
+          "max_length": 200,
+          "identity": false
+        },
+        {
+          "name": "Content",
+          "clr": "string",
+          "type": "nvarchar(1000)",
+          "nullable": false,
+          "max_length": 1000,
+          "identity": false
+        },
+        {
+          "name": "IsRead",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "LinkUrl",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "Type",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "ReferenceKey",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": true,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "UserId",
+            "IsRead"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "UserId",
+            "ReferenceKey"
+          ],
+          "unique": true,
+          "filter": "[ReferenceKey] IS NOT NULL"
+        }
+      ],
+      "fks": [
+        {
+          "column": "UserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "User",
+          "inverse": "Notifications",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "Role",
+      "table": "Roles",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "Name",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "Description",
+          "clr": "string",
+          "type": "nvarchar(250)",
+          "nullable": true,
+          "max_length": 250,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [],
+      "fks": []
+    },
+    {
+      "entity": "SchoolCalendarDay",
+      "table": "SchoolCalendarDays",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "SchoolYearId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsSchoolDay",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Note",
+          "clr": "string",
+          "type": "nvarchar(250)",
+          "nullable": true,
+          "max_length": 250,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "SchoolYearId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "SchoolYearId",
+          "ref_entity": "SchoolYear",
+          "ref_table": "SchoolYears",
+          "ref_column": "Id",
+          "navigation": "SchoolYear",
+          "inverse": "CalendarDays",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "SchoolYear",
+      "table": "SchoolYears",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "YearName",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "StartDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "EndDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [],
+      "fks": []
+    },
+    {
+      "entity": "StaffProfile",
+      "table": "StaffProfiles",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "UserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "StaffCode",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "Position",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "Department",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "IsHomeroomTeacher",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "StaffCode"
+          ],
+          "unique": true,
+          "filter": null
+        },
+        {
+          "columns": [
+            "UserId"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "UserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "User",
+          "inverse": "StaffProfile",
+          "cardinality": "one-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "Student",
+      "table": "Students",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "StudentCode",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "FullName",
+          "clr": "string",
+          "type": "nvarchar(150)",
+          "nullable": false,
+          "max_length": 150,
+          "identity": false
+        },
+        {
+          "name": "DateOfBirth",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Gender",
+          "clr": "string",
+          "type": "nvarchar(10)",
+          "nullable": false,
+          "max_length": 10,
+          "identity": false
+        },
+        {
+          "name": "EnrollmentDate",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "clr": "string",
+          "type": "nvarchar(50)",
+          "nullable": false,
+          "max_length": 50,
+          "identity": false
+        },
+        {
+          "name": "AvatarUrl",
+          "clr": "string",
+          "type": "nvarchar(max)",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "StudentCode"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": []
+    },
+    {
+      "entity": "StudentGuardian",
+      "table": "StudentGuardians",
+      "columns": [
+        {
+          "name": "StudentId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "GuardianId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Relationship",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsPrimaryContact",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "StudentId",
+        "GuardianId"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "GuardianId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "GuardianId",
+          "ref_entity": "Guardian",
+          "ref_table": "Guardians",
+          "ref_column": "Id",
+          "navigation": "Guardian",
+          "inverse": "StudentGuardians",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        },
+        {
+          "column": "StudentId",
+          "ref_entity": "Student",
+          "ref_table": "Students",
+          "ref_column": "Id",
+          "navigation": "Student",
+          "inverse": "StudentGuardians",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    },
+    {
+      "entity": "User",
+      "table": "Users",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "Username",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "Email",
+          "clr": "string",
+          "type": "nvarchar(256)",
+          "nullable": false,
+          "max_length": 256,
+          "identity": false
+        },
+        {
+          "name": "PasswordHash",
+          "clr": "string",
+          "type": "nvarchar(max)",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "FullName",
+          "clr": "string",
+          "type": "nvarchar(150)",
+          "nullable": false,
+          "max_length": 150,
+          "identity": false
+        },
+        {
+          "name": "PhoneNumber",
+          "clr": "string",
+          "type": "nvarchar(20)",
+          "nullable": true,
+          "max_length": 20,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "UpdatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "Username"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": []
+    },
+    {
+      "entity": "UserRole",
+      "table": "UserRoles",
+      "columns": [
+        {
+          "name": "UserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "RoleId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "AssignedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "UserId",
+        "RoleId"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "RoleId"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "RoleId",
+          "ref_entity": "Role",
+          "ref_table": "Roles",
+          "ref_column": "Id",
+          "navigation": "Role",
+          "inverse": "UserRoles",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        },
+        {
+          "column": "UserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "User",
+          "inverse": "UserRoles",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "enums": {
+    "AttendanceSession": [
+      {
+        "name": "Morning",
+        "value": 1
+      },
+      {
+        "name": "Afternoon",
+        "value": 2
+      }
+    ],
+    "AttendanceStatus": [
+      {
+        "name": "Present",
+        "value": 1
+      },
+      {
+        "name": "ExcusedAbsence",
+        "value": 2
+      },
+      {
+        "name": "UnexcusedAbsence",
+        "value": 3
+      },
+      {
+        "name": "Late",
+        "value": 4
+      }
+    ],
+    "LeaveSession": [
+      {
+        "name": "Morning",
+        "value": 1
+      },
+      {
+        "name": "Afternoon",
+        "value": 2
+      },
+      {
+        "name": "FullDay",
+        "value": 3
+      }
+    ],
+    "LunchCancellationSource": [
+      {
+        "name": "Parent",
+        "value": 1
+      },
+      {
+        "name": "Leave",
+        "value": 2
+      },
+      {
+        "name": "Attendance",
+        "value": 3
+      },
+      {
+        "name": "Staff",
+        "value": 4
+      }
+    ],
+    "MealType": [
+      {
+        "name": "StandardLunch",
+        "value": 1
+      },
+      {
+        "name": "VegetarianLunch",
+        "value": 2
+      },
+      {
+        "name": "SpecialDiet",
+        "value": 3
+      }
+    ],
+    "RelationshipTypes": [
+      {
+        "name": "Father",
+        "value": 1
+      },
+      {
+        "name": "Mother",
+        "value": 2
+      },
+      {
+        "name": "Guardian",
+        "value": 3
+      },
+      {
+        "name": "Other",
+        "value": 4
+      }
+    ],
+    "RequestStatus": [
+      {
+        "name": "Submitted",
+        "value": 1
+      },
+      {
+        "name": "UnderReview",
+        "value": 2
+      },
+      {
+        "name": "Approved",
+        "value": 3
+      },
+      {
+        "name": "Rejected",
+        "value": 4
+      },
+      {
+        "name": "Cancelled",
+        "value": 5
+      }
+    ],
+    "UserRoles": [
+      {
+        "name": "Admin",
+        "value": 1
+      },
+      {
+        "name": "SchoolBoard",
+        "value": 2
+      },
+      {
+        "name": "OfficeStaff",
+        "value": 3
+      },
+      {
+        "name": "Teacher",
+        "value": 4
+      },
+      {
+        "name": "ServiceStaff",
+        "value": 5
+      },
+      {
+        "name": "Parent",
+        "value": 6
+      }
+    ]
+  }
+}

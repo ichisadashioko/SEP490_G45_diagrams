@@ -1,0 +1,819 @@
+{
+ "note": "TODO: use the Google Drive API to push the files listed in changed_after_upload to the Drive folders (update existing files in place). Remove an entry once its files are uploaded. drive_file_id is null until read from the API (files.list on the folder id).",
+ "drive_root_folder_id": "1dQpZvE4LqNvqqZFTVJa0O_Qfwc295il8",
+ "drive_root_folder_url": "https://drive.google.com/drive/folders/1dQpZvE4LqNvqqZFTVJa0O_Qfwc295il8",
+ "uploaded_on": "2026-11-17",
+ "changed_after_upload": [
+  {
+   "figure": "figure_1.1.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_1_1_2_backend_architecture.drawio",
+    "fig_1_1_2_backend_architecture.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.1.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_1_2_login_seq.drawio",
+    "fig_3_1_2_login_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.1.4",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_1_4_change_password_seq.drawio",
+    "fig_3_1_4_change_password_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.1.5",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_1_5_logout_seq.drawio",
+    "fig_3_1_5_logout_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.2.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_2_2_create_student_seq.drawio",
+    "fig_3_2_2_create_student_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.3.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_3_2_school_year_seq.drawio",
+    "fig_3_3_2_school_year_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.3.3",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_3_3_assign_teacher_seq.drawio",
+    "fig_3_3_3_assign_teacher_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.3.4",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_3_4_assign_students_seq.drawio",
+    "fig_3_3_4_assign_students_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.4.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_4_2_record_attendance_seq.drawio",
+    "fig_3_4_2_record_attendance_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.4.3",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_4_3_edit_attendance_seq.drawio",
+    "fig_3_4_3_edit_attendance_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.4.5",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_4_5_submit_leave_seq.drawio",
+    "fig_3_4_5_submit_leave_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.4.6",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_4_6_review_leave_seq.drawio",
+    "fig_3_4_6_review_leave_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.5.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_5_2_register_lunch_seq.drawio",
+    "fig_3_5_2_register_lunch_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.5.3",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_5_3_meal_count_seq.drawio",
+    "fig_3_5_3_meal_count_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.5.4",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_5_4_adjust_lunch_seq.drawio",
+    "fig_3_5_4_adjust_lunch_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.6.2",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_6_2_submit_request_seq.drawio",
+    "fig_3_6_2_submit_request_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.6.3",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_6_3_review_request_seq.drawio",
+    "fig_3_6_3_review_request_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.6.4",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_6_4_apply_transfer_seq.drawio",
+    "fig_3_6_4_apply_transfer_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_3.7.3",
+   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "files": [
+    "fig_3_7_3_mark_read_seq.drawio",
+    "fig_3_7_3_mark_read_seq.png"
+   ],
+   "changed_on": "2026-11-26"
+  },
+  {
+   "figure": "figure_1.2.2",
+   "reason": "Redrawn as UML packages in the style of the team's front-end package diagram (Figure 1.2.1, live 26/11/2026); folders and files from code main 07c5ad6 (27/11/2026); expanded folders list their files",
+   "files": [
+    "fig_1_2_2_backend_packages.drawio",
+    "fig_1_2_2_backend_packages.png"
+   ],
+   "changed_on": "2026-11-27"
+  }
+ ],
+ "figures": {
+  "figure_1.1": {
+   "local_dir": "drawio/figure_1.1",
+   "drive_folder_id": "1XO1Hfhc8yApccbTa0vPyix94NLu5LURr",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1XO1Hfhc8yApccbTa0vPyix94NLu5LURr",
+   "files": {
+    "fig_1_1_system_architecture.drawio": {
+     "sha256": "5924db4045dd396aff519b1050edc65a83e037f5d920677f22ccfe808e6778ae",
+     "bytes": 20924,
+     "drive_file_id": null
+    },
+    "fig_1_1_system_architecture.png": {
+     "sha256": "953e21c69467ec62d8fb74a284a191aa6df2cf18ec62b2d00110e75da7a88f54",
+     "bytes": 591238,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_1.1.1": {
+   "local_dir": "drawio/figure_1.1.1",
+   "drive_folder_id": "1BhSfYMQV1_DQtQPpf9mDGPE8tPUM8EGZ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1BhSfYMQV1_DQtQPpf9mDGPE8tPUM8EGZ",
+   "files": {
+    "fig_1_1_1_frontend_architecture.drawio": {
+     "sha256": "402fbdea457d5b74664584292879af559c22570f0e115ff003a7aa63966a493f",
+     "bytes": 21104,
+     "drive_file_id": null
+    },
+    "fig_1_1_1_frontend_architecture.png": {
+     "sha256": "2646126833f88b3840ddb53dd4a9479258e39e433809ae561b63299c040f0625",
+     "bytes": 691002,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_1.1.2": {
+   "local_dir": "drawio/figure_1.1.2",
+   "drive_folder_id": "1kiRKs7Ds1ZU_cCFpjDVBOqFvquK2rLi0",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1kiRKs7Ds1ZU_cCFpjDVBOqFvquK2rLi0",
+   "files": {
+    "fig_1_1_2_backend_architecture.drawio": {
+     "sha256": "c4f6dac29b007dc9c4f300033ba91ab7ddf7277a90366a3d7f68e68bcf5871fa",
+     "bytes": 19352,
+     "drive_file_id": null
+    },
+    "fig_1_1_2_backend_architecture.png": {
+     "sha256": "518b6b0e90016e9e6662fbb456268ea748fca10caf90b2d56a106ac13ee5cb5d",
+     "bytes": 832841,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_1.1.3": {
+   "local_dir": "drawio/figure_1.1.3",
+   "drive_folder_id": "1mPuomUkqrVC_O9EZ5H7N9iTQAph3fBg9",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1mPuomUkqrVC_O9EZ5H7N9iTQAph3fBg9",
+   "files": {
+    "fig_1_1_3_clean_architecture.drawio": {
+     "sha256": "6e35d0321d89daf86ea7ec31351bbb1d7ccaf5012b4eb5f131a9fca6aac1acad",
+     "bytes": 17438,
+     "drive_file_id": null
+    },
+    "fig_1_1_3_clean_architecture.png": {
+     "sha256": "5daa54e26b297c8859d5dae1604eded3de5dcf5854e61529ba5facb937c296af",
+     "bytes": 533602,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_1.2.1": {
+   "local_dir": "drawio/figure_1.2.1",
+   "drive_folder_id": "1dq__OP3O00mAzPGlXuahu-LEjwQJjTe4",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1dq__OP3O00mAzPGlXuahu-LEjwQJjTe4",
+   "files": {
+    "fig_1_2_1_frontend_packages.drawio": {
+     "sha256": "432507dcab811e124dcbb668de1e6d9a57ba03b5daa98161fd7b7992eb39b0e3",
+     "bytes": 42427,
+     "drive_file_id": null
+    },
+    "fig_1_2_1_frontend_packages.png": {
+     "sha256": "70cc69ad32ca3bf1e87d48c5434977b62f94bd7563a64f33d94c4e103ca689a1",
+     "bytes": 566052,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_1.2.2": {
+   "local_dir": "drawio/figure_1.2.2",
+   "drive_folder_id": "10i7OCnc7GyfaxgUl-Y0Nms7Y0xnYq_JO",
+   "drive_folder_url": "https://drive.google.com/drive/folders/10i7OCnc7GyfaxgUl-Y0Nms7Y0xnYq_JO",
+   "files": {
+    "fig_1_2_2_backend_packages.drawio": {
+     "sha256": "161a27cb74ccc7727d8d059cfad9f42e2f545ba1d33d1d7e3371e3753ffdc063",
+     "bytes": 28500,
+     "drive_file_id": null
+    },
+    "fig_1_2_2_backend_packages.png": {
+     "sha256": "83db9d513fda713b6616933b99b865c6c5510807048e420042787018657fc977",
+     "bytes": 414984,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_2.1": {
+   "local_dir": "drawio/figure_2.1",
+   "drive_folder_id": "16R9gUVGOkurYXallk8xgME98sbiZwYQH",
+   "drive_folder_url": "https://drive.google.com/drive/folders/16R9gUVGOkurYXallk8xgME98sbiZwYQH",
+   "files": {
+    "fig_2_1_erd.drawio": {
+     "sha256": "36a82611f65374fafacc69529f8db0c46d9b6df70d03968aa247cc987cab9d33",
+     "bytes": 73778,
+     "drive_file_id": null
+    },
+    "fig_2_1_erd.png": {
+     "sha256": "76f36176f27dea270ad3e9824a97a4993c7999a0f8f0ec21d759618ab5965572",
+     "bytes": 1491629,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.1.1": {
+   "local_dir": "drawio/figure_3.1.1",
+   "drive_folder_id": "1Nk6WmNs3mK9nB7v_MyJkXiGwf74vX6nO",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1Nk6WmNs3mK9nB7v_MyJkXiGwf74vX6nO",
+   "files": {
+    "fig_3_1_1_auth_classes.drawio": {
+     "sha256": "906a3d4fe915162b66727cbb903eebfd8eed312bc2a9bc0380f1f598afa2ed72",
+     "bytes": 22134,
+     "drive_file_id": null
+    },
+    "fig_3_1_1_auth_classes.png": {
+     "sha256": "ca94e6e1af02b6e61fda225c9f5c8a6026b2c0923d471398b1a3e0b0d2ca973b",
+     "bytes": 709479,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.1.2": {
+   "local_dir": "drawio/figure_3.1.2",
+   "drive_folder_id": "1hgGqcn4ICaDJKbx2YNB6N9rIf3brpolp",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1hgGqcn4ICaDJKbx2YNB6N9rIf3brpolp",
+   "files": {
+    "fig_3_1_2_login_seq.drawio": {
+     "sha256": "9c41e82050dd97e52fe36b0af08d089ee920aed82c075f6d9b25fb32808ee33c",
+     "bytes": 43801,
+     "drive_file_id": null
+    },
+    "fig_3_1_2_login_seq.png": {
+     "sha256": "82dcb94ed533da2487a61438544f6ce9d090d63b49dc687d51a5260e06c19175",
+     "bytes": 510040,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.1.3": {
+   "local_dir": "drawio/figure_3.1.3",
+   "drive_folder_id": "1nzv2JXTxNpNvDs65S1MgeGJxzntLcGSa",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1nzv2JXTxNpNvDs65S1MgeGJxzntLcGSa",
+   "files": {
+    "fig_3_1_3_authorize_seq.drawio": {
+     "sha256": "c0a14f7502a7902a7b16102f0fd057753e541abd4b5115668e65ba8e11a3990b",
+     "bytes": 52770,
+     "drive_file_id": null
+    },
+    "fig_3_1_3_authorize_seq.png": {
+     "sha256": "b8e4fc00d9a94fc0c0e3585bd547974a137d9375638cbb572f56d3cd41321315",
+     "bytes": 584004,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.1.4": {
+   "local_dir": "drawio/figure_3.1.4",
+   "drive_folder_id": "1MSwW_MoAg-p2s8PII-GthwFOH_7997t-",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1MSwW_MoAg-p2s8PII-GthwFOH_7997t-",
+   "files": {
+    "fig_3_1_4_change_password_seq.drawio": {
+     "sha256": "c48b54201ad6f96939b2f3f7fab2ff718c58ab7be269fc0a8b23dd2b053bddb4",
+     "bytes": 45346,
+     "drive_file_id": null
+    },
+    "fig_3_1_4_change_password_seq.png": {
+     "sha256": "412d913d803a61eda012955f5d1b065847130d5da92d5b65996cc2b5b7440ec0",
+     "bytes": 510179,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.1.5": {
+   "local_dir": "drawio/figure_3.1.5",
+   "drive_folder_id": "1oJCXXOhg8hkGXFXpxfxzPPqCZoJ5_TUE",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1oJCXXOhg8hkGXFXpxfxzPPqCZoJ5_TUE",
+   "files": {
+    "fig_3_1_5_logout_seq.drawio": {
+     "sha256": "fb17b9155d0cd89035846b011e48636f152ae20642e1986cc095e5c1bb83c02d",
+     "bytes": 25267,
+     "drive_file_id": null
+    },
+    "fig_3_1_5_logout_seq.png": {
+     "sha256": "da7c6e3596030d1e0df4932d04497f593b27ac1dff0d651e34bd69eb051e666f",
+     "bytes": 277856,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.2.1": {
+   "local_dir": "drawio/figure_3.2.1",
+   "drive_folder_id": "1Jv6GYe2ASL1ku306UWDv9vkmqVtmzDn4",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1Jv6GYe2ASL1ku306UWDv9vkmqVtmzDn4",
+   "files": {
+    "fig_3_2_1_student_classes.drawio": {
+     "sha256": "d38d3c96bc2a903e877b99b07d25f99f4c08965cce33aafb971be31e9616135d",
+     "bytes": 23543,
+     "drive_file_id": null
+    },
+    "fig_3_2_1_student_classes.png": {
+     "sha256": "f78815837fd2cfb232e95e0ae2a14121ca21aca3e74604290c35da5621d5ac0d",
+     "bytes": 896215,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.2.2": {
+   "local_dir": "drawio/figure_3.2.2",
+   "drive_folder_id": "1nQJo_9nt7s4lRYdiUIshx77kzzzr-9IJ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1nQJo_9nt7s4lRYdiUIshx77kzzzr-9IJ",
+   "files": {
+    "fig_3_2_2_create_student_seq.drawio": {
+     "sha256": "bcd56158b4d3b06fd34626b55b73c2612532f03f223cbbb375c6890c7800432e",
+     "bytes": 49043,
+     "drive_file_id": null
+    },
+    "fig_3_2_2_create_student_seq.png": {
+     "sha256": "31e1a0543b593abac8e8856bbd06f3b01ed6d71891c0269d929c6e1f5a5d3265",
+     "bytes": 539465,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.2.3": {
+   "local_dir": "drawio/figure_3.2.3",
+   "drive_folder_id": "1px0vWn_JRyXe3ypl1hMJ7h3hXS8gO04m",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1px0vWn_JRyXe3ypl1hMJ7h3hXS8gO04m",
+   "files": {
+    "fig_3_2_3_import_students_seq.drawio": {
+     "sha256": "d527a8814018a0240d20e5dec8115ae87eed4397a255a2273cee547f7247e897",
+     "bytes": 55221,
+     "drive_file_id": null
+    },
+    "fig_3_2_3_import_students_seq.png": {
+     "sha256": "885cb6a0f879c7bd74118f3481ac2b06a2c5b136f7319fe11ddc51498bad2051",
+     "bytes": 668195,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.2.4": {
+   "local_dir": "drawio/figure_3.2.4",
+   "drive_folder_id": "1e6PFs736fPkN1dBD063LdKz6kdepJ6cQ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1e6PFs736fPkN1dBD063LdKz6kdepJ6cQ",
+   "files": {
+    "fig_3_2_4_link_guardian_seq.drawio": {
+     "sha256": "ec4790c21f0e6d8252b8c0fbab40038aaa5840c9ec96c140d7c5cbddf0404326",
+     "bytes": 75808,
+     "drive_file_id": null
+    },
+    "fig_3_2_4_link_guardian_seq.png": {
+     "sha256": "d301cb7c07b3b79f0d3f7981d651571debc8d6b6a77506af17e185921b035c6d",
+     "bytes": 899596,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.3.1": {
+   "local_dir": "drawio/figure_3.3.1",
+   "drive_folder_id": "1aGchCQ7Pp_Ab8y2LJvDdNGSKhNkDyWJE",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1aGchCQ7Pp_Ab8y2LJvDdNGSKhNkDyWJE",
+   "files": {
+    "fig_3_3_1_class_mgmt_classes.drawio": {
+     "sha256": "a7f87230531916a34f8932ff5625b57db2c308e4ca4b82029fd79e035c04ab92",
+     "bytes": 22377,
+     "drive_file_id": null
+    },
+    "fig_3_3_1_class_mgmt_classes.png": {
+     "sha256": "e9fb07cc8fbb722950eb4c8bc7859560246ca81d950acf23631c101c61fa1ff1",
+     "bytes": 818220,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.3.2": {
+   "local_dir": "drawio/figure_3.3.2",
+   "drive_folder_id": "10ys_-GXRy099g1v_Qjyc5VmwcsK0W_UZ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/10ys_-GXRy099g1v_Qjyc5VmwcsK0W_UZ",
+   "files": {
+    "fig_3_3_2_school_year_seq.drawio": {
+     "sha256": "e40b5be245638c784daa7b28279b29004b2f22a4e1382a8ef8c5d4607cd5a376",
+     "bytes": 51663,
+     "drive_file_id": null
+    },
+    "fig_3_3_2_school_year_seq.png": {
+     "sha256": "4745882f9f30b90cc05774bafb346bb1a5ef472b274cf34ba2b29db4f7642aaf",
+     "bytes": 558269,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.3.3": {
+   "local_dir": "drawio/figure_3.3.3",
+   "drive_folder_id": "1vy6vmXFJVnYxEu9SSLSjHoHkmHKEj2Lz",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1vy6vmXFJVnYxEu9SSLSjHoHkmHKEj2Lz",
+   "files": {
+    "fig_3_3_3_assign_teacher_seq.drawio": {
+     "sha256": "90c68f04a632b6a014be0dce09367bbe3a0d9cc2191665f07b8a31d0a55f418e",
+     "bytes": 50836,
+     "drive_file_id": null
+    },
+    "fig_3_3_3_assign_teacher_seq.png": {
+     "sha256": "0fbdb9ed698f1926f530d66a188f0df1b56b9a635af61b8258a5163c901be5ad",
+     "bytes": 587859,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.3.4": {
+   "local_dir": "drawio/figure_3.3.4",
+   "drive_folder_id": "1dzv7JScacd-yc0MrZkVNbKmM3moLMIpT",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1dzv7JScacd-yc0MrZkVNbKmM3moLMIpT",
+   "files": {
+    "fig_3_3_4_assign_students_seq.drawio": {
+     "sha256": "32b676b0b46f91964722e3d3d531ff2409f6cb60cc81bd57aacc9c0da1516009",
+     "bytes": 64278,
+     "drive_file_id": null
+    },
+    "fig_3_3_4_assign_students_seq.png": {
+     "sha256": "5581380357d4073f48c5c7083d96b7ae013207c9803d9581b424748401b47ff1",
+     "bytes": 742095,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.4.1": {
+   "local_dir": "drawio/figure_3.4.1",
+   "drive_folder_id": "1i2990RtqDYGIKrlGk8G1u8aO3uYVY60r",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1i2990RtqDYGIKrlGk8G1u8aO3uYVY60r",
+   "files": {
+    "fig_3_4_1_attendance_classes.drawio": {
+     "sha256": "7d2ad5a461ecac6cb29ff1c1caa4c1b0e1f2c1f80139c14ef8f78c70ffad795b",
+     "bytes": 25688,
+     "drive_file_id": null
+    },
+    "fig_3_4_1_attendance_classes.png": {
+     "sha256": "cb2892df598184ea7982076557cca524660725349b04786eb1dbfc729b01ed06",
+     "bytes": 1052088,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.4.2": {
+   "local_dir": "drawio/figure_3.4.2",
+   "drive_folder_id": "1PtqESU7NUTMMMYYUuzIKGzzyaQamqSIS",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1PtqESU7NUTMMMYYUuzIKGzzyaQamqSIS",
+   "files": {
+    "fig_3_4_2_record_attendance_seq.drawio": {
+     "sha256": "7405e4296b5ee6fac2cc16f1b4a93eeb164f0cf745c0c562024ce225bee1378e",
+     "bytes": 58615,
+     "drive_file_id": null
+    },
+    "fig_3_4_2_record_attendance_seq.png": {
+     "sha256": "1c5bf22460f5a21302df705614739bc81cc726f0bd1a40ad4b21d6289a2b5367",
+     "bytes": 730221,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.4.3": {
+   "local_dir": "drawio/figure_3.4.3",
+   "drive_folder_id": "1oBbnCNzhzIwiTMPfJR113IjHlCprKP62",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1oBbnCNzhzIwiTMPfJR113IjHlCprKP62",
+   "files": {
+    "fig_3_4_3_edit_attendance_seq.drawio": {
+     "sha256": "2f7c767757f43d7a9ec731338fb0a32df47c8cb3d5497dd119177cb43558b0f6",
+     "bytes": 48260,
+     "drive_file_id": null
+    },
+    "fig_3_4_3_edit_attendance_seq.png": {
+     "sha256": "14addf5f9fec0bc88c6b1726e75753cb5558a2f28d8904635110902cd82ffccc",
+     "bytes": 578631,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.4.4": {
+   "local_dir": "drawio/figure_3.4.4",
+   "drive_folder_id": "1nH-04YmlRDrIHkMA_SUBlQC--ws1ivB7",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1nH-04YmlRDrIHkMA_SUBlQC--ws1ivB7",
+   "files": {
+    "fig_3_4_4_absence_notice_seq.drawio": {
+     "sha256": "bffcde94e5395157134b918d1b7548af14fa6b9b7ff3914812bca48cfe5d58c8",
+     "bytes": 42725,
+     "drive_file_id": null
+    },
+    "fig_3_4_4_absence_notice_seq.png": {
+     "sha256": "1f8174eb8c90c5acf06eba4b5b1ee880caea90ead9141ce4d90cd81da8850139",
+     "bytes": 560571,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.4.5": {
+   "local_dir": "drawio/figure_3.4.5",
+   "drive_folder_id": "1g7Swq1F45FDrBt1xkcHFu_Yzr1KOjo6e",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1g7Swq1F45FDrBt1xkcHFu_Yzr1KOjo6e",
+   "files": {
+    "fig_3_4_5_submit_leave_seq.drawio": {
+     "sha256": "4547120b7fd5e4214596f80d4e87508a55f95806fa1abf0c901435fa2d7c61e3",
+     "bytes": 54637,
+     "drive_file_id": null
+    },
+    "fig_3_4_5_submit_leave_seq.png": {
+     "sha256": "2df94694995be17e8abefe7b530c595a2b647d20e1e850a494c4016a54255bc3",
+     "bytes": 660481,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.4.6": {
+   "local_dir": "drawio/figure_3.4.6",
+   "drive_folder_id": "1PgUpq2bIXHhZYZJIhBtYFQUaNQbSZG7D",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1PgUpq2bIXHhZYZJIhBtYFQUaNQbSZG7D",
+   "files": {
+    "fig_3_4_6_review_leave_seq.drawio": {
+     "sha256": "2f73fb65a1cb755f0f3baa00c9e2b489647078a4e82d42e62e75b8d991003829",
+     "bytes": 67663,
+     "drive_file_id": null
+    },
+    "fig_3_4_6_review_leave_seq.png": {
+     "sha256": "8a5946807916509609efcd54b48868398a1abfb82f4ec2fd1c375956881150b6",
+     "bytes": 891103,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.5.1": {
+   "local_dir": "drawio/figure_3.5.1",
+   "drive_folder_id": "18CIsi2OMw89k7SVX5PN9QUARFGeHQwYK",
+   "drive_folder_url": "https://drive.google.com/drive/folders/18CIsi2OMw89k7SVX5PN9QUARFGeHQwYK",
+   "files": {
+    "fig_3_5_1_lunch_classes.drawio": {
+     "sha256": "e4cbb8582f8a85fe428f131f096f7b9fe803671c8c91f4a1536075f08ec0fbe7",
+     "bytes": 17738,
+     "drive_file_id": null
+    },
+    "fig_3_5_1_lunch_classes.png": {
+     "sha256": "4ce3a30556e5947d91a6f15a2c3bd88798e9414cd398ffbb05e3d41084fab6c9",
+     "bytes": 684725,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.5.2": {
+   "local_dir": "drawio/figure_3.5.2",
+   "drive_folder_id": "15ychci7tw0DSmeHaDpsgKRGV87x99ZAx",
+   "drive_folder_url": "https://drive.google.com/drive/folders/15ychci7tw0DSmeHaDpsgKRGV87x99ZAx",
+   "files": {
+    "fig_3_5_2_register_lunch_seq.drawio": {
+     "sha256": "85b63ccc186af5144846e4cedf5e0b7e61d9280cb6d6db14d403c499563d3abf",
+     "bytes": 55102,
+     "drive_file_id": null
+    },
+    "fig_3_5_2_register_lunch_seq.png": {
+     "sha256": "16a1b96d61980d7b538d8a49024f046877ae1a9b881478bb50ee62ee8d3cb94c",
+     "bytes": 656703,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.5.3": {
+   "local_dir": "drawio/figure_3.5.3",
+   "drive_folder_id": "1s7hP_tjW9L28o2X8eq2hchEqzFqDmUxJ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1s7hP_tjW9L28o2X8eq2hchEqzFqDmUxJ",
+   "files": {
+    "fig_3_5_3_meal_count_seq.drawio": {
+     "sha256": "3d2ab7bd41c6e61cf818f06f852291cc61c71638a657c2a481fac6d9b699b10c",
+     "bytes": 46335,
+     "drive_file_id": null
+    },
+    "fig_3_5_3_meal_count_seq.png": {
+     "sha256": "de151cfd6e3797b514e2f638b2c467867fe3f5a7f7fb7b03aee543b41960fe16",
+     "bytes": 544176,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.5.4": {
+   "local_dir": "drawio/figure_3.5.4",
+   "drive_folder_id": "1BDPjVJ7dfAegtTK_kbjYPIyMVd3AdlfZ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1BDPjVJ7dfAegtTK_kbjYPIyMVd3AdlfZ",
+   "files": {
+    "fig_3_5_4_adjust_lunch_seq.drawio": {
+     "sha256": "08f86bc41ef68a65b0faed1d5d662c5d7c304238365af56b5c7888a480f25e9f",
+     "bytes": 47331,
+     "drive_file_id": null
+    },
+    "fig_3_5_4_adjust_lunch_seq.png": {
+     "sha256": "684fd9da1b470568397ef29fb124bdd194c45ac61c5b14e12c592e356b0580d0",
+     "bytes": 538989,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.6.1": {
+   "local_dir": "drawio/figure_3.6.1",
+   "drive_folder_id": "164TJ_vc8bht-XXbbdiCOK768w-0yUy2y",
+   "drive_folder_url": "https://drive.google.com/drive/folders/164TJ_vc8bht-XXbbdiCOK768w-0yUy2y",
+   "files": {
+    "fig_3_6_1_request_classes.drawio": {
+     "sha256": "4a350e6433108c29a5f5f449193bea959103d0c8b1b15913e504af6c975a22cc",
+     "bytes": 24832,
+     "drive_file_id": null
+    },
+    "fig_3_6_1_request_classes.png": {
+     "sha256": "91a0bad073fc2fba9982f558c427a7c5c41567aced946ae2db4a62a58f943fad",
+     "bytes": 724179,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.6.2": {
+   "local_dir": "drawio/figure_3.6.2",
+   "drive_folder_id": "1qZjyATYf8gP72E6BrxGFFQ9zHoLv8P9F",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1qZjyATYf8gP72E6BrxGFFQ9zHoLv8P9F",
+   "files": {
+    "fig_3_6_2_submit_request_seq.drawio": {
+     "sha256": "9fb45bc8b668dd966473200266fce341cab3298f33fd0926a4ac7409a11369e3",
+     "bytes": 41849,
+     "drive_file_id": null
+    },
+    "fig_3_6_2_submit_request_seq.png": {
+     "sha256": "23e126979241275547c569184ab8fe81293d79e59834daa325a4daa3ac16f45a",
+     "bytes": 516890,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.6.3": {
+   "local_dir": "drawio/figure_3.6.3",
+   "drive_folder_id": "1yacybXpmzB0QMYpHus9S3muE2dG5KE6e",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1yacybXpmzB0QMYpHus9S3muE2dG5KE6e",
+   "files": {
+    "fig_3_6_3_review_request_seq.drawio": {
+     "sha256": "ec678c3d0c0b80cc4ae701429df49898043c051fbdda1fce3fe1954242ebd400",
+     "bytes": 84296,
+     "drive_file_id": null
+    },
+    "fig_3_6_3_review_request_seq.png": {
+     "sha256": "ea58b542d08e9d38532c824e2a6ca4d37be888aacbeb41316d196c9adf76c8e6",
+     "bytes": 990209,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.6.4": {
+   "local_dir": "drawio/figure_3.6.4",
+   "drive_folder_id": "1E0TkUrVxN9ypsxZz1sIpU_xGNzIyFAEZ",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1E0TkUrVxN9ypsxZz1sIpU_xGNzIyFAEZ",
+   "files": {
+    "fig_3_6_4_apply_transfer_seq.drawio": {
+     "sha256": "55fb83445382845fda5c52bc93f42b32adcc2327fb7068c433e528a5a2bee997",
+     "bytes": 39975,
+     "drive_file_id": null
+    },
+    "fig_3_6_4_apply_transfer_seq.png": {
+     "sha256": "b8ac3f8f51917b4310a21f4a72a715aa4f2e788bd87ee3ff968afd89ca3dcd65",
+     "bytes": 486941,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.7.1": {
+   "local_dir": "drawio/figure_3.7.1",
+   "drive_folder_id": "1U1CNza1-HpJ_eW_sStEcnb1vUmPieSuk",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1U1CNza1-HpJ_eW_sStEcnb1vUmPieSuk",
+   "files": {
+    "fig_3_7_1_notification_classes.drawio": {
+     "sha256": "931d97ae2efde1893bfd33812e1fe5374e2f49559db90cd29e68829c2a3a1dd2",
+     "bytes": 17605,
+     "drive_file_id": null
+    },
+    "fig_3_7_1_notification_classes.png": {
+     "sha256": "9d20f006c7d38cf4755b2e377528da99407870fbc2038df9b0e455b42dea511a",
+     "bytes": 689392,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.7.2": {
+   "local_dir": "drawio/figure_3.7.2",
+   "drive_folder_id": "1hF9tAvh7VE8eSKHHn6os6sjwzooQgdYX",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1hF9tAvh7VE8eSKHHn6os6sjwzooQgdYX",
+   "files": {
+    "fig_3_7_2_view_notifications_seq.drawio": {
+     "sha256": "1d2c94fa5cf76751cafd62817826fcb018dba98966634ef596359f1a24d2f8cd",
+     "bytes": 44461,
+     "drive_file_id": null
+    },
+    "fig_3_7_2_view_notifications_seq.png": {
+     "sha256": "4ca1055b25fab03305e189ff3e5655bb751b7c9ae65b977dd85644ee84d17044",
+     "bytes": 498297,
+     "drive_file_id": null
+    }
+   }
+  },
+  "figure_3.7.3": {
+   "local_dir": "drawio/figure_3.7.3",
+   "drive_folder_id": "1o9AmpyCkhkKbVOkX3i-c7LApqVWo6uX8",
+   "drive_folder_url": "https://drive.google.com/drive/folders/1o9AmpyCkhkKbVOkX3i-c7LApqVWo6uX8",
+   "files": {
+    "fig_3_7_3_mark_read_seq.drawio": {
+     "sha256": "934ccb00cacda183f44f3b91a8cf2d2406d9290ae5d2704c1d3aefe422075ab0",
+     "bytes": 44008,
+     "drive_file_id": null
+    },
+    "fig_3_7_3_mark_read_seq.png": {
+     "sha256": "89ec8b65c8af7db20f247db6719e5e50a1f617551e95a23495332cca73b1dc16",
+     "bytes": 490469,
+     "drive_file_id": null
+    }
+   }
+  }
+ }
+}

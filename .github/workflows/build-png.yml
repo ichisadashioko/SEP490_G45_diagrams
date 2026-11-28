@@ -1,0 +1,96 @@
+# Build the PNG files of every diagram (Reports 2, 3, 4) from their sources: Python scripts, .drawio, .svg.
+# Run by hand only: Actions -> "Build PNG" -> Run workflow. The PNGs are uploaded as the artifact "diagrams-png";
+# with "publish" ticked they are also committed to the branch `png`, which gives every figure a stable URL:
+#   https://raw.githubusercontent.com/<owner>/<repo>/png/<report>/<path>.png
+name: Build PNG
+
+on:
+  workflow_dispatch:
+    inputs:
+      reports:
+        description: "Reports to build, separated by spaces (report2 report3 report4); empty = all"
+        required: false
+        default: ""
+      publish:
+        description: "Also commit the PNGs to the png branch (stable URLs)"
+        type: boolean
+        default: false
+      drawio_version:
+        description: "draw.io desktop version (github.com/jgraph/drawio-desktop releases)"
+        required: false
+        default: "32.6.10"
+
+# permissions:
+#   contents: write   # only used by the publish step (push to the png branch)
+
+concurrency:
+  group: build-png
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Install draw.io, fonts and SVG tools
+        env:
+          DRAWIO_VERSION: ${{ inputs.drawio_version }}
+        run: |
+          case "$DRAWIO_VERSION" in (*[!0-9.]*|'') echo "bad draw.io version: $DRAWIO_VERSION"; exit 1;; esac
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb fonts-liberation librsvg2-bin
+          curl -fsSL -o "$RUNNER_TEMP/drawio.deb" \
+            "https://github.com/jgraph/drawio-desktop/releases/download/v${DRAWIO_VERSION}/drawio-amd64-${DRAWIO_VERSION}.deb"
+          sudo apt-get install -y -q "$RUNNER_TEMP/drawio.deb"
+          drawio --version --no-sandbox || true
+
+      - name: Build
+        env:
+          REPORTS: ${{ inputs.reports }}
+        run: |
+          # build.py rejects anything that is not a report name
+          xvfb-run -a python build.py $REPORTS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagrams-png
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      # - name: Publish to the png branch
+      #   if: ${{ inputs.publish }}
+      #   env:
+      #     REPORTS: ${{ inputs.reports }}
+      #     GH_TOKEN: ${{ github.token }}
+      #   run: |
+      #     set -euo pipefail
+      #     dir="$RUNNER_TEMP/png-branch"
+      #     url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+      #     if git ls-remote --exit-code --heads "$url" png >/dev/null; then
+      #       git clone -q --depth 1 --branch png "$url" "$dir"
+      #     else
+      #       git init -q -b png "$dir"
+      #       git -C "$dir" remote add origin "$url"
+      #     fi
+      #     # replace only the reports built in this run, keep the others
+      #     for rep in ${REPORTS:-report2 report3 report4}; do
+      #       rm -rf "$dir/$rep"
+      #       [ -d "dist/$rep" ] && cp -r "dist/$rep" "$dir/"
+      #     done
+      #     cd "$dir"
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      #     git add -A
+      #     if git diff --cached --quiet; then echo "png branch already up to date"; exit 0; fi
+      #     git commit -q -m "PNG build of ${GITHUB_SHA::7} (${REPORTS:-all reports})"
+      #     git push -q origin png
