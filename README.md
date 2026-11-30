@@ -60,6 +60,14 @@ python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py           # both figures
 python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model and differences only
 ```
 
+### Conceptual ERD in the G81 style (hand-laid SVG)
+
+`report3/diagrams/fig_1_4_5_conceptual_erd_svg.py` draws Figure 1.4.5 as an SVG like the G81 sample: yellow entities,
+peach relationship diamonds, straight (also diagonal) lines, hubs in the middle. The content comes from the same
+model as above; the placement is set by hand in `POS` (grid cells), with `DIAMOND_AT` to move a diamond along its
+line. A table without a position stops the build, and every run reports a line through an entity or a diamond, or
+diamonds that overlap. Output: `report3/figures/fig_1_4_5_conceptual_erd_g81.svg` (PNG by `build.py`).
+
 ## Formatting .drawio files
 
 ```bash
