@@ -63,6 +63,7 @@ class Rel:
     one_to_one: bool
     drawn: bool
     verb: str
+    logical: bool = True       # False: a conceptual link without a foreign key (erd_overlay.CONCEPTUAL_LINKS)
 
 
 @dataclass
@@ -111,6 +112,11 @@ def load_model():
             used_verbs.add(key)
             rels.append(Rel(name, col, parent, required, (col,) in t["unique"], drawn,
                             ov.VERBS.get(key, ov.DEFAULT_VERB)))
+    for child, col, parent, verb, required in ov.CONCEPTUAL_LINKS:
+        if child not in raw or parent not in raw:
+            notes.append(f"erd_overlay.CONCEPTUAL_LINKS: {child} or {parent} is not drawn")
+            continue
+        rels.append(Rel(child, col, parent, required, False, True, verb, logical=False))
     for key in sorted(set(ov.VERBS) - used_verbs):
         notes.append(f"erd_overlay.VERBS{key} matches no foreign key")
 
@@ -512,7 +518,7 @@ def logical(tables, rels, arr):
                                 "overflow=hidden;", parent=rid,
                                 extra=f'<mxRectangle width="{w - KEY_W}" height="{ROW_H}" as="alternateBounds"/>'))
     router = Router(boxes, W, H)
-    for k, (r, pts, _, _) in enumerate(route_all(rels, boxes, router)):
+    for k, (r, pts, _, _) in enumerate(route_all([r for r in rels if r.logical], boxes, router)):
         child_end = "ERzeroToOne" if r.one_to_one else "ERmany"
         parent_end = "ERmandOne" if r.required else "ERzeroToOne"
         cells.append(edge(f"e{k}", pts, f"startArrow={child_end};startFill=0;endArrow={parent_end};endFill=0;"
@@ -763,8 +769,9 @@ def conceptual(tables, rels, arr):
 def main():
     tables, rels, notes = load_model()
     drawn = sum(r.drawn for r in rels)
-    print(f"{len(tables)} entities ({sum(t.planned for t in tables.values())} planned), {len(rels)} foreign keys, "
-          f"{drawn} drawn as relationships")
+    links = sum(not r.logical for r in rels)
+    print(f"{len(tables)} entities ({sum(t.planned for t in tables.values())} planned), {len(rels) - links} foreign keys, "
+          f"{drawn} drawn as relationships ({links} without a foreign key, conceptual ERD only)")
     for line in notes + srs_differences(tables):
         print("note:", line)
     if "--check" in sys.argv:

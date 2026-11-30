@@ -9,6 +9,8 @@ snapshot). The SRS is the requirements baseline, so this file adjusts that schem
   SRS entity table.
 - GROUPS: the feature group of every entity. It orders the layout (related tables end up near each other). A table
   that is in no group stops the build, so a new table in the code is always placed on purpose.
+- CONCEPTUAL_LINKS: relationships without a foreign key (the app matches the rows by another column), shown in the
+  conceptual ERD only.
 - VERBS: the relationship name (conceptual ERD) of each foreign key, keyed by (table, column). A foreign key to User
   is drawn only when it is listed here; the others (who created, updated, recorded ... a row) stay as FK columns
   in their table and are marked with the table they point to, so User does not get a line from every table.
@@ -97,7 +99,7 @@ VERBS = {
     ("StaffProfile", "UserId"): "is",
     ("Guardian", "UserId"): "is",
     ("AccountRequest", "RequestedByUserId"): "sends",
-    ("AccountRequest", "FollowsUpRequestId"): "follows up",
+    ("AccountRequest", "FollowsUpRequestId"): "resubmit",      # a follow-up request resubmits rejected rows (UC-67 A2)
     ("AccountRequestItem", "AccountRequestId"): "contains",
     ("AccountRequestItem", "GuardianId"): "asks for",
     ("StudentGuardian", "GuardianId"): "links",
@@ -139,3 +141,12 @@ VERBS = {
     ("IssuedDocument", "RequestAttachmentId"): "stores",
 }
 DEFAULT_VERB = "has"
+
+# --- conceptual links without a foreign key ------------------------------------------------------------------------
+# Relationships the conceptual ERD (1.4.5) shows although the app has no foreign key for them, because it matches the
+# rows another way. The logical ERD (1.4.6) does not draw them: it shows the tables as they are.
+# (table, matching column, referenced entity, verb, every row has one)
+CONCEPTUAL_LINKS = [
+    # a lunch registration is a meal on one service day; the app matches them by date (LunchRegistration.Date)
+    ("LunchRegistration", "Date", "LunchServiceDay", "serves", True),
+]
