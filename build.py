@@ -52,7 +52,6 @@ GENERATORS = {
 # .drawio files that a generator writes, or that are inputs kept as a record: never exported on their own.
 NO_EXPORT = [
     "report3/figures/*.drawio",          # written and exported by report3/diagrams
-    "report3/figures/*.svg",             # ERD SVGs, rendered to PNG by fig_1_4_5_1_4_6_erd.py
     "report4/drawio/**/*.drawio",        # written and exported by export_drawio.py
     "report4/live_fig_1_1_1/*.drawio",   # original download (record) and the fixed file (pages exported by the fixes)
 ]

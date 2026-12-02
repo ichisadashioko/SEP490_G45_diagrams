@@ -1,53 +1,48 @@
-"""Figures 1.4.5 Entity Relationship Diagram (conceptual, Chen notation) and 1.4.6 Logical ERD (SSAWP-147).
+"""Figures 1.4.5 Entity Relationship Diagram (conceptual) and 1.4.6 Logical ERD, generated from the app's schema.
 
-Format of the G81 sample (docs/sample): the conceptual ERD shows entities, relationship diamonds and 1 / N; the
-logical ERD shows every table with its typed columns (PK / FK) and crow's-foot relationships. Black and white.
+Input (nothing is placed by hand):
+  ../data/schema.json   tables, columns, keys and foreign keys of the app, extracted from the EF Core model snapshot:
+                        python3 docs/final/report4_sdd/tools/extract_schema.py --out docs/diagrams/report3/data/schema.json
+  erd_overlay.py        what the SRS changes on top of it: tables left out, planned entities, feature groups and the
+                        relationship names (see its docstring)
+Output: ../figures/fig_1_4_5_conceptual_erd.drawio / .png and ../figures/fig_1_4_6_logical_erd.drawio / .png
 
-The figures are drawn as SVG (the source of truth for the image) and rendered to PNG with headless Chromium;
-the same geometry is also written as an editable .drawio file. Entities and relationships: erd_model.py.
+Format of the G81 sample, black and white (CLAUDE.md, diagram rules):
+- Logical ERD: every table with its typed columns, PK / FK marked, crow's-foot relationships. A foreign key that is
+  not drawn as a line (who created or updated a row, see erd_overlay.VERBS) shows the table it points to.
+- Conceptual ERD: Chen notation, entities, relationship diamonds with the verb, cardinalities 1 / N.
 
-Layout: tables sit on a hand-chosen grid (GRID / CGRID). Every relationship line is routed automatically on a
-10 px grid with A*: orthogonal segments, never through a table (tables are obstacles with a margin), as few bends
-as possible, and a penalty for running along or across another line. A line between two tables that face each
-other is therefore a single straight segment.
+Layout (automatic):
+- Logical ERD: each feature group (erd_overlay.GROUPS) is a block in which a parent table sits above its child
+  tables; the blocks are placed on a grid so that groups with many relationships between them are neighbours, and
+  the tables of every row are ordered by where their links go.
+- Conceptual ERD, as in the G81 sample: each entity gets a cell of a grid chosen by simulated annealing (see
+  grid_layout); hub entities end up in the middle, and every relationship is one straight line (also diagonal) with
+  the diamond in the middle, crossing as few other lines as possible and never through an entity. Lines are routed on a 10 px grid with A*: orthogonal, never through a table, few bends, and
+a penalty for running along or across another line.
+
+Every run prints how the drawn entities differ from the SRS entity table (docs/final/report3_srs, when present).
 
 Usage:  python3 fig_1_4_5_1_4_6_erd.py            # both figures
+        python3 fig_1_4_5_1_4_6_erd.py --check    # model and differences only, no figures
 """
 import heapq
-import os
-import shutil
 import html
-import subprocess
-import tempfile
+import json
+import re
+import sys
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from erd_model import ENTITIES, RELS
+import erd_overlay as ov
+from srsdraw import export_png
 
-FIG = Path(__file__).resolve().parents[1] / "figures"
-# Headless Chrome renders the SVG to PNG: $CHROME, else the local build named in tests/system/lib/chromium.ts, else
-# chromium / google-chrome on PATH (GitHub Actions).
-CHROME = os.environ.get("CHROME") or next(
-    (c for c in ["/home/aika/programs/chromiums/chrome_linux_1422160/chrome"] if Path(c).exists()), None) or \
-    shutil.which("chromium") or shutil.which("google-chrome") or "chromium"
+HERE = Path(__file__).resolve().parent
+REPORT = HERE.parent
+SCHEMA = REPORT / "data" / "schema.json"
+FIG = REPORT / "figures"
+SRS_MD = REPORT.parents[1] / "final" / "report3_srs" / "SEP490_G45_Report3_SRS_updated.md"
 G = 10                      # routing grid
-FONT = "Helvetica, Arial, sans-serif"
-
-# column / row of each table (logical ERD)
-GRID = {
-    "Permission": (0, 0), "RolePermission": (1, 0), "Role": (2, 0), "UserRole": (3, 0), "User": (4, 0),
-    "VerificationToken": (5, 0), "Notification": (6, 0), "AuditLog": (7, 0),
-    "StaffProfile": (2, 1), "Announcement": (3, 1), "Guardian": (4, 1), "AccountRequestItem": (5, 1),
-    "AccountRequest": (6, 1),
-    "HomeroomAssignment": (2, 2), "StudentGuardian": (4, 2), "RequestStatusHistory": (6, 2),
-    "RequestAttachment": (7, 2),
-    "SchoolCalendarDay": (0, 3), "SchoolYear": (1, 3), "Class": (2, 3), "ClassAssignment": (3, 3),
-    "Student": (4, 3), "AdministrativeRequest": (6, 3), "LeaveRequest": (7, 3),
-    "ClassSchedule": (1, 4), "ClassPost": (2, 4), "AttendanceRecord": (3, 4), "LunchRegistration": (4, 4),
-    "StudentEvaluation": (5, 4), "DocumentRequestDetail": (6, 4), "ClassTransferDetail": (7, 4),
-    "PostAttachment": (1, 5), "PostComment": (2, 5), "PostReaction": (3, 5), "LunchServiceDay": (4, 5),
-    "BoardingIncident": (5, 5), "IssuedDocument": (6, 5),
-}
-assert set(GRID) == set(ENTITIES), set(GRID) ^ set(ENTITIES)
 
 
 def snap(v):
@@ -58,127 +53,286 @@ def text_w(s, px):
     return len(s) * px * 0.56
 
 
-# ------------------------------------------------------------------------------------------------ layout
-def layout(sizes, col_gap, row_gap, x0=40, y0=60):
-    cols = max(c for c, _ in GRID.values()) + 1
-    rows = max(r for _, r in GRID.values()) + 1
-    cw = [max([sizes[n][0] for n, (c, _) in GRID.items() if c == i] or [0]) for i in range(cols)]
-    rh = [max([sizes[n][1] for n, (_, r) in GRID.items() if r == i] or [0]) for i in range(rows)]
-    cx = [x0]
-    for i in range(1, cols):
-        cx.append(snap(cx[-1] + cw[i - 1] + col_gap))
-    ry = [y0]
-    for i in range(1, rows):
-        ry.append(snap(ry[-1] + rh[i - 1] + row_gap))
-    boxes = {}
-    for n, (c, r) in GRID.items():
-        w, h = sizes[n]
-        boxes[n] = (snap(cx[c] + (cw[c] - w) / 2), ry[r], w, h)  # centred in its column, top-aligned
-    W = cx[-1] + cw[-1] + x0
-    H = ry[-1] + rh[-1] + y0 + 20
-    return boxes, snap(W), snap(H)
+# ================================================================================================================ model
+@dataclass
+class Rel:
+    child: str
+    column: str
+    parent: str
+    required: bool
+    one_to_one: bool
+    drawn: bool
+    verb: str
 
 
-# ------------------------------------------------------------------------------------------------ routing
+@dataclass
+class Table:
+    name: str
+    rows: list = field(default_factory=list)       # (key, text)
+    planned: bool = False
+
+
+def load_model():
+    data = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    raw = {}
+    for t in data["tables"]:
+        if t["entity"] in ov.EXCLUDE:
+            continue
+        drop = ov.DROP_COLUMNS.get(t["entity"], {})
+        unique = {tuple(i["columns"]) for i in t["indexes"] if i["unique"] and not i.get("filter")}
+        raw[t["entity"]] = dict(
+            columns=[(c["name"], c["type"], c["nullable"]) for c in t["columns"] if c["name"] not in drop],
+            pk=t["pk"], unique=unique, planned=False,
+            fks=[(f["column"], f["ref_entity"], f["required"]) for f in t["fks"]
+                 if f["ref_entity"] not in ov.EXCLUDE and f["column"] not in drop])
+    notes = []
+    for name, spec in ov.ADD.items():
+        if name in raw:
+            notes.append(f"{name} is in the app now: remove it from erd_overlay.ADD")
+            continue
+        raw[name] = dict(columns=spec["columns"], pk=spec["pk"], fks=spec["fks"], unique=set(), planned=True)
+    for name in ov.EXCLUDE:
+        if name not in {t["entity"] for t in data["tables"]}:
+            notes.append(f"{name} is no longer in the app: remove it from erd_overlay.EXCLUDE")
+
+    grouped = [n for _, members in ov.GROUPS for n in members]
+    missing = sorted(set(raw) - set(grouped))
+    if missing:
+        raise SystemExit("tables in no feature group (add them to erd_overlay.GROUPS): " + ", ".join(missing))
+    stale = sorted(set(grouped) - set(raw))
+    if stale:
+        notes.append("in erd_overlay.GROUPS but not drawn: " + ", ".join(stale))
+
+    rels, used_verbs = [], set()
+    for name, t in raw.items():
+        for col, parent, required in t["fks"]:
+            key = (name, col)
+            drawn = parent != "User" or key in ov.VERBS
+            used_verbs.add(key)
+            rels.append(Rel(name, col, parent, required, (col,) in t["unique"], drawn,
+                            ov.VERBS.get(key, ov.DEFAULT_VERB)))
+    for key in sorted(set(ov.VERBS) - used_verbs):
+        notes.append(f"erd_overlay.VERBS{key} matches no foreign key")
+
+    hidden = {(r.child, r.column): r.parent for r in rels if not r.drawn}
+    tables = {}
+    for name in grouped:
+        if name not in raw:
+            continue
+        t = raw[name]
+        fkcols = {c for c, _, _ in t["fks"]}
+        rows = []
+        for col, typ, _ in t["columns"]:
+            key = ", ".join(k for k, on in (("PK", col in t["pk"]), ("FK", col in fkcols)) if on)
+            text = f"{col}: {typ}"
+            if (name, col) in hidden:
+                text += f" → {hidden[(name, col)]}"
+            rows.append((key, text))
+        tables[name] = Table(name, rows, t["planned"])
+    return tables, rels, notes
+
+
+def srs_differences(tables):
+    if not SRS_MD.exists():
+        return ["SRS draft not found; entity table not compared"]
+    md = SRS_MD.read_text(encoding="utf-8")
+    sec = md[md.index("#### 1.4.6"):]
+    sec = sec[:sec.index("\n#", 5)]
+    srs = set(re.findall(r"^\| \d+ \| ([A-Za-z]+) \|", sec, re.M))
+    out = []
+    if set(tables) - srs:
+        out.append("drawn, not in the SRS entity table: " + ", ".join(sorted(set(tables) - srs)))
+    if srs - set(tables):
+        out.append("in the SRS entity table, not drawn: " + ", ".join(sorted(srs - set(tables))))
+    return out
+
+
+# ================================================================================================================ layout
+def arrange(tables, rels, block_cols=3, per_row=4):
+    """Placement shared by both figures: each feature group is a block, and the blocks sit on a grid.
+
+    Inside a block a parent table is above its children (layers by foreign key, at most `per_row` tables a row).
+    The blocks are assigned to grid cells so that groups with many relationships between them are close (exhaustive
+    search over the cells, cost = relationships x grid distance). Finally the tables of every row are ordered by the
+    position of the tables they are linked to (barycentre), so lines between blocks leave on the right side."""
+    edges = [(r.child, r.parent) for r in rels if r.drawn and r.child != r.parent]
+    neigh = {n: set() for n in tables}
+    for c, p in edges:
+        neigh[c].add(p)
+        neigh[p].add(c)
+    groups = [(g, [n for n in members if n in tables]) for g, members in ov.GROUPS]
+    groups = [(g, m) for g, m in groups if m]
+    gidx = {n: i for i, (_, m) in enumerate(groups) for n in m}
+    # rows inside each block
+    blocks = []
+    for g, members in groups:
+        inner = [(c, p) for c, p in edges if c in members and p in members]
+        level = {n: 0 for n in members}
+        for _ in members:
+            for c, p in inner:
+                level[c] = max(level[c], level[p] + 1)
+        for n in sorted(members, key=lambda n: -level[n]):
+            kids = [c for c, p in inner if p == n]
+            if kids:
+                level[n] = max(level[n], min(level[c] for c in kids) - 1)
+        rows = []
+        for L in range(max(level.values()) + 1):
+            layer = [n for n in members if level[n] == L]
+            size = -(-len(layer) // -(-len(layer) // per_row)) if layer else 1   # balanced: 7 -> 4 + 3
+            rows += [layer[i:i + size] for i in range(0, len(layer), size)]
+        blocks.append([r for r in rows if r])
+    # blocks on the grid
+    weight = {}
+    for c, p in edges:
+        a, b = gidx[c], gidx[p]
+        if a != b:
+            weight[(min(a, b), max(a, b))] = weight.get((min(a, b), max(a, b)), 0) + 1
+    k = len(blocks)
+    rows_n = -(-k // block_cols)
+    cells = [(c, r) for r in range(rows_n) for c in range(block_cols)]
+    import itertools
+    best = None
+    for perm in itertools.permutations(range(len(cells)), k):
+        cost = 0
+        for (a, b), w in weight.items():
+            (ca, ra), (cb, rb) = cells[perm[a]], cells[perm[b]]
+            cost += w * (abs(ca - cb) + 1.3 * abs(ra - rb) + (0.6 if ca != cb and ra != rb else 0))
+        if best is None or cost < best[0]:
+            best = (cost, perm)
+    cell_of = [cells[i] for i in best[1]]
+    return dict(blocks=blocks, cell_of=cell_of, neigh=neigh, cols=block_cols, rows=rows_n)
+
+
+def place(arr, sizes, col_gap, row_gap, block_gap, x0=40, y0=40):
+    """Coordinates for one figure (its own table sizes) from the shared arrangement."""
+    blocks, cell_of, neigh = arr["blocks"], arr["cell_of"], arr["neigh"]
+
+    def block_size(rows):
+        w = max(sum(sizes[n][0] for n in row) + col_gap * (len(row) - 1) for row in rows)
+        h = sum(max(sizes[n][1] for n in row) for row in rows) + row_gap * (len(rows) - 1)
+        return w, h
+
+    def coords():
+        bw = [0] * arr["cols"]
+        bh = [0] * arr["rows"]
+        for rows, (c, r) in zip(blocks, cell_of):
+            w, h = block_size(rows)
+            bw[c], bh[r] = max(bw[c], w), max(bh[r], h)
+        cx = [x0]
+        for i in range(1, arr["cols"]):
+            cx.append(cx[-1] + bw[i - 1] + block_gap)
+        cy = [y0]
+        for i in range(1, arr["rows"]):
+            cy.append(cy[-1] + bh[i - 1] + block_gap)
+        boxes = {}
+        for rows, (c, r) in zip(blocks, cell_of):
+            w, _ = block_size(rows)
+            y = cy[r]
+            for row in rows:
+                rw = sum(sizes[n][0] for n in row) + col_gap * (len(row) - 1)
+                x = cx[c] + (bw[c] - rw) / 2
+                for n in row:
+                    boxes[n] = (snap(x), snap(y), sizes[n][0], sizes[n][1])
+                    x += sizes[n][0] + col_gap
+                y += max(sizes[n][1] for n in row) + row_gap
+        return boxes
+
+    for _ in range(4):                                 # order each row by where its links go
+        boxes = coords()
+        centre = {n: b[0] + b[2] / 2 for n, b in boxes.items()}
+        for rows in blocks:
+            for row in rows:
+                row.sort(key=lambda n: sum(centre[m] for m in neigh[n]) / len(neigh[n]) if neigh[n] else centre[n])
+    boxes = coords()
+    W = snap(max(x + w for x, _, w, _ in boxes.values()) + x0)
+    H = snap(max(y + h for _, y, _, h in boxes.values()) + y0)
+    return boxes, W, H
+
+
+# ================================================================================================================ routing
 DIRS = {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}
+# routing costs: a bend, running on / across / right beside another line, reusing a side of a table
+BEND, OVER, CROSS, NEAR, PORT = 14, 40, 6, 5, 12
 
 
 class Router:
-    def __init__(self, boxes, W, H, margin=20, stub=20, head=26):
+    def __init__(self, boxes, W, H, margin=20, stub=20, head=26, port_cost=PORT, corner_cost=150, soft_cost=500):
         self.W, self.H, self.m, self.stub, self.head = W // G, H // G, margin // G, stub, head
-        self.blocked = set()
-        self.hard = set()        # cells covered by a table or a diamond (no margin)
+        self.port_cost, self.corner_cost, self.soft_cost = port_cost, corner_cost, soft_cost
+        self.blocked, self.hard = set(), set()
         for x, y, w, h in boxes.values():
-            for gx in range(x // G, (x + w) // G + 1):
-                for gy in range(y // G, (y + h) // G + 1):
-                    self.hard.add((gx, gy))
-            for gx in range((x // G) - self.m, (x + w) // G + self.m + 1):
-                for gy in range((y // G) - self.m, (y + h) // G + self.m + 1):
-                    self.blocked.add((gx, gy))
-        self.used = {}           # (gx, gy) -> set of "H"/"V"
-        self.port_used = {}      # (box, side) -> count
-        self.corners = set()     # cells where an earlier line turns
+            self.block(x, y, w, h, margin)
+        self.used, self.port_used, self.corners, self.points = {}, {}, set(), set()
+        self.soft = set()        # diamonds: passable only at a high cost, so a line is never walled in
 
     def block(self, x, y, w, h, margin=10):
-        """Mark an extra obstacle (e.g. a relationship diamond already placed)."""
         for gx in range(int(x - margin) // G, int(x + w + margin) // G + 1):
             for gy in range(int(y - margin) // G, int(y + h + margin) // G + 1):
                 self.blocked.add((gx, gy))
+        for gx in range(int(x) // G, int(x + w) // G + 1):
+            for gy in range(int(y) // G, int(y + h) // G + 1):
                 self.hard.add((gx, gy))
 
-    def ports(self, name, box, other, sides=("N", "S", "E", "W")):
-        """Port candidates: (edge point, stub point in grid units, outward direction, cost). Besides fixed
-        points on each side, a port in the middle of the range the two boxes share (horizontally or
-        vertically) is offered first, so facing tables get one straight line."""
+    def ports(self, box, other):
         x, y, w, h = box
         ox, oy, ow, oh = other
         out = []
         lo, hi = max(y + self.head, oy + self.head), min(y + h, oy + oh)
-        if hi - lo >= 2 * G:
+        if hi - lo >= 2 * G:                           # facing tables: one straight line
             yy = snap((lo + hi) / 2)
-            for side, xx, d in (("E", x + w, (1, 0)), ("W", x, (-1, 0))):
+            for xx, d in ((x + w, (1, 0)), (x, (-1, 0))):
                 out.append(((xx, yy), ((xx + d[0] * self.stub) // G, yy // G), d, -4))
         lo, hi = max(x, ox), min(x + w, ox + ow)
         if hi - lo >= 2 * G:
             xx = snap((lo + hi) / 2)
-            for side, yy, d in (("S", y + h, (0, 1)), ("N", y, (0, -1))):
+            for yy, d in ((y + h, (0, 1)), (y, (0, -1))):
                 out.append(((xx, yy), (xx // G, (yy + d[1] * self.stub) // G), d, -4))
-        for side in sides:
+        for side in "NSEW":
             if side in "NS":
-                fracs = [0.5, 0.3, 0.7, 0.15, 0.85]
-                yy = y if side == "N" else y + h
-                d = (0, -1) if side == "N" else (0, 1)
-                pts = [(snap(x + f * w), yy) for f in fracs]
+                yy, d = (y, (0, -1)) if side == "N" else (y + h, (0, 1))
+                pts = [(snap(x + f * w), yy) for f in (0.5, 0.3, 0.7, 0.15, 0.85, 0.4, 0.6, 0.22, 0.78)]
             else:
-                fracs = [0.5, 0.3, 0.7]
-                xx = x if side == "W" else x + w
-                d = (-1, 0) if side == "W" else (1, 0)
-                pts = [(xx, snap(y + self.head + f * (h - self.head))) for f in fracs]
+                xx, d = (x, (-1, 0)) if side == "W" else (x + w, (1, 0))
+                pts = [(xx, snap(y + self.head + f * (h - self.head))) for f in (0.5, 0.3, 0.7, 0.15, 0.85)]
             for i, (px, py) in enumerate(pts):
-                sx, sy = px + d[0] * self.stub, py + d[1] * self.stub
-                # stubs are taken off the obstacle map; prefer the centre, then the other points
-                out.append(((px, py), (sx // G, sy // G), d, i * 6))
+                out.append(((px, py), ((px + d[0] * self.stub) // G, (py + d[1] * self.stub) // G), d, i * 4))
         return out
 
     def free(self, c, endpoints):
-        return c in endpoints or (c not in self.blocked and 2 <= c[0] < self.W - 2 and 2 <= c[1] < self.H - 2)
+        return c in endpoints or (c not in self.blocked and 1 <= c[0] < self.W - 1 and 1 <= c[1] < self.H - 1)
 
-    def stub_cells(self, port):
+    @staticmethod
+    def stub_cells(port):
         (px, py), (sx, sy), d, _ = port
-        cells = []
-        gx, gy = px // G, py // G
+        cells, gx, gy = [], px // G, py // G
         while (gx, gy) != (sx, sy):
             gx, gy = gx + d[0], gy + d[1]
             cells.append((gx, gy))
         return cells
 
     def route(self, a, abox, b, bbox):
-        starts = self.ports(a, abox, bbox)
-        goals = {}
-        for p in reversed(self.ports(b, bbox, abox)):
-            goals[p[1]] = p
+        starts = self.ports(abox, bbox)
+        goals = {p[1]: p for p in reversed(self.ports(bbox, abox))}
         endpoints = set()
         for p in starts + list(goals.values()):
             endpoints.update(self.stub_cells(p))
         pq, best, prev = [], {}, {}
         for p in starts:
             st = (p[1], p[2])
-            cost = max(0, p[3] + 4) + 3 * self.port_used.get((a, p[2]), 0)
-            best[st] = cost
-            prev[st] = (None, p)
+            cost = max(0, p[3] + 4) + self.port_cost * self.port_used.get((a, p[2]), 0) + (80 if p[0] in self.points else 0)
+            best[st], prev[st] = cost, (None, p)
             heapq.heappush(pq, (cost, st))
-        BEND, OVER, CROSS = 14, 40, 6
         found = None
         while pq:
             cost, st = heapq.heappop(pq)
             if cost > best.get(st, 1e18):
                 continue
-            (c, d) = st
+            c, d = st
             if c in goals:
                 g = goals[c]
-                inward = (-g[2][0], -g[2][1])
-                extra = 0 if d == inward else BEND
-                total = cost + extra + max(0, g[3] + 4) + 3 * self.port_used.get((b, g[2]), 0)
+                extra = 0 if d == (-g[2][0], -g[2][1]) else BEND
+                total = cost + extra + max(0, g[3] + 4) + self.port_cost * self.port_used.get((b, g[2]), 0) + \
+                    (80 if g[0] in self.points else 0)
                 if found is None or total < found[0]:
                     found = (total, st, g)
                 continue
@@ -194,16 +348,19 @@ class Router:
                 u = self.used.get(nc, ())
                 step = 1 + (BEND if nd != d else 0) + (OVER if orient in u else 0) + \
                     (CROSS if u and orient not in u else 0)
-                # never turn on another line, never pass through another line's corner: either would make
-                # two relationships look joined
-                if nd != d and c in self.used:
-                    step += 150
+                side = [(nc[0], nc[1] - 1), (nc[0], nc[1] + 1)] if orient == "H" else \
+                    [(nc[0] - 1, nc[1]), (nc[0] + 1, nc[1])]
+                if any(orient in self.used.get(q, ()) for q in side):   # keep a gap to a parallel line
+                    step += NEAR
+                if nd != d and c in self.used:         # never turn on, or pass through a corner of, another line
+                    step += self.corner_cost
                 if nc in self.corners:
-                    step += 150
+                    step += self.corner_cost
+                if nc in self.soft:
+                    step += self.soft_cost
                 ns = (nc, nd)
                 if cost + step < best.get(ns, 1e18):
-                    best[ns] = cost + step
-                    prev[ns] = (st, None)
+                    best[ns], prev[ns] = cost + step, (st, None)
                     heapq.heappush(pq, (cost + step, ns))
         if not found:
             raise SystemExit(f"no route {a} -> {b}")
@@ -223,15 +380,37 @@ class Router:
                 self.corners.add(a1)
         for i, cell in enumerate(cells):
             o = set()
-            if i > 0 and cells[i - 1][1] == cell[1]:
+            if i and cells[i - 1][1] == cell[1]:
                 o.add("H")
-            if i > 0 and cells[i - 1][0] == cell[0]:
+            if i and cells[i - 1][0] == cell[0]:
                 o.add("V")
             self.used.setdefault(cell, set()).update(o or {"H", "V"})
+        self.points.update({start_port[0], goal[0]})
         self.port_used[(a, start_port[2])] = self.port_used.get((a, start_port[2]), 0) + 1
         self.port_used[(b, goal[2])] = self.port_used.get((b, goal[2]), 0) + 1
         pts = [start_port[0]] + [(cx * G, cy * G) for cx, cy in cells] + [goal[0]]
         return simplify(pts), start_port[2], goal[2]
+
+    def self_loop(self, box):
+        """A relationship of a table with itself: out of the right side and back in, lower down (a table with
+        columns), or out of the left side and back in from below (an entity box of the conceptual ERD, with room
+        for the diamond on the first segment)."""
+        x, y, w, h = box
+        if self.head:
+            y1, y2 = snap(y + self.head + (h - self.head) * 0.3), snap(y + self.head + (h - self.head) * 0.7)
+            xo = x + w + 4 * G
+            pts = [(x + w, y1), (xo, y1), (xo, y2), (x + w, y2)]
+            out = (1, 0), (1, 0)
+        else:   # left side, where an entity of the conceptual ERD has the fewest lines
+            ym, xo, yb = snap(y + h / 2), x - 14 * G, y + h + 6 * G
+            xb = snap(x + w * 0.25)
+            pts = [(x, ym), (xo, ym), (xo, yb), (xb, yb), (xb, y + h)]
+            out = (-1, 0), (0, 1)
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            for gx in range(min(ax, bx) // G, max(ax, bx) // G + 1):
+                for gy in range(min(ay, by) // G, max(ay, by) // G + 1):
+                    self.used.setdefault((gx, gy), set()).update({"H", "V"})
+        return pts, *out
 
 
 def simplify(pts):
@@ -244,92 +423,40 @@ def simplify(pts):
     return out
 
 
-# ------------------------------------------------------------------------------------------------ SVG
-class Svg:
-    def __init__(self, W, H):
-        self.W, self.H, self.parts = W, H, []
-
-    def add(self, s):
-        self.parts.append(s)
-
-    def line(self, pts, w=1.2):
-        d = " ".join(f"{x},{y}" for x, y in pts)
-        self.add(f'<polyline points="{d}" fill="none" stroke="currentColor" stroke-width="{w}"/>')
-
-    def text(self, x, y, s, size=11, anchor="start", bold=False):
-        b = ' font-weight="bold"' if bold else ""
-        self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}"{b} '
-                 f'fill="currentColor">{html.escape(s)}</text>')
-
-    def rect(self, x, y, w, h):
-        self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="currentColor" '
-                 f'stroke-width="1.2"/>')
-
-    def svg(self, label):
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.W} {self.H}" width="{self.W}" '
-                f'height="{self.H}" role="img" aria-label="{html.escape(label)}" font-family="{FONT}" '
-                f'style="color:#000">' + "".join(self.parts) + "</svg>")
+def manhattan(a, b):
+    return abs(a[0] + a[2] / 2 - b[0] - b[2] / 2) + abs(a[1] + a[3] / 2 - b[1] - b[3] / 2)
 
 
-def render_png(svg_path, png_path, W, H, scale=2):
-    page = (f'<html><body style="margin:0;background:#fff">'
-            f'{svg_path.read_text(encoding="utf-8")}</body></html>')
-    with tempfile.TemporaryDirectory() as tmp:
-        h = Path(tmp) / "page.html"
-        h.write_text(page, encoding="utf-8")
-        subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        f"--force-device-scale-factor={scale}", f"--window-size={W},{H + 200}",
-                        f"--screenshot={png_path}", h.as_uri()], check=True, capture_output=True)
-    # the browser window is taller than the drawing (its chrome eats part of the height); crop to the SVG
-    subprocess.run(["python3", "-c", "import sys; from PIL import Image; im = Image.open(sys.argv[1]); "
-                    "im.crop((0, 0, int(sys.argv[2]), int(sys.argv[3]))).save(sys.argv[1])",
-                    str(png_path), str(W * scale), str(H * scale)], check=True)
+def seglen(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def marker(svg, p, d, kind):
-    """Crow's-foot end marks at point p (box edge), d = outward direction from the box."""
-    px, py = p
-    dx, dy = d
-    nx, ny = -dy, dx
-    at = lambda t, s=0: (px + dx * t + nx * s, py + dy * t + ny * s)  # noqa: E731
-    if kind == "many":
-        for s in (-7, 0, 7):
-            svg.line([at(0, s), at(12)])
-        svg.line([at(16, -6), at(16, 6)])
-    elif kind == "one":
-        svg.line([at(9, -6), at(9, 6)])
-        svg.line([at(14, -6), at(14, 6)])
-    else:  # zero or one
-        svg.line([at(9, -6), at(9, 6)])
-        cx, cy = at(18)
-        svg.add(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#fff" stroke="currentColor" stroke-width="1.2"/>')
+# ================================================================================================================ drawio
+BASE = "strokeColor=default;fontColor=default;fillColor=none;html=1;whiteSpace=wrap;"
 
 
-# ------------------------------------------------------------------------------------------------ drawio
-def drawio_xml(cells):
-    body = "".join(cells)
-    return ('<mxfile host="srs-erd"><diagram name="Page-1" id="p1"><mxGraphModel grid="0" page="0" '
+def mxfile(cells, name):
+    return (f'<mxfile host="srs-erd"><diagram name="{html.escape(name)}" id="p1"><mxGraphModel grid="0" page="0" '
             'background="none"><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
-            f"{body}</root></mxGraphModel></diagram></mxfile>\n")
+            + "".join(cells) + "</root></mxGraphModel></diagram></mxfile>\n")
 
 
-def dv(cid, x, y, w, h, value, style):
-    v = html.escape(value, quote=True)
-    return (f'<mxCell id="{cid}" value="{v}" style="strokeColor=default;fontColor=default;fillColor=none;'
-            f'html=1;whiteSpace=wrap;{style}" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" '
-            f'height="{h}" as="geometry"/></mxCell>')
+def vertex(cid, x, y, w, h, value, style, parent="1", extra=""):
+    return (f'<mxCell id="{cid}" value="{html.escape(value, quote=True)}" style="{BASE}{style}" vertex="1" '
+            f'parent="{parent}"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry">{extra}'
+            f'</mxGeometry></mxCell>')
 
 
-def de(cid, pts, style, src=None, dst=None, box_s=None, box_d=None):
+def edge(cid, pts, style, src=None, dst=None, box_s=None, box_d=None):
     inner = "".join(f'<mxPoint x="{x}" y="{y}"/>' for x, y in pts[1:-1])
     arr = f'<Array as="points">{inner}</Array>' if inner else ""
     attach = ""
     if src:
-        (x, y, w, h) = box_s
+        x, y, w, h = box_s
         attach += f' source="{src}"'
         style += f"exitX={(pts[0][0] - x) / w:.4f};exitY={(pts[0][1] - y) / h:.4f};exitPerimeter=0;"
     if dst:
-        (x, y, w, h) = box_d
+        x, y, w, h = box_d
         attach += f' target="{dst}"'
         style += f"entryX={(pts[-1][0] - x) / w:.4f};entryY={(pts[-1][1] - y) / h:.4f};entryPerimeter=0;"
     return (f'<mxCell id="{cid}" style="edgeStyle=none;rounded=0;html=1;strokeColor=default;{style}" edge="1" '
@@ -338,158 +465,314 @@ def de(cid, pts, style, src=None, dst=None, box_s=None, box_d=None):
             f'<mxPoint x="{pts[-1][0]}" y="{pts[-1][1]}" as="targetPoint"/></mxGeometry></mxCell>')
 
 
-# ------------------------------------------------------------------------------------------------ logical
-ROW_H, HEAD_H = 17, 26
+def save(cells, stem, name):
+    FIG.mkdir(exist_ok=True)
+    src = FIG / f"{stem}.drawio"
+    src.write_text(mxfile(cells, name), encoding="utf-8")
+    print(export_png(src))
 
 
-def logical():
+# ================================================================================================================ figures
+HEAD_H, ROW_H, KEY_W = 26, 18, 40
+
+
+def route_all(rels, boxes, router):
+    """Route the relationships shortest first; yields (rel, points, child side, parent side) one at a time, so the
+    caller can block what it adds (a diamond) before the next line is routed."""
+    for r in sorted((r for r in rels if r.drawn), key=lambda r: manhattan(boxes[r.child], boxes[r.parent])):
+        if r.child == r.parent:
+            yield (r, *router.self_loop(boxes[r.child]))
+        else:
+            yield (r, *router.route(r.child, boxes[r.child], r.parent, boxes[r.parent]))
+
+
+def logical(tables, rels, arr):
     sizes = {}
-    for n, cols in ENTITIES.items():
-        longest = max(text_w(f"{c}: {t}", 11) for _, c, t in cols)
-        w = snap(max(text_w(n, 12.5) + 30, 44 + longest + 12) + 5)
-        h = snap(HEAD_H + ROW_H * len(cols) + 8 + 5)
-        sizes[n] = (w, h)
-    boxes, W, H = layout(sizes, col_gap=90, row_gap=80)
-    svg = Svg(W, H)
+    for n, t in tables.items():
+        longest = max(text_w(text, 11) for _, text in t.rows)
+        sizes[n] = (snap(max(text_w(n, 12) + 40, KEY_W + longest + 24)), HEAD_H + ROW_H * len(t.rows) + 6)
+    boxes, W, H = place(arr, sizes, col_gap=60, row_gap=60, block_gap=140)
     cells, ids = [], {}
     for i, (n, (x, y, w, h)) in enumerate(boxes.items()):
-        svg.rect(x, y, w, h)
-        svg.line([(x, y + HEAD_H), (x + w, y + HEAD_H)], w=1)
-        svg.text(x + w / 2, y + 18, n, size=12.5, anchor="middle", bold=True)
-        rows = []
-        for k, (key, col, typ) in enumerate(ENTITIES[n]):
-            ty = y + HEAD_H + 14 + k * ROW_H
-            svg.text(x + 8, ty, key, size=10, bold=True)
-            svg.text(x + 44, ty, f"{col}: {typ}", size=11)
-            rows.append(f'<tr><td style="width:34px;font-weight:bold;font-size:10px">{key}</td>'
-                        f'<td>{html.escape(col)}: {html.escape(typ)}</td></tr>')
-        ids[n] = f"t{i}"
-        value = (f'<div style="font-weight:bold;text-align:center;padding:4px;border-bottom:1px solid">{n}</div>'
-                 f'<table style="font-size:11px;margin:2px 6px">{"".join(rows)}</table>')
-        cells.append(dv(ids[n], x, y, w, h, value, "rounded=0;verticalAlign=top;align=left;spacing=0;"
-                                                   "overflow=fill;"))
+        tid = ids[n] = f"t{i}"
+        cells.append(vertex(tid, x, y, w, h, n, f"shape=table;startSize={HEAD_H};container=1;collapsible=0;"
+                            "childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;"
+                            "fontSize=12;"))
+        for k, (key, text) in enumerate(tables[n].rows):
+            rid = f"{tid}r{k}"
+            cells.append(vertex(rid, 0, HEAD_H + k * ROW_H, w, ROW_H, "", "shape=tableRow;horizontal=0;"
+                                "startSize=0;swimlaneHead=0;swimlaneBody=0;collapsible=0;dropTarget=0;"
+                                "points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;",
+                                parent=tid))
+            cells.append(vertex(f"{rid}k", 0, 0, KEY_W, ROW_H, key, "shape=partialRectangle;connectable=0;top=0;"
+                                "left=0;bottom=0;right=0;fontStyle=1;fontSize=10;overflow=hidden;", parent=rid,
+                                extra=f'<mxRectangle width="{KEY_W}" height="{ROW_H}" as="alternateBounds"/>'))
+            cells.append(vertex(f"{rid}c", KEY_W, 0, w - KEY_W, ROW_H, text, "shape=partialRectangle;connectable=0;"
+                                "top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;"
+                                "overflow=hidden;", parent=rid,
+                                extra=f'<mxRectangle width="{w - KEY_W}" height="{ROW_H}" as="alternateBounds"/>'))
     router = Router(boxes, W, H)
-    order = sorted(RELS, key=lambda r: manhattan(boxes[r[0]], boxes[r[1]]))
-    for k, (child, parent, _, opt) in enumerate(order):
-        pts, dc, dp = router.route(child, boxes[child], parent, boxes[parent])
-        svg.line(pts)
-        marker(svg, pts[0], dc, "many")
-        marker(svg, pts[-1], dp, "zero" if opt else "one")
-        cells.append(de(f"r{k}", pts, f"startArrow=ERmany;startFill=0;endArrow={'ERzeroToOne' if opt else 'ERmandOne'};"
-                                      "endFill=0;", ids[child], ids[parent], boxes[child], boxes[parent]))
-    save(svg, cells, "fig_1_4_6_logical_erd", W, H, "Logical ERD of SAWP: tables, typed columns and relationships")
+    for k, (r, pts, _, _) in enumerate(route_all(rels, boxes, router)):
+        child_end = "ERzeroToOne" if r.one_to_one else "ERmany"
+        parent_end = "ERmandOne" if r.required else "ERzeroToOne"
+        cells.append(edge(f"e{k}", pts, f"startArrow={child_end};startFill=0;endArrow={parent_end};endFill=0;"
+                          "startSize=10;endSize=10;", ids[r.child], ids[r.parent], boxes[r.child], boxes[r.parent]))
+    save(cells, "fig_1_4_6_logical_erd", "Logical ERD")
 
 
-def manhattan(a, b):
-    return abs(a[0] + a[2] / 2 - b[0] - b[2] / 2) + abs(a[1] + a[3] / 2 - b[1] - b[3] / 2)
-
-
-# ------------------------------------------------------------------------------------------------ conceptual
 DW, DH = 96, 44
 
 
-def conceptual():
-    sizes = {n: (snap(max(150, text_w(n, 12.5) + 30)), 40) for n in ENTITIES}
-    boxes, W, H = layout(sizes, col_gap=180, row_gap=240)
-    svg = Svg(W, H)
+CW, CH = 330, 190          # conceptual ERD: grid cell (an entity box sits in the middle of its cell)
+
+
+def _clip_box(cx, cy, w, h, tx, ty):
+    """Point where the line from the centre (cx, cy) of a w x h box towards (tx, ty) leaves the box."""
+    dx, dy = tx - cx, ty - cy
+    if dx == 0 and dy == 0:
+        return cx, cy
+    t = min((w / 2) / abs(dx) if dx else 1e9, (h / 2) / abs(dy) if dy else 1e9)
+    return cx + dx * t, cy + dy * t
+
+
+def _clip_diamond(cx, cy, tx, ty):
+    """Point where the line from the centre of a diamond towards (tx, ty) meets its border."""
+    dx, dy = tx - cx, ty - cy
+    t = 1 / (abs(dx) / (DW / 2) + abs(dy) / (DH / 2))
+    return cx + dx * t, cy + dy * t
+
+
+def _seg_box(p, q, box, pad=12):
+    """True when the segment p-q passes through the box (x, y, w, h) grown by pad (Liang-Barsky)."""
+    x0, y0, x1, y1 = box[0] - pad, box[1] - pad, box[0] + box[2] + pad, box[1] + box[3] + pad
+    if max(p[0], q[0]) < x0 or min(p[0], q[0]) > x1 or max(p[1], q[1]) < y0 or min(p[1], q[1]) > y1:
+        return False                                   # quick reject: bounding boxes apart
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    t0, t1 = 0.0, 1.0
+    for pk, qk in ((-dx, p[0] - x0), (dx, x1 - p[0]), (-dy, p[1] - y0), (dy, y1 - p[1])):
+        if pk == 0:
+            if qk < 0:
+                return False
+        else:
+            t = qk / pk
+            if pk < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+    return t0 < t1
+
+
+def _cross(p1, p2, p3, p4):
+    if len({p1, p2, p3, p4}) < 4:
+        return False
+
+    def o(a, b, c):
+        v = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        return (v > 0) - (v < 0)
+    return o(p1, p2, p3) != o(p1, p2, p4) and o(p3, p4, p1) != o(p3, p4, p2)
+
+
+def grid_layout(tables, rels, arr, sizes, cols=9, rows=7, iters=30000, seeds=(7, 11, 23, 42)):
+    """Conceptual ERD, as in the G81 sample: hub entities in the middle and straight (also diagonal) lines to the
+    entities they are related to, with the diamond in the middle of the line. Every entity gets a cell of a
+    cols x rows grid, chosen by simulated annealing. Cost of a placement: the length of every relationship (squared,
+    so long lines are rare; the 8 cells around an entity are all near), every crossing of two relationships, and a
+    relationship line passing through another entity. Runs from several fixed seeds and keeps the cheapest, so the
+    result is the same on every run."""
+    import math
+    import random
+    names = list(tables)
+    edges = [(r.child, r.parent) for r in rels if r.drawn and r.child != r.parent]
+    inc = {n: [i for i, (a, b) in enumerate(edges) if n in (a, b)] for n in names}
+    start, W0, H0 = place(arr, {n: (100, 60) for n in names}, col_gap=20, row_gap=20, block_gap=60)
+    pos, taken = {}, {}
+
+    def centre(n):
+        c, r = pos[n]
+        return (c * CW + CW / 2, r * CH + CH / 2)
+
+    def box(n):
+        x, y = centre(n)
+        w, h = sizes[n]
+        return (x - w / 2, y - h / 2, w, h)
+
+    def edge_cost(i):
+        a, b = edges[i]
+        pa, pb = centre(a), centre(b)
+        d = math.hypot((pa[0] - pb[0]) / CW, (pa[1] - pb[1]) / CH)
+        cost = 1.5 * d * d
+        for n in names:                                # a line through another entity
+            if n not in (a, b) and _seg_box(pa, pb, box(n)):
+                cost += 25
+        return cost
+
+    def through(n):
+        """Lines of other relationships that pass through entity n."""
+        bx = box(n)
+        return sum(25 for i, (a, b) in enumerate(edges) if n not in (a, b) and _seg_box(centre(a), centre(b), bx))
+
+    def crossings(i, skip):
+        a, b = edges[i]
+        pa, pb = pos[a], pos[b]
+        return sum(1 for j, (c, d) in enumerate(edges) if j != i and j not in skip and _cross(pa, pb, pos[c], pos[d]))
+
+    def node_cost(ns):
+        ids = sorted({i for n in ns for i in inc[n]})
+        return (sum(edge_cost(i) for i in ids) + 8.0 * sum(crossings(i, set(ids[:k])) for k, i in enumerate(ids))
+                + sum(through(n) for n in ns))
+
+    def anneal(seed):
+        rnd = random.Random(seed)
+        pos.clear()
+        taken.clear()
+        for n in sorted(names, key=lambda n: (start[n][1], start[n][0])):
+            c = min(cols - 1, int(start[n][0] / W0 * cols))
+            r = min(rows - 1, int(start[n][1] / H0 * rows))
+            _, cc, rr = min((abs(cc - c) + abs(rr - r), cc, rr) for cc in range(cols) for rr in range(rows)
+                            if (cc, rr) not in taken)
+            pos[n], taken[(cc, rr)] = (cc, rr), n
+        T0, T1 = 8.0, 0.05
+        for it in range(iters):
+            T = T0 * (T1 / T0) ** (it / iters)
+            n = rnd.choice(names)
+            c0, r0 = pos[n]
+            if rnd.random() < 0.7:
+                cc, rr = max(0, min(cols - 1, c0 + rnd.randint(-2, 2))), max(0, min(rows - 1, r0 + rnd.randint(-2, 2)))
+            else:
+                cc, rr = rnd.randrange(cols), rnd.randrange(rows)
+            if (cc, rr) == (c0, r0):
+                continue
+            other = taken.get((cc, rr))
+            moved = [n] + ([other] if other else [])
+            before = node_cost(moved)
+            del taken[(c0, r0)]
+            if other:
+                pos[other], taken[(c0, r0)] = (c0, r0), other
+            pos[n], taken[(cc, rr)] = (cc, rr), n
+            after = node_cost(moved)
+            if after <= before or rnd.random() < math.exp((before - after) / T):
+                continue
+            del taken[(cc, rr)]
+            if other:
+                pos[other], taken[(cc, rr)] = (cc, rr), other
+                del taken[(c0, r0)]
+            pos[n], taken[(c0, r0)] = (c0, r0), n
+        return node_cost(names)
+
+    best = None
+    for seed in seeds:
+        cost = anneal(seed)
+        if best is None or cost < best[0]:
+            best = (cost, dict(pos))
+    pos = best[1]
+    used_c = sorted({c for c, _ in pos.values()})
+    used_r = sorted({r for _, r in pos.values()})
+    return {n: (used_c.index(c), used_r.index(r)) for n, (c, r) in pos.items()}, len(used_c), len(used_r)
+
+
+def conceptual(tables, rels, arr):
+    sizes = {n: (snap(max(170, text_w(n, 12.5) + 40)), 50) for n in tables}
+    grid, ncols, nrows = grid_layout(tables, rels, arr, sizes)
+    boxes = {n: (snap(40 + c * CW + (CW - sizes[n][0]) / 2), snap(40 + r * CH + (CH - sizes[n][1]) / 2),
+                 *sizes[n]) for n, (c, r) in grid.items()}
     cells, ids = [], {}
     for i, (n, (x, y, w, h)) in enumerate(boxes.items()):
-        svg.rect(x, y, w, h)
-        svg.text(x + w / 2, y + 25, n, size=12.5, anchor="middle", bold=True)
         ids[n] = f"t{i}"
-        cells.append(dv(ids[n], x, y, w, h, n, "rounded=0;fontStyle=1;"))
-    router = Router(boxes, W, H, margin=30, stub=30, head=0)
-    order = sorted(RELS, key=lambda r: manhattan(boxes[r[0]], boxes[r[1]]))
-    for k, (child, parent, verb, _) in enumerate(order):
-        pts, dc, dp = router.route(child, boxes[child], parent, boxes[parent])
-        # diamond on a segment, as central as possible, clear of tables, other lines and diamonds;
-        # the line stops at its corners
-        own = {(x // G, y // G) for x, y in cells_of(pts)}
-        place = None        # (conflicts, centre offset, segment, x, y): fewest conflicts, then most central
-        for i in range(len(pts) - 1):
-            (ax, ay), (bx, by) = pts[i], pts[i + 1]
-            n = seglen(pts[i], pts[i + 1]) // G
-            for k in range(n + 1):
-                mx, my = snap(ax + (bx - ax) * k / n), snap(ay + (by - ay) * k / n)
-                if seglen((mx, my), (ax, ay)) < DW / 2 + 18 or seglen((mx, my), (bx, by)) < DW / 2 + 18:
-                    continue
-                cand = (conflicts(router, mx, my, own), -n, abs(k - n / 2), i, mx, my)
-                if place is None or cand < place:
-                    place = cand
-        if not place:
-            raise SystemExit(f"no room for the diamond of {child} -> {parent}")
-        if place[0]:
-            print(f"warning: diamond of {child} -> {parent} touches {place[0]} cells of other lines")
-        place = place[3:]
-        i, mx, my = place
-        (ax, ay), (bx, by) = pts[i], pts[i + 1]
-        horiz = ay == by
-        dw, dh = DW, DH
-        if horiz:
-            s1 = (mx - dw / 2 if bx > ax else mx + dw / 2, my)
-            s2 = (mx + dw / 2 if bx > ax else mx - dw / 2, my)
-        else:
-            s1 = (mx, my - dh / 2 if by > ay else my + dh / 2)
-            s2 = (mx, my + dh / 2 if by > ay else my - dh / 2)
-        first, second = pts[:i + 1] + [s1], [s2] + pts[i + 1:]
-        router.block(mx - dw / 2, my - dh / 2, dw, dh)
-        svg.line(first)
-        svg.line(second)
-        svg.add(f'<polygon points="{mx},{my - dh / 2} {mx + dw / 2},{my} {mx},{my + dh / 2} {mx - dw / 2},{my}" '
-                f'fill="none" stroke="currentColor" stroke-width="1.2"/>')
-        svg.text(mx, my + 4, verb, size=10.5, anchor="middle")
-        for p, d, lab in ((pts[0], dc, "N"), (pts[-1], dp, "1")):
-            nx, ny = -d[1], d[0]
-            svg.text(p[0] + d[0] * 13 + nx * 9, p[1] + d[1] * 13 + ny * 9 + 4, lab, size=10.5, anchor="middle")
-        did = f"d{k}"
-        cells.append(dv(did, mx - dw / 2, my - dh / 2, dw, dh, verb, "rhombus;fontSize=10;"))
-        cells.append(de(f"r{k}a", first, "endArrow=none;startArrow=none;", ids[child], None, boxes[child]))
-        cells.append(de(f"r{k}b", second, "endArrow=none;startArrow=none;", None, ids[parent], None, boxes[parent]))
-        for p, d, lab in ((pts[0], dc, "N"), (pts[-1], dp, "1")):
-            nx, ny = -d[1], d[0]
-            cx, cy = p[0] + d[0] * 13 + nx * 9, p[1] + d[1] * 13 + ny * 9
-            cells.append(dv(f"l{k}{lab}", cx - 8, cy - 8, 16, 16, lab, "text;strokeColor=none;fontSize=10;"))
-    save(svg, cells, "fig_1_4_5_conceptual_erd", W, H, "Conceptual ERD of SAWP: entities and relationships")
+        cells.append(vertex(ids[n], x, y, w, h, n, "rounded=0;fontStyle=1;fontSize=12;"))
+    drawn = [x for x in rels if x.drawn]
+    # straight lines first (box centre to box centre); relationships between the same two entities side by side
+    pair = {}
+    for r in drawn:
+        if r.child != r.parent:
+            pair.setdefault(frozenset((r.child, r.parent)), []).append(r)
+    segs = {}
+    for group in pair.values():
+        for k, r in enumerate(group):
+            bc, bp = boxes[r.child], boxes[r.parent]
+            cc = (bc[0] + bc[2] / 2, bc[1] + bc[3] / 2)
+            cp = (bp[0] + bp[2] / 2, bp[1] + bp[3] / 2)
+            dx, dy = cp[0] - cc[0], cp[1] - cc[1]
+            n = max(1e-9, (dx * dx + dy * dy) ** 0.5)
+            off = (k - (len(group) - 1) / 2) * 56      # sideways offset of a parallel relationship
+            ox, oy = -dy / n * off, dx / n * off
+            cc, cp = (cc[0] + ox, cc[1] + oy), (cp[0] + ox, cp[1] + oy)
+            segs[id(r)] = (_clip_box(*cc, bc[2] - 2 * abs(ox) if abs(dy) > abs(dx) else bc[2],
+                                     bc[3] - 2 * abs(oy) if abs(dx) > abs(dy) else bc[3], *cp),
+                           _clip_box(*cp, bp[2] - 2 * abs(ox) if abs(dy) > abs(dx) else bp[2],
+                                     bp[3] - 2 * abs(oy) if abs(dx) > abs(dy) else bp[3], *cc))
+    placed = []                                         # diamonds already placed: (x, y)
+
+    def free_spot(x, y):
+        if any(abs(x - px) < DW + 8 and abs(y - py) < DH + 8 for px, py in placed):
+            return False
+        return not any(_seg_box((x - DW / 2, y), (x + DW / 2, y), b, pad=6) or
+                       _seg_box((x, y - DH / 2), (x, y + DH / 2), b, pad=6) for b in boxes.values())
+
+    def length(r):
+        if r.child == r.parent:
+            return 0
+        (ax, ay), (bx, by) = segs[id(r)]
+        return abs(ax - bx) + abs(ay - by)
+
+    # short lines first: their diamond has no room to move; a long line moves its diamond along the line instead
+    for k, r in enumerate(sorted(drawn, key=length)):
+        bc, bp = boxes[r.child], boxes[r.parent]
+        if r.child == r.parent:                         # self relationship: a diamond at the freest corner
+            x, y, w, h = bc
+            best = None
+            for sx, sy in ((1, -1), (1, 1), (-1, -1), (-1, 1)):
+                mx = x + w / 2 + sx * (w / 2 + DW / 2 + 30)
+                my = y + h / 2 + sy * (h / 2 + DH / 2 + 30)
+                pa = (x + w / 2 + sx * w * 0.3, y + h / 2 + sy * h / 2)       # leaves the top / bottom side
+                pb = (x + w / 2 + sx * w / 2, y + h / 2 + sy * h * 0.1)       # comes back on the left / right side
+                clash = sum(1 for (u, v) in segs.values() if _seg_box(u, v, (mx - DW / 2, my - DH / 2, DW, DH)))
+                clash += 0 if free_spot(mx, my) else 10
+                if best is None or clash < best[0]:
+                    best = (clash, mx, my, pa, pb)
+            _, mx, my, pa, pb = best
+            s1, s2 = _clip_diamond(mx, my, *pa), _clip_diamond(mx, my, *pb)
+            line_a, line_b = [pa, s1], [s2, pb]
+            ends = ((pa, (s1[0] - pa[0], s1[1] - pa[1])), (pb, (s2[0] - pb[0], s2[1] - pb[1])))
+        else:                                           # diamond in the middle, or moved along the line if taken
+            ea, eb = segs[id(r)]
+            for t in [0.5] + [0.5 + sgn * i / 40 for i in range(1, 13) for sgn in (-1, 1)]:
+                mx, my = ea[0] + (eb[0] - ea[0]) * t, ea[1] + (eb[1] - ea[1]) * t
+                if free_spot(mx, my):
+                    break
+            else:
+                mx, my = (ea[0] + eb[0]) / 2, (ea[1] + eb[1]) / 2
+            s1, s2 = _clip_diamond(mx, my, *ea), _clip_diamond(mx, my, *eb)
+            line_a, line_b = [ea, s1], [s2, eb]
+            ends = ((ea, (s1[0] - ea[0], s1[1] - ea[1])), (eb, (s2[0] - eb[0], s2[1] - eb[1])))
+        mx, my = round(mx), round(my)
+        placed.append((mx, my))
+        r1 = lambda q: (round(q[0], 1), round(q[1], 1))  # noqa: E731
+        cells.append(vertex(f"d{k}", mx - DW / 2, my - DH / 2, DW, DH, r.verb, "rhombus;fontSize=10;"))
+        cells.append(edge(f"e{k}a", [r1(q) for q in line_a], "endArrow=none;startArrow=none;", ids[r.child], None, bc))
+        cells.append(edge(f"e{k}b", [r1(q) for q in line_b], "endArrow=none;startArrow=none;", None, ids[r.parent],
+                          None, bp))
+        for (q, d), lab, tag in zip(ends, ("1" if r.one_to_one else "N", "1"), ("c", "p")):
+            n = max(1e-9, (d[0] ** 2 + d[1] ** 2) ** 0.5)
+            ux, uy = d[0] / n, d[1] / n                 # along the line, away from the entity
+            lx, ly = q[0] + ux * 16 - uy * 10, q[1] + uy * 16 + ux * 10
+            cells.append(vertex(f"l{k}{tag}", round(lx - 8), round(ly - 8), 16, 16, lab,
+                                "text;strokeColor=none;fontSize=10;align=center;verticalAlign=middle;"))
+    save(cells, "fig_1_4_5_conceptual_erd", "Conceptual ERD")
 
 
-def seglen(a, b):
-    return abs(a[0] - b[0]) + abs(a[1] - b[1])
-
-
-def cells_of(pts):
-    out = []
-    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-        n = max(seglen((ax, ay), (bx, by)) // G, 1)
-        out += [(ax + (bx - ax) * k / n, ay + (by - ay) * k / n) for k in range(n + 1)]
-    return out
-
-
-def conflicts(router, mx, my, own):
-    """Number of grid cells of tables, diamonds or other lines a diamond centred at (mx, my) would touch."""
-    bad = 0
-    for gx in range(int(mx - DW / 2 - 6) // G, int(mx + DW / 2 + 6) // G + 1):
-        for gy in range(int(my - DH / 2 - 6) // G, int(my + DH / 2 + 6) // G + 1):
-            if (gx, gy) in own:
-                continue
-            if (gx, gy) in router.hard:
-                bad += 100
-            elif (gx, gy) in router.used:
-                bad += 1
-    return bad
-
-
-def save(svg, cells, stem, W, H, label):
-    FIG.mkdir(exist_ok=True)
-    sp = FIG / f"{stem}.svg"
-    sp.write_text(svg.svg(label), encoding="utf-8")
-    (FIG / f"{stem}.drawio").write_text(drawio_xml(cells), encoding="utf-8")
-    png = FIG / f"{stem}.png"
-    if png.exists():
-        png.chmod(0o644)
-    render_png(sp, png, W, H)
-    print(png)
+def main():
+    tables, rels, notes = load_model()
+    drawn = sum(r.drawn for r in rels)
+    print(f"{len(tables)} entities ({sum(t.planned for t in tables.values())} planned), {len(rels)} foreign keys, "
+          f"{drawn} drawn as relationships")
+    for line in notes + srs_differences(tables):
+        print("note:", line)
+    if "--check" in sys.argv:
+        return
+    arr = arrange(tables, rels)
+    logical(tables, rels, arr)
+    conceptual(tables, rels, arr)
 
 
 if __name__ == "__main__":
-    logical()
-    conceptual()
+    main()

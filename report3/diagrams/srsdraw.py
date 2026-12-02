@@ -182,8 +182,14 @@ def export_png(src: Path, scale: int = 2) -> Path:
     out = src.with_suffix(".png")
     with tempfile.TemporaryDirectory() as tmp:
         tmp_png = Path(tmp) / out.name
-        r = subprocess.run(["drawio", "-x", "-f", "png", "-s", str(scale), "-b", "12", "-o", str(tmp_png), str(src),
-                            "--no-sandbox"], capture_output=True, text=True)
+        cmd = ["drawio", "-x", "-f", "png", "-s", str(scale), "-b", "12", "-o", str(tmp_png), str(src), "--no-sandbox"]
+        for attempt in (1, 2):                         # draw.io sometimes hangs: stop it and try once more
+            try:
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+                break
+            except subprocess.TimeoutExpired:
+                if attempt == 2:
+                    raise RuntimeError(f"draw.io export of {src.name} timed out twice")
         if not tmp_png.exists():
             raise RuntimeError(f"draw.io export failed: {r.stderr[-500:]}")
         if out.exists():

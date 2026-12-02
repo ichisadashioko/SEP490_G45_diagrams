@@ -9,7 +9,7 @@ and its PNG is built from that source. PNG files are build output and are never 
 | Folder | Source | Output |
 | --- | --- | --- |
 | `report2/diagrams/fig_*.py` | Pillow scripts (use `report4/sawpdraw`) | `report2/images/*.png` |
-| `report3/diagrams/fig_*.py` | write `.drawio` via `srsdraw.py`, exported by the draw.io CLI; the ERDs are SVG rendered by headless Chrome | `report3/figures/*.drawio`, `*.svg`, `*.png` |
+| `report3/diagrams/fig_*.py` | write `.drawio` via `srsdraw.py`, exported by the draw.io CLI; the ERDs are generated from the app schema (below) | `report3/figures/*.drawio`, `*.png` |
 | `report4/diagrams/fig_*.py` | Pillow scripts (`report4/sawpdraw`); ERD from `report4/data/schema.json` | `report4/images/*.png` |
 | `report4/diagrams/export_drawio.py` | the same scripts recorded as draw.io cells | `report4/drawio/figure_<n>/*.drawio`, `*.png` |
 | `report4/live_fig_1_1_1/` | fixes of the team's live draw.io file (Figures 1.1.1 and 1.2.1) | `fig_1_1_1_*.png`, `fig_1_2_1_*.png` |
@@ -22,8 +22,7 @@ text crossed by a line) are in the report project's `CLAUDE.md`.
 ## Build locally
 
 Needs Python 3 with Pillow (`python3 -m pip install -r requirements.txt`), the draw.io desktop app as `drawio` on
-`PATH`, the Liberation fonts, `rsvg-convert` (only for stand-alone `.svg` files) and Chrome or Chromium for the
-Report 3 ERDs (`$CHROME`, or `chromium` / `google-chrome` on `PATH`). No Docker.
+`PATH`, the Liberation fonts and `rsvg-convert` (only for stand-alone `.svg` files). No Docker.
 
 ```bash
 python3 build.py              # all reports
@@ -32,6 +31,34 @@ python3 build.py --list       # what would run
 ```
 
 The PNG files are written next to their sources and copied to `dist/<report>/…`.
+
+## Report 3 ERDs (generated)
+
+`report3/diagrams/fig_1_4_5_1_4_6_erd.py` draws Figure 1.4.5 (conceptual, Chen) and Figure 1.4.6 (logical, tables
+with typed columns and crow's feet) without any hand placement:
+
+- **Tables** come from the app: `report3/data/schema.json`, extracted from the EF Core model snapshot. Refresh it
+  after a migration (in the report project, where `code/` is checked out):
+
+  ```bash
+  python3 docs/final/report4_sdd/tools/extract_schema.py --out docs/diagrams/report3/data/schema.json
+  ```
+
+- **SRS overlay** (`report3/diagrams/erd_overlay.py`): tables left out (out of scope), planned entities that the
+  app does not have yet, the feature group of each table, and the relationship names. A new table in no group stops
+  the build. A foreign key to User is drawn only when it has a name there; the others are shown as `→ User` in their
+  table.
+- **Layout:** logical ERD: each feature group is a block (parents above children), and blocks are placed so that
+  related groups are neighbours. Conceptual ERD, in the style of the G81 sample: entities on a grid optimised by simulated
+  annealing, hubs in the middle, every relationship one straight (also diagonal) line with its diamond in the middle,
+  few crossings and never through an entity (fixed seeds, so the result is the same on every run). Logical ERD lines
+  are routed orthogonally around the tables. A run takes about 7 minutes.
+- **Check:** every run prints how the drawn entities differ from the SRS entity table (1.4.6).
+
+```bash
+python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py           # both figures
+python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model and differences only
+```
 
 ## Formatting .drawio files
 
