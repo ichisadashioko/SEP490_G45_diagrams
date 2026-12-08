@@ -4,12 +4,13 @@ Content (entities, relationships, names, 1 / N) comes from the same model as the
 (fig_1_4_5_1_4_6_erd.load_model: the app schema plus erd_overlay); only the placement is chosen by hand here (POS,
 ROUTES), so a new table or relationship stops the build until it is placed.
 
-Style of the G81 sample (docs/sample/SEP490_G81_Report3_SRS.docx, Figure 1.4.5), confirmed by the user on 30/11/2026:
+Style of the G81 sample (SEP490_G81_Report3_SRS.docx, Figure 1.4.5), confirmed by the user on 30/11/2026:
 entities are yellow boxes (#ffff33, black border, bold name), relationships are peach diamonds (#ffe6cc, orange
 border #d79b00) on straight lines, also diagonal, with 1 / N at the entity ends. Hub entities sit in the middle.
 
-The build checks the drawing: a line through an entity or another relationship's diamond, and diamonds that overlap
-or touch an entity, are reported.
+The build checks the drawing: a line through an entity or another relationship's diamond, diamonds that overlap or
+touch an entity, and a 1 / N label with no clear spot (labels are placed where they touch no entity, diamond, line
+or other label) are reported.
 
 Output: ../figures/fig_1_4_5_conceptual_erd_g81.svg (build.py renders the PNG with rsvg-convert)
 Usage:  python3 fig_1_4_5_conceptual_erd_svg.py
@@ -32,6 +33,8 @@ DW, DH = 92, 40                # diamond
 # Placement by hand: (column, row) on the grid; fractions allowed.
 POS = {
     # accounts and access (left); User and AdministrativeRequest share row 2.4, kept clear for "submits"
+    # configuration lists without relationships (top left, clear of every line)
+    "NotificationTemplate": (1.05, -0.6), "ReferenceItem": (2.25, -0.6),
     "Permission": (0, -0.6), "RolePermission": (0, 0.4), "Role": (1, 0.4), "UserRole": (2, 1.2),
     "VerificationToken": (1, 1.4), "Announcement": (0, 1.6), "AuditLog": (1, 2.4), "User": (2, 2.4),
     "Notification": (1, 3.3), "Guardian": (2, 3.7), "AccountRequest": (1, 4.6), "AccountRequestItem": (1, 5.8),
@@ -50,7 +53,10 @@ POS = {
 }
 
 # Relationships drawn as a polyline through these grid points instead of one straight line: (table, FK column).
-ROUTES = {}
+ROUTES = {
+    # "dates": round the left of the class block and over it, clear of the class lines
+    ("StudentEvaluation", "SchoolYearId"): [(2.62, 4.4), (2.62, 1.35), (5.4, 1.35)],
+}
 # Diamond position along the line (0..1, from the child entity), where the middle is taken.
 DIAMOND_AT = {
     ("AdministrativeRequest", "RequesterUserId"): 0.17,      # "submits": next to AdministrativeRequest, in a free spot
@@ -60,6 +66,8 @@ DIAMOND_AT = {
     ("Class", "HomeroomTeacherId"): 0.72,
     ("ClassPost", "ClassId"): 0.2,                           # above ClassSchedule / SchoolYear
     ("AttendanceRecord", "StudentId"): 0.3,                  # clear of the "logs" line
+    ("StaffProfile", "UserId"): 0.75,                        # "is" and "acknowledges": out of the channel
+    ("StudentEvaluation", "AcknowledgedByGuardianId"): 0.7,  # of the "dates" line left of the class block
 }
 
 
@@ -183,7 +191,62 @@ def check(boxes, items):
     return problems
 
 
-def svg(boxes, items):
+LW, LH = 9, 12                 # size of a 1 / N label (px)
+
+
+def all_segments(items):
+    segs = []
+    for it in items:
+        a = it["a"] + [clip_diamond(*it["c"], *it["a"][-1])]
+        b = [clip_diamond(*it["c"], *it["b"][0])] + it["b"]
+        segs += list(zip(a, a[1:])) + list(zip(b, b[1:]))
+    return segs
+
+
+def place_labels(boxes, items):
+    """1 / N labels: for each line end, the first clear spot near the entity. Candidates go further along the line
+    and further to the side, on both sides; a spot is clear when the label touches no entity, diamond, line or label.
+    Returns ([(x, y, text)], [problems])."""
+    segs = all_segments(items)
+    diamonds = [it["c"] for it in items]
+    placed, out, problems = [], [], []
+
+    def clear(x, y):
+        rect = (x - LW / 2, y - LH / 2, LW, LH)
+        if any(erd._seg_box((rect[0], rect[1]), (rect[0] + LW, rect[1] + LH), b, pad=3) or
+               erd._seg_box((rect[0] + LW, rect[1]), (rect[0], rect[1] + LH), b, pad=3) for b in boxes.values()):
+            return False
+        if any(abs(x - cx) / (DW / 2 + LW / 2 + 3) + abs(y - cy) / (DH / 2 + LH / 2 + 3) < 1 for cx, cy in diamonds):
+            return False
+        if any(erd._seg_box(p, q, rect, pad=3) for p, q in segs):
+            return False
+        return not any(abs(x - px) < LW + 4 and abs(y - py) < LH + 2 for px, py in placed)
+
+    for it in items:
+        r = it["r"]
+        for (p, nxt), lab in (((it["ea"], (it["a"] + [it["c"]])[1]), "1" if r.one_to_one else "N"),
+                              ((it["eb"], ([it["c"]] + it["b"])[-2]), "1")):
+            dx, dy = nxt[0] - p[0], nxt[1] - p[1]
+            n = math.hypot(dx, dy) or 1
+            ux, uy = dx / n, dy / n
+            spot = None
+            for along in (12, 16, 20, 26, 32, 40):
+                for side in (9, -9, 12, -12, 15, -15):
+                    x, y = p[0] + ux * along - uy * side, p[1] + uy * along + ux * side
+                    if clear(x, y):
+                        spot = (x, y)
+                        break
+                if spot:
+                    break
+            if spot is None:
+                problems.append(f"no clear spot for the {lab} of {r.child}.{r.column} ({r.verb})")
+                spot = (p[0] + ux * 14 - uy * 9, p[1] + uy * 14 + ux * 9)
+            placed.append(spot)
+            out.append((*spot, lab))
+    return out, problems
+
+
+def svg(boxes, items, label_spots):
     xs = [v for x, _, w, _ in boxes.values() for v in (x, x + w)] + [it["c"][0] + d for it in items for d in (-DW, DW)]
     ys = [v for _, y, _, h in boxes.values() for v in (y, y + h)] + [it["c"][1] + d for it in items for d in (-DH, DH)]
     X0, Y0 = min(xs) - M / 2, min(ys) - M / 2                   # the drawing area fits the content
@@ -206,19 +269,14 @@ def svg(boxes, items):
                       f'{cx - DW / 2:.1f},{cy:.1f}" fill="{DIAMOND_FILL}" stroke="{DIAMOND_STROKE}" stroke-width="1.2"/>')
         shapes.append(f'<text x="{cx:.1f}" y="{cy + 4:.1f}" font-size="11" text-anchor="middle" fill="#000">'
                       f'{html.escape(r.verb)}</text>')
-        for (p, nxt), lab in (((it["ea"], (it["a"] + [it["c"]])[1]), "1" if r.one_to_one else "N"),
-                              ((it["eb"], ([it["c"]] + it["b"])[-2]), "1")):
-            dx, dy = nxt[0] - p[0], nxt[1] - p[1]
-            n = math.hypot(dx, dy) or 1
-            ux, uy = dx / n, dy / n
-            lx, ly = p[0] + ux * 14 - uy * 9, p[1] + uy * 14 + ux * 9
-            labels.append(f'<text x="{lx:.1f}" y="{ly + 4:.1f}" font-size="11" text-anchor="middle" fill="#000">'
-                          f'{lab}</text>')
     for n, (x, y, w, h) in boxes.items():
         shapes.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{ENTITY_FILL}" '
                       f'stroke="#000" stroke-width="1.2"/>')
         shapes.append(f'<text x="{x + w / 2:.1f}" y="{y + h / 2 + 4.5:.1f}" font-size="12.5" font-weight="bold" '
                       f'text-anchor="middle" fill="#000">{html.escape(n)}</text>')
+    for lx, ly, lab in label_spots:
+        labels.append(f'<text x="{lx:.1f}" y="{ly + 4:.1f}" font-size="11" text-anchor="middle" fill="#000">'
+                      f'{lab}</text>')
     out += lines + shapes + labels + ["</svg>"]
     return "\n".join(out) + "\n"
 
@@ -226,10 +284,11 @@ def svg(boxes, items):
 def main():
     tables, rels, _ = erd.load_model()
     boxes, items = layout(tables, rels)
-    problems = check(boxes, items)
+    label_spots, label_problems = place_labels(boxes, items)
+    problems = check(boxes, items) + label_problems
     for p in problems:
         print("check:", p)
-    OUT.write_text(svg(boxes, items), encoding="utf-8")
+    OUT.write_text(svg(boxes, items, label_spots), encoding="utf-8")
     print(OUT, f"({len(problems)} layout problems)")
     if "--strict" in sys.argv and problems:
         sys.exit(1)

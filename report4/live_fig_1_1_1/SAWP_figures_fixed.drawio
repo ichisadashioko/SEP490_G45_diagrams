@@ -1458,7 +1458,7 @@
         <mxCell id="IHtgjCulp49tiHrHqc_y-45" edge="1" parent="1" source="IHtgjCulp49tiHrHqc_y-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;endArrow=block;endFill=0;" target="IHtgjCulp49tiHrHqc_y-31">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="IHtgjCulp49tiHrHqc_y-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;span&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;validate input and data scope, apply business rules (pub:BR-xx), write audit entries, create in-system notifications, return ApiResponse with SRS message codes&lt;/font&gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;sup class=&quot;superscript&quot;&gt;&lt;/sup&gt;&lt;/span&gt;" vertex="1">
+        <mxCell id="IHtgjCulp49tiHrHqc_y-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;span&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;validate input and data scope, apply business rules (BR-xx), write audit entries, create in-system notifications, return ApiResponse with SRS message codes&lt;/font&gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;sup class=&quot;superscript&quot;&gt;&lt;/sup&gt;&lt;/span&gt;" vertex="1">
           <mxGeometry height="300" width="320" x="1815" y="1820" as="geometry" />
         </mxCell>
         <mxCell id="IHtgjCulp49tiHrHqc_y-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;Service interfaces&lt;/b&gt;&lt;/font&gt;" vertex="1">
@@ -1514,7 +1514,7 @@
         <mxCell id="IHtgjCulp49tiHrHqc_y-61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;span&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;School:TimeZoneId · School:LunchCutoffTime = 08:30&lt;/font&gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;sup class=&quot;superscript&quot;&gt;&lt;/sup&gt;&lt;/span&gt;" vertex="1">
           <mxGeometry height="170" width="550" x="2420" y="930" as="geometry" />
         </mxCell>
-        <mxCell id="IHtgjCulp49tiHrHqc_y-62" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;append-only AuditLogs entries (pub:BR-11, pub:BR-45)&lt;/font&gt;" vertex="1">
+        <mxCell id="IHtgjCulp49tiHrHqc_y-62" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;append-only AuditLogs entries (BR-11, BR-45)&lt;/font&gt;" vertex="1">
           <mxGeometry height="170" width="550" x="2420" y="1140" as="geometry" />
         </mxCell>
         <mxCell id="IHtgjCulp49tiHrHqc_y-63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;span&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;MSG01–MSG50 with the exact Vietnamese SRS texts&lt;/font&gt;&lt;/span&gt;&lt;span class=&quot;&quot;&gt;&lt;sup class=&quot;superscript&quot;&gt;&lt;/sup&gt;&lt;/span&gt;" vertex="1">

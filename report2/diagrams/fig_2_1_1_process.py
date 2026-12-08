@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parents[1] / 'report4'))
 
 from sawpdraw.core import Canvas  # noqa: E402
 
-INK = '#000000'  # black and white only (CLAUDE.md diagram rules): no fills, no greys
+INK = '#000000'  # black and white only (README.md, Diagram rules): no fills, no greys
 INCREMENTS = [
     ('Inc. 1 · 09/10 – 29/10', ['Accounts, staff, students,', 'classes, calendar, schedule']),
     ('Inc. 2 · 30/10 – 12/11', ['Daily attendance, leave', 'requests, review, escalation']),

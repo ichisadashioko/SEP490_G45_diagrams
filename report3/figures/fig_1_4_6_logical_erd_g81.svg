@@ -1,0 +1,811 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2970 2270" width="2970" height="2270" role="img" aria-label="Logical ERD of SAWP: tables with typed columns, keys and crow's-foot relationships" font-family="Helvetica, Arial, sans-serif">
+<path d="M590,920 L630,920 L630,1010 L590,1010" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="590.0" y1="913.0" x2="603.0" y2="920.0" stroke="#000" stroke-width="1.1"/>
+<line x1="590.0" y1="920.0" x2="603.0" y2="920.0" stroke="#000" stroke-width="1.1"/>
+<line x1="590.0" y1="927.0" x2="603.0" y2="920.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="607.5" cy="920.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="597.0" y1="1003.0" x2="597.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="604.0" cy="1010.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M2250,210 L2300,210" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2250.0" y1="203.0" x2="2263.0" y2="210.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2250.0" y1="210.0" x2="2263.0" y2="210.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2250.0" y1="217.0" x2="2263.0" y2="210.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2267.5" cy="210.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2293.0" y1="217.0" x2="2293.0" y2="203.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2288.5" y1="217.0" x2="2288.5" y2="203.0" stroke="#000" stroke-width="1.1"/>
+<path d="M480,1140 L480,1082" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="473.0" y1="1140.0" x2="480.0" y2="1127.0" stroke="#000" stroke-width="1.1"/>
+<line x1="480.0" y1="1140.0" x2="480.0" y2="1127.0" stroke="#000" stroke-width="1.1"/>
+<line x1="487.0" y1="1140.0" x2="480.0" y2="1127.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="480.0" cy="1122.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="487.0" y1="1089.0" x2="473.0" y2="1089.0" stroke="#000" stroke-width="1.1"/>
+<line x1="487.0" y1="1093.5" x2="473.0" y2="1093.5" stroke="#000" stroke-width="1.1"/>
+<path d="M2420,1650 L2420,1591" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2413.0" y1="1650.0" x2="2420.0" y2="1637.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2420.0" y1="1650.0" x2="2420.0" y2="1637.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2427.0" y1="1650.0" x2="2420.0" y2="1637.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2420.0" cy="1632.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2427.0" y1="1598.0" x2="2413.0" y2="1598.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2427.0" y1="1602.5" x2="2413.0" y2="1602.5" stroke="#000" stroke-width="1.1"/>
+<path d="M420,1710 L420,1648" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="413.0" y1="1710.0" x2="420.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<line x1="420.0" y1="1710.0" x2="420.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<line x1="427.0" y1="1710.0" x2="420.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="420.0" cy="1692.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="427.0" y1="1655.0" x2="413.0" y2="1655.0" stroke="#000" stroke-width="1.1"/>
+<line x1="427.0" y1="1659.5" x2="413.0" y2="1659.5" stroke="#000" stroke-width="1.1"/>
+<path d="M2300,870 L2220,870" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2300.0" y1="877.0" x2="2287.0" y2="870.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2300.0" y1="870.0" x2="2287.0" y2="870.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2300.0" y1="863.0" x2="2287.0" y2="870.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2282.5" cy="870.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2227.0" y1="863.0" x2="2227.0" y2="877.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2234.0" cy="870.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M540,1710 L540,1648" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="533.0" y1="1710.0" x2="540.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<line x1="540.0" y1="1710.0" x2="540.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<line x1="547.0" y1="1710.0" x2="540.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="540.0" cy="1692.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="547.0" y1="1655.0" x2="533.0" y2="1655.0" stroke="#000" stroke-width="1.1"/>
+<line x1="547.0" y1="1659.5" x2="533.0" y2="1659.5" stroke="#000" stroke-width="1.1"/>
+<path d="M520,2010 L520,1953" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="513.0" y1="2010.0" x2="520.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="520.0" y1="2010.0" x2="520.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="527.0" y1="2010.0" x2="520.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="520.0" cy="1992.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="527.0" y1="1960.0" x2="513.0" y2="1960.0" stroke="#000" stroke-width="1.1"/>
+<line x1="527.0" y1="1964.5" x2="513.0" y2="1964.5" stroke="#000" stroke-width="1.1"/>
+<path d="M650,2010 L650,1953" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="643.0" y1="2010.0" x2="650.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="650.0" y1="2010.0" x2="650.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="657.0" y1="2010.0" x2="650.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="650.0" cy="1992.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="657.0" y1="1960.0" x2="643.0" y2="1960.0" stroke="#000" stroke-width="1.1"/>
+<line x1="657.0" y1="1964.5" x2="643.0" y2="1964.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1500,740 L1500,682" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1493.0" y1="740.0" x2="1500.0" y2="727.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1500.0" y1="740.0" x2="1500.0" y2="727.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1507.0" y1="740.0" x2="1500.0" y2="727.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1500.0" cy="722.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1507.0" y1="689.0" x2="1493.0" y2="689.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1507.0" y1="693.5" x2="1493.0" y2="693.5" stroke="#000" stroke-width="1.1"/>
+<path d="M2490,770 L2490,682" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2483.0" y1="770.0" x2="2490.0" y2="757.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2490.0" y1="770.0" x2="2490.0" y2="757.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2497.0" y1="770.0" x2="2490.0" y2="757.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2490.0" cy="752.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2497.0" y1="689.0" x2="2483.0" y2="689.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2497.0" y1="693.5" x2="2483.0" y2="693.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1380,740 L1380,606" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1373.0" y1="740.0" x2="1380.0" y2="727.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1380.0" y1="740.0" x2="1380.0" y2="727.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1387.0" y1="740.0" x2="1380.0" y2="727.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1380.0" cy="722.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1387.0" y1="613.0" x2="1373.0" y2="613.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1387.0" y1="617.5" x2="1373.0" y2="617.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1720,1510 L1720,1254" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1713.0" y1="1510.0" x2="1720.0" y2="1497.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1720.0" y1="1510.0" x2="1720.0" y2="1497.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1727.0" y1="1510.0" x2="1720.0" y2="1497.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1720.0" cy="1492.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1727.0" y1="1261.0" x2="1713.0" y2="1261.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1727.0" y1="1265.5" x2="1713.0" y2="1265.5" stroke="#000" stroke-width="1.1"/>
+<path d="M2480,420 L2480,359" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2473.0" y1="413.0" x2="2487.0" y2="413.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2480.0" cy="406.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2487.0" y1="366.0" x2="2473.0" y2="366.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2487.0" y1="370.5" x2="2473.0" y2="370.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1530,283 L1530,420" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1537.0" y1="283.0" x2="1530.0" y2="296.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1530.0" y1="283.0" x2="1530.0" y2="296.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1523.0" y1="283.0" x2="1530.0" y2="296.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1530.0" cy="300.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1523.0" y1="413.0" x2="1537.0" y2="413.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1523.0" y1="408.5" x2="1537.0" y2="408.5" stroke="#000" stroke-width="1.1"/>
+<path d="M2330,420 L2330,359" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2323.0" y1="413.0" x2="2337.0" y2="413.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2330.0" cy="406.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2337.0" y1="366.0" x2="2323.0" y2="366.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2337.0" y1="370.5" x2="2323.0" y2="370.5" stroke="#000" stroke-width="1.1"/>
+<path d="M800,570 L800,283" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="793.0" y1="570.0" x2="800.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="800.0" y1="570.0" x2="800.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="807.0" y1="570.0" x2="800.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="800.0" cy="552.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="807.0" y1="290.0" x2="793.0" y2="290.0" stroke="#000" stroke-width="1.1"/>
+<line x1="807.0" y1="294.5" x2="793.0" y2="294.5" stroke="#000" stroke-width="1.1"/>
+<path d="M160,570 L160,169" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="153.0" y1="570.0" x2="160.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="160.0" y1="570.0" x2="160.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="167.0" y1="570.0" x2="160.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="160.0" cy="552.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="167.0" y1="176.0" x2="153.0" y2="176.0" stroke="#000" stroke-width="1.1"/>
+<line x1="167.0" y1="180.5" x2="153.0" y2="180.5" stroke="#000" stroke-width="1.1"/>
+<path d="M240,2010 L240,1890 L455,1890 A5,5 0 0 1 465,1890 L500,1890" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="233.0" y1="2010.0" x2="240.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="240.0" y1="2010.0" x2="240.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="247.0" y1="2010.0" x2="240.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="240.0" cy="1992.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="493.0" y1="1897.0" x2="493.0" y2="1883.0" stroke="#000" stroke-width="1.1"/>
+<line x1="488.5" y1="1897.0" x2="488.5" y2="1883.0" stroke="#000" stroke-width="1.1"/>
+<path d="M660,570 L660,530 L740,530 L740,283" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="653.0" y1="563.0" x2="667.0" y2="563.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="660.0" cy="556.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="747.0" y1="290.0" x2="733.0" y2="290.0" stroke="#000" stroke-width="1.1"/>
+<line x1="747.0" y1="294.5" x2="733.0" y2="294.5" stroke="#000" stroke-width="1.1"/>
+<path d="M400,570 L400,510 L500,510 L500,131" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="393.0" y1="570.0" x2="400.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="400.0" y1="570.0" x2="400.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="407.0" y1="570.0" x2="400.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="400.0" cy="552.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="507.0" y1="138.0" x2="493.0" y2="138.0" stroke="#000" stroke-width="1.1"/>
+<line x1="507.0" y1="142.5" x2="493.0" y2="142.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1450,1510 L1450,1470 L1700,1470 L1700,1254" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1443.0" y1="1510.0" x2="1450.0" y2="1497.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1450.0" y1="1510.0" x2="1450.0" y2="1497.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1457.0" y1="1510.0" x2="1450.0" y2="1497.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1450.0" cy="1492.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1707.0" y1="1261.0" x2="1693.0" y2="1261.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1707.0" y1="1265.5" x2="1693.0" y2="1265.5" stroke="#000" stroke-width="1.1"/>
+<path d="M850,900 L950,900 L950,170 L850,170" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="850.0" y1="893.0" x2="863.0" y2="900.0" stroke="#000" stroke-width="1.1"/>
+<line x1="850.0" y1="900.0" x2="863.0" y2="900.0" stroke="#000" stroke-width="1.1"/>
+<line x1="850.0" y1="907.0" x2="863.0" y2="900.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="867.5" cy="900.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="857.0" y1="163.0" x2="857.0" y2="177.0" stroke="#000" stroke-width="1.1"/>
+<line x1="861.5" y1="163.0" x2="861.5" y2="177.0" stroke="#000" stroke-width="1.1"/>
+<path d="M200,2010 L200,1590 L400,1590" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="193.0" y1="2010.0" x2="200.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="200.0" y1="2010.0" x2="200.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="207.0" y1="2010.0" x2="200.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="200.0" cy="1992.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="393.0" y1="1597.0" x2="393.0" y2="1583.0" stroke="#000" stroke-width="1.1"/>
+<line x1="388.5" y1="1597.0" x2="388.5" y2="1583.0" stroke="#000" stroke-width="1.1"/>
+<path d="M1520,1030 L1520,910 L1580,910 L1580,682" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1513.0" y1="1030.0" x2="1520.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1520.0" y1="1030.0" x2="1520.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1527.0" y1="1030.0" x2="1520.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1520.0" cy="1012.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1587.0" y1="689.0" x2="1573.0" y2="689.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1587.0" y1="693.5" x2="1573.0" y2="693.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1180,226 L1180,390 L1500,390 L1500,420" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1187.0" y1="226.0" x2="1180.0" y2="239.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1180.0" y1="226.0" x2="1180.0" y2="239.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1173.0" y1="226.0" x2="1180.0" y2="239.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1180.0" cy="243.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1493.0" y1="413.0" x2="1507.0" y2="413.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1493.0" y1="408.5" x2="1507.0" y2="408.5" stroke="#000" stroke-width="1.1"/>
+<path d="M260,630 L230,630 L230,220 L495,220 A5,5 0 0 1 505,220 L640,220" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="260.0" y1="637.0" x2="247.0" y2="630.0" stroke="#000" stroke-width="1.1"/>
+<line x1="260.0" y1="630.0" x2="247.0" y2="630.0" stroke="#000" stroke-width="1.1"/>
+<line x1="260.0" y1="623.0" x2="247.0" y2="630.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="242.5" cy="630.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="633.0" y1="227.0" x2="633.0" y2="213.0" stroke="#000" stroke-width="1.1"/>
+<line x1="628.5" y1="227.0" x2="628.5" y2="213.0" stroke="#000" stroke-width="1.1"/>
+<path d="M1340,1170 L1300,1170 L1300,606" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1340.0" y1="1177.0" x2="1327.0" y2="1170.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1340.0" y1="1170.0" x2="1327.0" y2="1170.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1340.0" y1="1163.0" x2="1327.0" y2="1170.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1322.5" cy="1170.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1307.0" y1="613.0" x2="1293.0" y2="613.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1300.0" cy="620.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M180,570 L180,190 L440,190 L440,131" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="173.0" y1="570.0" x2="180.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="180.0" y1="570.0" x2="180.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<line x1="187.0" y1="570.0" x2="180.0" y2="557.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="180.0" cy="552.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="447.0" y1="138.0" x2="433.0" y2="138.0" stroke="#000" stroke-width="1.1"/>
+<line x1="447.0" y1="142.5" x2="433.0" y2="142.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1210,490 L995,490 A5,5 0 0 0 985,490 L970,490 L970,130 L850,130" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1210.0" y1="497.0" x2="1197.0" y2="490.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1210.0" y1="490.0" x2="1197.0" y2="490.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1210.0" y1="483.0" x2="1197.0" y2="490.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1192.5" cy="490.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="857.0" y1="123.0" x2="857.0" y2="137.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="864.0" cy="130.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M2540,1410 L2730,1410 L2730,975" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2540.0" y1="1403.0" x2="2553.0" y2="1410.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2540.0" y1="1410.0" x2="2553.0" y2="1410.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2540.0" y1="1417.0" x2="2553.0" y2="1410.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2557.5" cy="1410.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2737.0" y1="982.0" x2="2723.0" y2="982.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2730.0" cy="989.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M2060,770 L2060,320 L2300,320" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2053.0" y1="770.0" x2="2060.0" y2="757.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2060.0" y1="770.0" x2="2060.0" y2="757.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2067.0" y1="770.0" x2="2060.0" y2="757.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2060.0" cy="752.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2293.0" y1="327.0" x2="2293.0" y2="313.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2288.5" y1="327.0" x2="2288.5" y2="313.0" stroke="#000" stroke-width="1.1"/>
+<path d="M1300,1660 L1825,1660 A5,5 0 0 1 1835,1660 L1880,1660 L1880,1160 L1850,1160" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1300.0" y1="1653.0" x2="1313.0" y2="1660.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1300.0" y1="1660.0" x2="1313.0" y2="1660.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1300.0" y1="1667.0" x2="1313.0" y2="1660.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1317.5" cy="1660.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1857.0" y1="1153.0" x2="1857.0" y2="1167.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1861.5" y1="1153.0" x2="1861.5" y2="1167.0" stroke="#000" stroke-width="1.1"/>
+<path d="M2730,770 L2730,210 L2540,210" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2723.0" y1="763.0" x2="2737.0" y2="763.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2730.0" cy="756.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="2547.0" y1="203.0" x2="2547.0" y2="217.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2551.5" y1="203.0" x2="2551.5" y2="217.0" stroke="#000" stroke-width="1.1"/>
+<path d="M560,820 L560,790 L710,790 L710,540 L770,540 L770,283" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="553.0" y1="820.0" x2="560.0" y2="807.0" stroke="#000" stroke-width="1.1"/>
+<line x1="560.0" y1="820.0" x2="560.0" y2="807.0" stroke="#000" stroke-width="1.1"/>
+<line x1="567.0" y1="820.0" x2="560.0" y2="807.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="560.0" cy="802.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="777.0" y1="290.0" x2="763.0" y2="290.0" stroke="#000" stroke-width="1.1"/>
+<line x1="777.0" y1="294.5" x2="763.0" y2="294.5" stroke="#000" stroke-width="1.1"/>
+<path d="M600,1710 L600,1390 L330,1390 L330,760 L550,760 L550,737" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="593.0" y1="1710.0" x2="600.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<line x1="600.0" y1="1710.0" x2="600.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<line x1="607.0" y1="1710.0" x2="600.0" y2="1697.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="600.0" cy="1692.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="557.0" y1="744.0" x2="543.0" y2="744.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="550.0" cy="751.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M2370,40 L2370,10 L1630,10 L1630,420" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2363.0" y1="40.0" x2="2370.0" y2="27.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2370.0" y1="40.0" x2="2370.0" y2="27.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2377.0" y1="40.0" x2="2370.0" y2="27.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2370.0" cy="22.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1623.0" y1="413.0" x2="1637.0" y2="413.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1630.0" cy="406.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M100,900 L65,900 A5,5 0 0 0 55,900 L45,900 A5,5 0 0 0 35,900 L10,900 L10,10 L700,10 L700,40" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="100.0" y1="907.0" x2="87.0" y2="900.0" stroke="#000" stroke-width="1.1"/>
+<line x1="100.0" y1="900.0" x2="87.0" y2="900.0" stroke="#000" stroke-width="1.1"/>
+<line x1="100.0" y1="893.0" x2="87.0" y2="900.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="82.5" cy="900.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="693.0" y1="33.0" x2="707.0" y2="33.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="700.0" cy="26.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M1410,1444 L1410,1470 L995,1470 A5,5 0 0 0 985,1470 L635,1470 A5,5 0 0 0 625,1470 L605,1470 A5,5 0 0 0 595,1470 L480,1470 L480,1500" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1417.0" y1="1444.0" x2="1410.0" y2="1457.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1410.0" y1="1444.0" x2="1410.0" y2="1457.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1403.0" y1="1444.0" x2="1410.0" y2="1457.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1410.0" cy="1461.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="473.0" y1="1493.0" x2="487.0" y2="1493.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="480.0" cy="1486.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M1120,1030 L1120,510 L995,510 A5,5 0 0 0 985,510 L955,510 A5,5 0 0 0 945,510 L820,510 L820,283" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1113.0" y1="1030.0" x2="1120.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1120.0" y1="1030.0" x2="1120.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1127.0" y1="1030.0" x2="1120.0" y2="1017.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1120.0" cy="1012.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="827.0" y1="290.0" x2="813.0" y2="290.0" stroke="#000" stroke-width="1.1"/>
+<line x1="827.0" y1="294.5" x2="813.0" y2="294.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1340,1330 L995,1330 A5,5 0 0 0 985,1330 L630,1330 L630,1710" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1340.0" y1="1337.0" x2="1327.0" y2="1330.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1340.0" y1="1330.0" x2="1327.0" y2="1330.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1340.0" y1="1323.0" x2="1327.0" y2="1330.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1322.5" cy="1330.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="623.0" y1="1703.0" x2="637.0" y2="1703.0" stroke="#000" stroke-width="1.1"/>
+<line x1="623.0" y1="1698.5" x2="637.0" y2="1698.5" stroke="#000" stroke-width="1.1"/>
+<path d="M460,2010 L460,1860 L205,1860 A5,5 0 0 0 195,1860 L60,1860 L60,720 L490,720" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="453.0" y1="2010.0" x2="460.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="460.0" y1="2010.0" x2="460.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<line x1="467.0" y1="2010.0" x2="460.0" y2="1997.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="460.0" cy="1992.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="483.0" y1="727.0" x2="483.0" y2="713.0" stroke="#000" stroke-width="1.1"/>
+<line x1="478.5" y1="727.0" x2="478.5" y2="713.0" stroke="#000" stroke-width="1.1"/>
+<path d="M590,1260 L985,1260 A5,5 0 0 1 995,1260 L1030,1260 L1030,530 L1115,530 A5,5 0 0 1 1125,530 L1210,530" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="590.0" y1="1253.0" x2="603.0" y2="1260.0" stroke="#000" stroke-width="1.1"/>
+<line x1="590.0" y1="1260.0" x2="603.0" y2="1260.0" stroke="#000" stroke-width="1.1"/>
+<line x1="590.0" y1="1267.0" x2="603.0" y2="1260.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="607.5" cy="1260.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1203.0" y1="537.0" x2="1203.0" y2="523.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1198.5" y1="537.0" x2="1198.5" y2="523.0" stroke="#000" stroke-width="1.1"/>
+<path d="M2370,359 L2370,380 L2335,380 A5,5 0 0 0 2325,380 L2065,380 A5,5 0 0 0 2055,380 L1635,380 A5,5 0 0 0 1625,380 L1535,380 A5,5 0 0 0 1525,380 L1510,380 L1510,310 L1320,310 L1320,10 L740,10 L740,40" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2377.0" y1="359.0" x2="2370.0" y2="372.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2370.0" y1="359.0" x2="2370.0" y2="372.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2363.0" y1="359.0" x2="2370.0" y2="372.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2370.0" cy="376.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="733.0" y1="33.0" x2="747.0" y2="33.0" stroke="#000" stroke-width="1.1"/>
+<line x1="733.0" y1="28.5" x2="747.0" y2="28.5" stroke="#000" stroke-width="1.1"/>
+<path d="M2310,1410 L1960,1410 L1960,480 L1700,480" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2310.0" y1="1417.0" x2="2297.0" y2="1410.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2310.0" y1="1410.0" x2="2297.0" y2="1410.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2310.0" y1="1403.0" x2="2297.0" y2="1410.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2292.5" cy="1410.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1707.0" y1="473.0" x2="1707.0" y2="487.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1711.5" y1="473.0" x2="1711.5" y2="487.0" stroke="#000" stroke-width="1.1"/>
+<path d="M150,2100 L40,2100 L40,780 L55,780 A5,5 0 0 1 65,780 L325,780 A5,5 0 0 1 335,780 L580,780 L580,737" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="150.0" y1="2107.0" x2="137.0" y2="2100.0" stroke="#000" stroke-width="1.1"/>
+<line x1="150.0" y1="2100.0" x2="137.0" y2="2100.0" stroke="#000" stroke-width="1.1"/>
+<line x1="150.0" y1="2093.0" x2="137.0" y2="2100.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="132.5" cy="2100.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="587.0" y1="744.0" x2="573.0" y2="744.0" stroke="#000" stroke-width="1.1"/>
+<line x1="587.0" y1="748.5" x2="573.0" y2="748.5" stroke="#000" stroke-width="1.1"/>
+<path d="M1810,1254 L1810,1480 L1830,1480 L1830,1800 L690,1800" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1817.0" y1="1254.0" x2="1810.0" y2="1267.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1810.0" y1="1254.0" x2="1810.0" y2="1267.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1803.0" y1="1254.0" x2="1810.0" y2="1267.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1810.0" cy="1271.5" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="697.0" y1="1793.0" x2="697.0" y2="1807.0" stroke="#000" stroke-width="1.1"/>
+<line x1="701.5" y1="1793.0" x2="701.5" y2="1807.0" stroke="#000" stroke-width="1.1"/>
+<path d="M2310,1460 L1960,1460 L1960,1920 L1925,1920 A5,5 0 0 0 1915,1920 L690,1920" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2310.0" y1="1467.0" x2="2297.0" y2="1460.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2310.0" y1="1460.0" x2="2297.0" y2="1460.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2310.0" y1="1453.0" x2="2297.0" y2="1460.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2292.5" cy="1460.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="697.0" y1="1913.0" x2="697.0" y2="1927.0" stroke="#000" stroke-width="1.1"/>
+<line x1="701.5" y1="1913.0" x2="701.5" y2="1927.0" stroke="#000" stroke-width="1.1"/>
+<path d="M1060,150 L990,150 L990,1770 L690,1770" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="1060.0" y1="157.0" x2="1047.0" y2="150.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1060.0" y1="150.0" x2="1047.0" y2="150.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1060.0" y1="143.0" x2="1047.0" y2="150.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="1042.5" cy="150.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="697.0" y1="1763.0" x2="697.0" y2="1777.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="704.0" cy="1770.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<path d="M810,2080 L1920,2080 L1920,520 L1700,520" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="810.0" y1="2073.0" x2="823.0" y2="2080.0" stroke="#000" stroke-width="1.1"/>
+<line x1="810.0" y1="2080.0" x2="823.0" y2="2080.0" stroke="#000" stroke-width="1.1"/>
+<line x1="810.0" y1="2087.0" x2="823.0" y2="2080.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="827.5" cy="2080.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="1707.0" y1="513.0" x2="1707.0" y2="527.0" stroke="#000" stroke-width="1.1"/>
+<line x1="1711.5" y1="513.0" x2="1711.5" y2="527.0" stroke="#000" stroke-width="1.1"/>
+<path d="M2100,540 L2065,540 A5,5 0 0 0 2055,540 L1965,540 A5,5 0 0 0 1955,540 L1940,540 L1940,1890 L1925,1890 A5,5 0 0 0 1915,1890 L690,1890" fill="none" stroke="#000" stroke-width="1.1"/>
+<line x1="2100.0" y1="547.0" x2="2087.0" y2="540.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2100.0" y1="540.0" x2="2087.0" y2="540.0" stroke="#000" stroke-width="1.1"/>
+<line x1="2100.0" y1="533.0" x2="2087.0" y2="540.0" stroke="#000" stroke-width="1.1"/>
+<circle cx="2082.5" cy="540.0" r="4.2" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<line x1="697.0" y1="1883.0" x2="697.0" y2="1897.0" stroke="#000" stroke-width="1.1"/>
+<line x1="701.5" y1="1883.0" x2="701.5" y2="1897.0" stroke="#000" stroke-width="1.1"/>
+<rect x="120" y="40" width="200" height="129" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M120,66 V47 Q120,40 127,40 H313 Q320,40 320,47 V66 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="220.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">Permission</text>
+<text x="127" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="127" y="99" font-size="12" fill="#000">Code: NVARCHAR(100)</text>
+<text x="127" y="118" font-size="12" fill="#000">Description: NVARCHAR(300)</text>
+<text x="127" y="137" font-size="12" fill="#000">Module: NVARCHAR(80)</text>
+<text x="127" y="156" font-size="12" fill="#000">Name: NVARCHAR(150)</text>
+<rect x="380" y="40" width="200" height="91" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M380,66 V47 Q380,40 387,40 H573 Q580,40 580,47 V66 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="480.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">Role</text>
+<text x="387" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="387" y="99" font-size="12" fill="#000">Name: NVARCHAR(50)</text>
+<text x="387" y="118" font-size="12" fill="#000">Description: NVARCHAR(250)</text>
+<rect x="640" y="40" width="210" height="243" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M640,66 V47 Q640,40 647,40 H843 Q850,40 850,47 V66 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="745.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">User</text>
+<text x="647" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="647" y="99" font-size="12" fill="#000">Email: NVARCHAR(256)</text>
+<text x="647" y="118" font-size="12" fill="#000">EmailVerifiedAt: DATETIME2</text>
+<text x="647" y="137" font-size="12" fill="#000">PasswordHash: NVARCHAR(MAX)</text>
+<text x="647" y="156" font-size="12" fill="#000">MustChangePassword: BIT</text>
+<text x="647" y="175" font-size="12" fill="#000">SessionVersion: INT</text>
+<text x="647" y="194" font-size="12" fill="#000">FullName: NVARCHAR(150)</text>
+<text x="647" y="213" font-size="12" fill="#000">PhoneNumber: NVARCHAR(20)</text>
+<text x="647" y="232" font-size="12" fill="#000">Status: INT</text>
+<text x="647" y="251" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="647" y="270" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<rect x="260" y="340" width="210" height="148" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M260,366 V347 Q260,340 267,340 H463 Q470,340 470,347 V366 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="365.0" y="357.5" font-size="13" text-anchor="middle" fill="#000">NotificationTemplate</text>
+<text x="267" y="380" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="267" y="399" font-size="12" fill="#000">BodyTemplate: NVARCHAR(1000)</text>
+<text x="267" y="418" font-size="12" fill="#000">Code: NVARCHAR(80)</text>
+<text x="267" y="437" font-size="12" fill="#000">IsActive: BIT</text>
+<text x="267" y="456" font-size="12" fill="#000">TitleTemplate: NVARCHAR(200)</text>
+<text x="267" y="475" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<rect x="530" y="340" width="170" height="167" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M530,366 V347 Q530,340 537,340 H693 Q700,340 700,347 V366 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="615.0" y="357.5" font-size="13" text-anchor="middle" fill="#000">ReferenceItem</text>
+<text x="537" y="380" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="537" y="399" font-size="12" fill="#000">Category: NVARCHAR(80)</text>
+<text x="537" y="418" font-size="12" fill="#000">Code: NVARCHAR(80)</text>
+<text x="537" y="437" font-size="12" fill="#000">IsActive: BIT</text>
+<text x="537" y="456" font-size="12" fill="#000">Label: NVARCHAR(200)</text>
+<text x="537" y="475" font-size="12" fill="#000">SortOrder: INT</text>
+<text x="537" y="494" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<rect x="40" y="570" width="160" height="129" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M40,596 V577 Q40,570 47,570 H193 Q200,570 200,577 V596 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="120.0" y="587.5" font-size="13" text-anchor="middle" fill="#000">RolePermission</text>
+<text x="47" y="610" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="47" y="629" font-size="12" fill="#000">IsGranted: BIT</text>
+<text x="47" y="648" font-size="12" font-weight="bold" fill="#000">FK PermissionId: INT</text>
+<text x="47" y="667" font-size="12" font-weight="bold" fill="#000">FK RoleId: INT</text>
+<text x="47" y="686" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<rect x="260" y="570" width="170" height="91" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M260,596 V577 Q260,570 267,570 H423 Q430,570 430,577 V596 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="345.0" y="587.5" font-size="13" text-anchor="middle" fill="#000">UserRole</text>
+<text x="267" y="610" font-size="12" font-weight="bold" fill="#000">PK, FK UserId: INT</text>
+<text x="267" y="629" font-size="12" font-weight="bold" fill="#000">PK, FK RoleId: INT</text>
+<text x="267" y="648" font-size="12" fill="#000">AssignedAt: DATETIME2</text>
+<rect x="490" y="570" width="190" height="167" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M490,596 V577 Q490,570 497,570 H673 Q680,570 680,577 V596 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="585.0" y="587.5" font-size="13" text-anchor="middle" fill="#000">StaffProfile</text>
+<text x="497" y="610" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="497" y="629" font-size="12" font-weight="bold" fill="#000">FK UserId: INT</text>
+<text x="497" y="648" font-size="12" fill="#000">StaffCode: NVARCHAR(50)</text>
+<text x="497" y="667" font-size="12" fill="#000">Position: NVARCHAR(100)</text>
+<text x="497" y="686" font-size="12" fill="#000">Department: NVARCHAR(100)</text>
+<text x="497" y="705" font-size="12" fill="#000">IsHomeroomTeacher: BIT</text>
+<text x="497" y="724" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="740" y="570" width="180" height="186" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M740,596 V577 Q740,570 747,570 H913 Q920,570 920,577 V596 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="830.0" y="587.5" font-size="13" text-anchor="middle" fill="#000">VerificationToken</text>
+<text x="747" y="610" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="747" y="629" font-size="12" font-weight="bold" fill="#000">FK UserId: INT</text>
+<text x="747" y="648" font-size="12" fill="#000">Purpose: INT</text>
+<text x="747" y="667" font-size="12" fill="#000">TokenHash: NVARCHAR(64)</text>
+<text x="747" y="686" font-size="12" fill="#000">NewEmail: NVARCHAR(256)</text>
+<text x="747" y="705" font-size="12" fill="#000">ExpiresAt: DATETIME2</text>
+<text x="747" y="724" font-size="12" fill="#000">UsedAt: DATETIME2</text>
+<text x="747" y="743" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="100" y="820" width="190" height="205" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M100,846 V827 Q100,820 107,820 H283 Q290,820 290,827 V846 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="195.0" y="837.5" font-size="13" text-anchor="middle" fill="#000">AuditLog</text>
+<text x="107" y="860" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="107" y="879" font-size="12" font-weight="bold" fill="#000">FK UserId: INT</text>
+<text x="107" y="898" font-size="12" fill="#000">Action: NVARCHAR(100)</text>
+<text x="107" y="917" font-size="12" fill="#000">EntityName: NVARCHAR(100)</text>
+<text x="107" y="936" font-size="12" fill="#000">EntityId: NVARCHAR(50)</text>
+<text x="107" y="955" font-size="12" fill="#000">OldValues: NVARCHAR(MAX)</text>
+<text x="107" y="974" font-size="12" fill="#000">NewValues: NVARCHAR(MAX)</text>
+<text x="107" y="993" font-size="12" fill="#000">IpAddress: NVARCHAR(50)</text>
+<text x="107" y="1012" font-size="12" fill="#000">Timestamp: DATETIME2</text>
+<rect x="360" y="820" width="230" height="262" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M360,846 V827 Q360,820 367,820 H583 Q590,820 590,827 V846 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="475.0" y="837.5" font-size="13" text-anchor="middle" fill="#000">AccountRequest</text>
+<text x="367" y="860" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="367" y="879" font-size="12" fill="#000">Title: NVARCHAR(200)</text>
+<text x="367" y="898" font-size="12" fill="#000">Reason: INT</text>
+<text x="367" y="917" font-size="12" fill="#000">Note: NVARCHAR(1000)</text>
+<text x="367" y="936" font-size="12" font-weight="bold" fill="#000">FK RequestedByUserId: INT</text>
+<text x="367" y="955" font-size="12" fill="#000">Source: INT</text>
+<text x="367" y="974" font-size="12" fill="#000">SourceReference: NVARCHAR(260)</text>
+<text x="367" y="993" font-size="12" font-weight="bold" fill="#000">FK FollowsUpRequestId: INT</text>
+<text x="367" y="1012" font-size="12" fill="#000">Status: INT</text>
+<text x="367" y="1031" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="367" y="1050" font-size="12" fill="#000">SubmittedAt: DATETIME2</text>
+<text x="367" y="1069" font-size="12" fill="#000">CompletedAt: DATETIME2</text>
+<rect x="640" y="820" width="210" height="205" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M640,846 V827 Q640,820 647,820 H843 Q850,820 850,827 V846 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="745.0" y="837.5" font-size="13" text-anchor="middle" fill="#000">Notification</text>
+<text x="647" y="860" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="647" y="879" font-size="12" font-weight="bold" fill="#000">FK UserId: INT</text>
+<text x="647" y="898" font-size="12" fill="#000">Title: NVARCHAR(200)</text>
+<text x="647" y="917" font-size="12" fill="#000">Content: NVARCHAR(1000)</text>
+<text x="647" y="936" font-size="12" fill="#000">IsRead: BIT</text>
+<text x="647" y="955" font-size="12" fill="#000">LinkUrl: NVARCHAR(500)</text>
+<text x="647" y="974" font-size="12" fill="#000">Type: NVARCHAR(50)</text>
+<text x="647" y="993" font-size="12" fill="#000">ReferenceKey: NVARCHAR(100)</text>
+<text x="647" y="1012" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="360" y="1140" width="230" height="224" rx="7" fill="#fff" stroke="#9673a6" stroke-width="1.2"/>
+<path d="M360,1166 V1147 Q360,1140 367,1140 H583 Q590,1140 590,1147 V1166 Z" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="475.0" y="1157.5" font-size="13" text-anchor="middle" fill="#000">AccountRequestItem</text>
+<text x="367" y="1180" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="367" y="1199" font-size="12" font-weight="bold" fill="#000">FK AccountRequestId: INT</text>
+<text x="367" y="1218" font-size="12" font-weight="bold" fill="#000">FK GuardianId: INT</text>
+<text x="367" y="1237" font-size="12" fill="#000">Email: NVARCHAR(256)</text>
+<text x="367" y="1256" font-size="12" fill="#000">CheckResult: INT</text>
+<text x="367" y="1275" font-size="12" fill="#000">Status: INT</text>
+<text x="367" y="1294" font-size="12" fill="#000">Reason: NVARCHAR(500)</text>
+<text x="367" y="1313" font-size="12" font-weight="bold" fill="#000">FK CreatedUserId: INT → User</text>
+<text x="367" y="1332" font-size="12" font-weight="bold" fill="#000">FK DecidedByUserId: INT → User</text>
+<text x="367" y="1351" font-size="12" fill="#000">DecidedAt: DATETIME2</text>
+<rect x="400" y="1500" width="170" height="148" rx="7" fill="#fff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M400,1526 V1507 Q400,1500 407,1500 H563 Q570,1500 570,1507 V1526 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="485.0" y="1517.5" font-size="13" text-anchor="middle" fill="#000">SchoolYear</text>
+<text x="407" y="1540" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="407" y="1559" font-size="12" fill="#000">YearName: NVARCHAR(50)</text>
+<text x="407" y="1578" font-size="12" fill="#000">StartDate: DATETIME2</text>
+<text x="407" y="1597" font-size="12" fill="#000">EndDate: DATETIME2</text>
+<text x="407" y="1616" font-size="12" fill="#000">IsActive: BIT</text>
+<text x="407" y="1635" font-size="12" fill="#000">Status: NVARCHAR(20)</text>
+<rect x="280" y="1710" width="160" height="129" rx="7" fill="#fff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M280,1736 V1717 Q280,1710 287,1710 H433 Q440,1710 440,1717 V1736 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="360.0" y="1727.5" font-size="13" text-anchor="middle" fill="#000">SchoolCalendarDay</text>
+<text x="287" y="1750" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="287" y="1769" font-size="12" font-weight="bold" fill="#000">FK SchoolYearId: INT</text>
+<text x="287" y="1788" font-size="12" fill="#000">Date: DATETIME2</text>
+<text x="287" y="1807" font-size="12" fill="#000">IsSchoolDay: BIT</text>
+<text x="287" y="1826" font-size="12" fill="#000">Note: NVARCHAR(250)</text>
+<rect x="500" y="1710" width="190" height="243" rx="7" fill="#fff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M500,1736 V1717 Q500,1710 507,1710 H683 Q690,1710 690,1717 V1736 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="595.0" y="1727.5" font-size="13" text-anchor="middle" fill="#000">Class</text>
+<text x="507" y="1750" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="507" y="1769" font-size="12" font-weight="bold" fill="#000">FK SchoolYearId: INT</text>
+<text x="507" y="1788" font-size="12" font-weight="bold" fill="#000">FK HomeroomTeacherId: INT</text>
+<text x="507" y="1807" font-size="12" fill="#000">ClassName: NVARCHAR(50)</text>
+<text x="507" y="1826" font-size="12" fill="#000">Grade: INT</text>
+<text x="507" y="1845" font-size="12" fill="#000">RoomNumber: NVARCHAR(50)</text>
+<text x="507" y="1864" font-size="12" fill="#000">Capacity: INT</text>
+<text x="507" y="1883" font-size="12" fill="#000">Status: NVARCHAR(50)</text>
+<text x="507" y="1902" font-size="12" fill="#000">IsReviewed: BIT</text>
+<text x="507" y="1921" font-size="12" fill="#000">ReviewedAt: DATETIME2</text>
+<text x="507" y="1940" font-size="12" fill="#000">ReviewedByUserId: INT</text>
+<rect x="150" y="2010" width="170" height="224" rx="7" fill="#fff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M150,2036 V2017 Q150,2010 157,2010 H313 Q320,2010 320,2017 V2036 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="235.0" y="2027.5" font-size="13" text-anchor="middle" fill="#000">ClassSchedule</text>
+<text x="157" y="2050" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="157" y="2069" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="157" y="2088" font-size="12" font-weight="bold" fill="#000">FK SchoolYearId: INT</text>
+<text x="157" y="2107" font-size="12" fill="#000">DayOfWeek: INT</text>
+<text x="157" y="2126" font-size="12" fill="#000">Period: TINYINT</text>
+<text x="157" y="2145" font-size="12" fill="#000">Subject: NVARCHAR(100)</text>
+<text x="157" y="2164" font-size="12" font-weight="bold" fill="#000">FK TeacherStaffId: INT</text>
+<text x="157" y="2183" font-size="12" fill="#000">EffectiveFrom: DATE</text>
+<text x="157" y="2202" font-size="12" fill="#000">EffectiveTo: DATE</text>
+<text x="157" y="2221" font-size="12" fill="#000">IsActive: BIT</text>
+<rect x="380" y="2010" width="170" height="129" rx="7" fill="#fff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M380,2036 V2017 Q380,2010 387,2010 H543 Q550,2010 550,2017 V2036 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="465.0" y="2027.5" font-size="13" text-anchor="middle" fill="#000">HomeroomAssignment</text>
+<text x="387" y="2050" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="387" y="2069" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="387" y="2088" font-size="12" font-weight="bold" fill="#000">FK StaffProfileId: INT</text>
+<text x="387" y="2107" font-size="12" fill="#000">EffectiveFrom: DATE</text>
+<text x="387" y="2126" font-size="12" fill="#000">EffectiveTo: DATE</text>
+<rect x="610" y="2010" width="200" height="186" rx="7" fill="#fff" stroke="#6c8ebf" stroke-width="1.2"/>
+<path d="M610,2036 V2017 Q610,2010 617,2010 H803 Q810,2010 810,2017 V2036 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="710.0" y="2027.5" font-size="13" text-anchor="middle" fill="#000">ClassAssignment</text>
+<text x="617" y="2050" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="617" y="2069" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="617" y="2088" font-size="12" font-weight="bold" fill="#000">FK StudentId: INT</text>
+<text x="617" y="2107" font-size="12" fill="#000">AcademicYear: NVARCHAR(50)</text>
+<text x="617" y="2126" font-size="12" fill="#000">StartDate: DATETIME2</text>
+<text x="617" y="2145" font-size="12" fill="#000">EndDate: DATETIME2</text>
+<text x="617" y="2164" font-size="12" fill="#000">IsActive: BIT</text>
+<text x="617" y="2183" font-size="12" fill="#000">IsDraft: BIT</text>
+<rect x="1060" y="40" width="230" height="186" rx="7" fill="#fff" stroke="#d79b00" stroke-width="1.2"/>
+<path d="M1060,66 V47 Q1060,40 1067,40 H1283 Q1290,40 1290,47 V66 Z" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="1175.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">BoardingIncident</text>
+<text x="1067" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1067" y="99" font-size="12" font-weight="bold" fill="#000">FK StudentId: INT</text>
+<text x="1067" y="118" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="1067" y="137" font-size="12" fill="#000">Date: DATE</text>
+<text x="1067" y="156" font-size="12" fill="#000">IncidentType: NVARCHAR(50)</text>
+<text x="1067" y="175" font-size="12" fill="#000">Note: NVARCHAR(1000)</text>
+<text x="1067" y="194" font-size="12" font-weight="bold" fill="#000">FK RecordedByUserId: INT → User</text>
+<text x="1067" y="213" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="1350" y="40" width="250" height="243" rx="7" fill="#fff" stroke="#d79b00" stroke-width="1.2"/>
+<path d="M1350,66 V47 Q1350,40 1357,40 H1593 Q1600,40 1600,47 V66 Z" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="1475.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">LunchRegistration</text>
+<text x="1357" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1357" y="99" font-size="12" font-weight="bold" fill="#000">FK StudentId: INT</text>
+<text x="1357" y="118" font-size="12" fill="#000">Date: DATE</text>
+<text x="1357" y="137" font-size="12" fill="#000">IsActive: BIT</text>
+<text x="1357" y="156" font-size="12" fill="#000">IsWaitlisted: BIT</text>
+<text x="1357" y="175" font-size="12" fill="#000">Remarks: NVARCHAR(250)</text>
+<text x="1357" y="194" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="1357" y="213" font-size="12" fill="#000">CancellationSource: INT</text>
+<text x="1357" y="232" font-size="12" fill="#000">CancelledAt: DATETIME2</text>
+<text x="1357" y="251" font-size="12" font-weight="bold" fill="#000">FK CancelledByUserId: INT → User</text>
+<text x="1357" y="270" font-size="12" fill="#000">CancellationReason: NVARCHAR(300)</text>
+<rect x="1660" y="40" width="190" height="186" rx="7" fill="#fff" stroke="#d79b00" stroke-width="1.2"/>
+<path d="M1660,66 V47 Q1660,40 1667,40 H1843 Q1850,40 1850,47 V66 Z" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="1755.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">LunchServiceDay</text>
+<text x="1667" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1667" y="99" font-size="12" fill="#000">Date: DATE</text>
+<text x="1667" y="118" font-size="12" fill="#000">IsServing: BIT</text>
+<text x="1667" y="137" font-size="12" fill="#000">CutoffTime: TIME</text>
+<text x="1667" y="156" font-size="12" fill="#000">IsLocked: BIT</text>
+<text x="1667" y="175" font-size="12" fill="#000">LockedAt: DATETIME2</text>
+<text x="1667" y="194" font-size="12" fill="#000">Remarks: NVARCHAR(250)</text>
+<text x="1667" y="213" font-size="12" fill="#000">LockNotes: NVARCHAR(250)</text>
+<rect x="1210" y="420" width="190" height="186" rx="7" fill="#fff" stroke="#d6b656" stroke-width="1.2"/>
+<path d="M1210,446 V427 Q1210,420 1217,420 H1393 Q1400,420 1400,427 V446 Z" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="1305.0" y="437.5" font-size="13" text-anchor="middle" fill="#000">Guardian</text>
+<text x="1217" y="460" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1217" y="479" font-size="12" font-weight="bold" fill="#000">FK UserId: INT</text>
+<text x="1217" y="498" font-size="12" fill="#000">FullName: NVARCHAR(150)</text>
+<text x="1217" y="517" font-size="12" fill="#000">PhoneNumber: NVARCHAR(20)</text>
+<text x="1217" y="536" font-size="12" fill="#000">Email: NVARCHAR(256)</text>
+<text x="1217" y="555" font-size="12" fill="#000">Occupation: NVARCHAR(100)</text>
+<text x="1217" y="574" font-size="12" fill="#000">Address: NVARCHAR(250)</text>
+<text x="1217" y="593" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="1460" y="420" width="240" height="262" rx="7" fill="#fff" stroke="#d6b656" stroke-width="1.2"/>
+<path d="M1460,446 V427 Q1460,420 1467,420 H1693 Q1700,420 1700,427 V446 Z" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="1580.0" y="437.5" font-size="13" text-anchor="middle" fill="#000">Student</text>
+<text x="1467" y="460" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1467" y="479" font-size="12" fill="#000">StudentCode: NVARCHAR(50)</text>
+<text x="1467" y="498" font-size="12" fill="#000">FullName: NVARCHAR(150)</text>
+<text x="1467" y="517" font-size="12" fill="#000">DateOfBirth: DATETIME2</text>
+<text x="1467" y="536" font-size="12" fill="#000">Gender: NVARCHAR(10)</text>
+<text x="1467" y="555" font-size="12" fill="#000">EnrollmentDate: DATETIME2</text>
+<text x="1467" y="574" font-size="12" fill="#000">Status: NVARCHAR(50)</text>
+<text x="1467" y="593" font-size="12" fill="#000">AvatarUrl: NVARCHAR(MAX)</text>
+<text x="1467" y="612" font-size="12" fill="#000">ResidentialArea: NVARCHAR(200)</text>
+<text x="1467" y="631" font-size="12" fill="#000">IsSpecialNeeds: BIT</text>
+<text x="1467" y="650" font-size="12" fill="#000">SpecialNeedsNotes: NVARCHAR(250)</text>
+<text x="1467" y="669" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="1370" y="740" width="170" height="148" rx="7" fill="#fff" stroke="#d6b656" stroke-width="1.2"/>
+<path d="M1370,766 V747 Q1370,740 1377,740 H1533 Q1540,740 1540,747 V766 Z" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="1455.0" y="757.5" font-size="13" text-anchor="middle" fill="#000">StudentGuardian</text>
+<text x="1377" y="780" font-size="12" font-weight="bold" fill="#000">PK, FK StudentId: INT</text>
+<text x="1377" y="799" font-size="12" font-weight="bold" fill="#000">PK, FK GuardianId: INT</text>
+<text x="1377" y="818" font-size="12" fill="#000">Relationship: INT</text>
+<text x="1377" y="837" font-size="12" fill="#000">IsPrimaryContact: BIT</text>
+<text x="1377" y="856" font-size="12" fill="#000">ContactOrder: INT</text>
+<text x="1377" y="875" font-size="12" fill="#000">ManagesInApp: BIT</text>
+<rect x="1060" y="1030" width="210" height="186" rx="7" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+<path d="M1060,1056 V1037 Q1060,1030 1067,1030 H1263 Q1270,1030 1270,1037 V1056 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1165.0" y="1047.5" font-size="13" text-anchor="middle" fill="#000">Announcement</text>
+<text x="1067" y="1070" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1067" y="1089" font-size="12" font-weight="bold" fill="#000">FK CreatedByUserId: INT</text>
+<text x="1067" y="1108" font-size="12" fill="#000">Title: NVARCHAR(200)</text>
+<text x="1067" y="1127" font-size="12" fill="#000">Content: NVARCHAR(4000)</text>
+<text x="1067" y="1146" font-size="12" fill="#000">AudienceRule: NVARCHAR(200)</text>
+<text x="1067" y="1165" font-size="12" fill="#000">RequiresAcknowledgement: BIT</text>
+<text x="1067" y="1184" font-size="12" fill="#000">PublishAt: DATETIME2</text>
+<text x="1067" y="1203" font-size="12" fill="#000">Status: INT</text>
+<rect x="1340" y="1030" width="240" height="414" rx="7" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+<path d="M1340,1056 V1037 Q1340,1030 1347,1030 H1573 Q1580,1030 1580,1037 V1056 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1460.0" y="1047.5" font-size="13" text-anchor="middle" fill="#000">StudentEvaluation</text>
+<text x="1347" y="1070" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1347" y="1089" font-size="12" font-weight="bold" fill="#000">FK StudentId: INT</text>
+<text x="1347" y="1108" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="1347" y="1127" font-size="12" font-weight="bold" fill="#000">FK SchoolYearId: INT</text>
+<text x="1347" y="1146" font-size="12" font-weight="bold" fill="#000">FK TeacherUserId: INT → User</text>
+<text x="1347" y="1165" font-size="12" fill="#000">EvaluationDate: DATETIME2</text>
+<text x="1347" y="1184" font-size="12" fill="#000">WeekNumber: INT</text>
+<text x="1347" y="1203" font-size="12" fill="#000">Rating: NVARCHAR(50)</text>
+<text x="1347" y="1222" font-size="12" fill="#000">BadgesJson: NVARCHAR(1000)</text>
+<text x="1347" y="1241" font-size="12" fill="#000">TeacherNote: NVARCHAR(1500)</text>
+<text x="1347" y="1260" font-size="12" fill="#000">PrivateRemind: NVARCHAR(500)</text>
+<text x="1347" y="1279" font-size="12" fill="#000">IsAcknowledged: BIT</text>
+<text x="1347" y="1298" font-size="12" fill="#000">AcknowledgedAt: DATETIME2</text>
+<text x="1347" y="1317" font-size="12" font-weight="bold" fill="#000">FK AcknowledgedByGuardianId: INT</text>
+<text x="1347" y="1336" font-size="12" fill="#000">ParentFeedback: NVARCHAR(500)</text>
+<text x="1347" y="1355" font-size="12" fill="#000">IsFinalized: BIT</text>
+<text x="1347" y="1374" font-size="12" fill="#000">FinalizedAt: DATETIME2</text>
+<text x="1347" y="1393" font-size="12" fill="#000">IsManuallyUnlocked: BIT</text>
+<text x="1347" y="1412" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="1347" y="1431" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<rect x="1640" y="1030" width="210" height="224" rx="7" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+<path d="M1640,1056 V1037 Q1640,1030 1647,1030 H1843 Q1850,1030 1850,1037 V1056 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1745.0" y="1047.5" font-size="13" text-anchor="middle" fill="#000">ClassPost</text>
+<text x="1647" y="1070" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1647" y="1089" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="1647" y="1108" font-size="12" font-weight="bold" fill="#000">FK AuthorUserId: INT → User</text>
+<text x="1647" y="1127" font-size="12" fill="#000">Title: NVARCHAR(250)</text>
+<text x="1647" y="1146" font-size="12" fill="#000">Content: NVARCHAR(MAX)</text>
+<text x="1647" y="1165" font-size="12" fill="#000">Category: NVARCHAR(50)</text>
+<text x="1647" y="1184" font-size="12" fill="#000">IsPinned: BIT</text>
+<text x="1647" y="1203" font-size="12" fill="#000">AllowComments: BIT</text>
+<text x="1647" y="1222" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="1647" y="1241" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<rect x="1120" y="1510" width="180" height="167" rx="7" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+<path d="M1120,1536 V1517 Q1120,1510 1127,1510 H1293 Q1300,1510 1300,1517 V1536 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1210.0" y="1527.5" font-size="13" text-anchor="middle" fill="#000">PostAttachment</text>
+<text x="1127" y="1550" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1127" y="1569" font-size="12" font-weight="bold" fill="#000">FK PostId: INT</text>
+<text x="1127" y="1588" font-size="12" fill="#000">FileUrl: NVARCHAR(500)</text>
+<text x="1127" y="1607" font-size="12" fill="#000">FileName: NVARCHAR(255)</text>
+<text x="1127" y="1626" font-size="12" fill="#000">FileType: NVARCHAR(50)</text>
+<text x="1127" y="1645" font-size="12" fill="#000">FileSizeBytes: BIGINT</text>
+<text x="1127" y="1664" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="1360" y="1510" width="180" height="129" rx="7" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+<path d="M1360,1536 V1517 Q1360,1510 1367,1510 H1533 Q1540,1510 1540,1517 V1536 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1450.0" y="1527.5" font-size="13" text-anchor="middle" fill="#000">PostComment</text>
+<text x="1367" y="1550" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1367" y="1569" font-size="12" font-weight="bold" fill="#000">FK PostId: INT</text>
+<text x="1367" y="1588" font-size="12" font-weight="bold" fill="#000">FK UserId: INT → User</text>
+<text x="1367" y="1607" font-size="12" fill="#000">Content: NVARCHAR(1000)</text>
+<text x="1367" y="1626" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="1600" y="1510" width="200" height="129" rx="7" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+<path d="M1600,1536 V1517 Q1600,1510 1607,1510 H1793 Q1800,1510 1800,1517 V1536 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1700.0" y="1527.5" font-size="13" text-anchor="middle" fill="#000">PostReaction</text>
+<text x="1607" y="1550" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1607" y="1569" font-size="12" font-weight="bold" fill="#000">FK PostId: INT</text>
+<text x="1607" y="1588" font-size="12" font-weight="bold" fill="#000">FK UserId: INT → User</text>
+<text x="1607" y="1607" font-size="12" fill="#000">ReactionType: NVARCHAR(50)</text>
+<text x="1607" y="1626" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<rect x="2300" y="40" width="240" height="319" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M2300,66 V47 Q2300,40 2307,40 H2533 Q2540,40 2540,47 V66 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2420.0" y="57.5" font-size="13" text-anchor="middle" fill="#000">AdministrativeRequest</text>
+<text x="2307" y="80" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2307" y="99" font-size="12" fill="#000">RequestNumber: NVARCHAR(50)</text>
+<text x="2307" y="118" font-size="12" font-weight="bold" fill="#000">FK RequesterUserId: INT</text>
+<text x="2307" y="137" font-size="12" font-weight="bold" fill="#000">FK StudentId: INT</text>
+<text x="2307" y="156" font-size="12" fill="#000">RequestType: NVARCHAR(100)</text>
+<text x="2307" y="175" font-size="12" fill="#000">Status: INT</text>
+<text x="2307" y="194" font-size="12" fill="#000">SubmissionDate: DATETIME2</text>
+<text x="2307" y="213" font-size="12" fill="#000">ProcessedDate: DATETIME2</text>
+<text x="2307" y="232" font-size="12" font-weight="bold" fill="#000">FK ReviewerUserId: INT → User</text>
+<text x="2307" y="251" font-size="12" fill="#000">ReviewerNotes: NVARCHAR(1000)</text>
+<text x="2307" y="270" font-size="12" fill="#000">AttachmentUrl: NVARCHAR(4000)</text>
+<text x="2307" y="289" font-size="12" fill="#000">RequiresAmendment: BIT</text>
+<text x="2307" y="308" font-size="12" fill="#000">AmendmentNotes: NVARCHAR(1000)</text>
+<text x="2307" y="327" font-size="12" fill="#000">SchoolBoardNotes: NVARCHAR(1000)</text>
+<text x="2307" y="346" font-size="12" fill="#000">SchoolBoardApprovedAt: DATETIME2</text>
+<rect x="2020" y="110" width="230" height="167" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M2020,136 V117 Q2020,110 2027,110 H2243 Q2250,110 2250,117 V136 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2135.0" y="127.5" font-size="13" text-anchor="middle" fill="#000">RequestStatusHistory</text>
+<text x="2027" y="150" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2027" y="169" font-size="12" font-weight="bold" fill="#000">FK AdministrativeRequestId: INT</text>
+<text x="2027" y="188" font-size="12" fill="#000">FromStatus: INT</text>
+<text x="2027" y="207" font-size="12" fill="#000">ToStatus: INT</text>
+<text x="2027" y="226" font-size="12" font-weight="bold" fill="#000">FK ActorUserId: INT → User</text>
+<text x="2027" y="245" font-size="12" fill="#000">Note: NVARCHAR(1000)</text>
+<text x="2027" y="264" font-size="12" fill="#000">ChangedAt: DATETIME2</text>
+<rect x="1990" y="770" width="230" height="186" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M1990,796 V777 Q1990,770 1997,770 H2213 Q2220,770 2220,777 V796 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2105.0" y="787.5" font-size="13" text-anchor="middle" fill="#000">RequestAttachment</text>
+<text x="1997" y="810" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="1997" y="829" font-size="12" font-weight="bold" fill="#000">FK AdministrativeRequestId: INT</text>
+<text x="1997" y="848" font-size="12" fill="#000">FileName: NVARCHAR(255)</text>
+<text x="1997" y="867" font-size="12" fill="#000">StorageKey: NVARCHAR(500)</text>
+<text x="1997" y="886" font-size="12" fill="#000">ContentType: NVARCHAR(100)</text>
+<text x="1997" y="905" font-size="12" fill="#000">FileSizeBytes: BIGINT</text>
+<text x="1997" y="924" font-size="12" font-weight="bold" fill="#000">FK UploadedByUserId: INT → User</text>
+<text x="1997" y="943" font-size="12" fill="#000">UploadedAt: DATETIME2</text>
+<rect x="2640" y="770" width="290" height="205" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M2640,796 V777 Q2640,770 2647,770 H2923 Q2930,770 2930,777 V796 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2785.0" y="787.5" font-size="13" text-anchor="middle" fill="#000">LeaveRequest</text>
+<text x="2647" y="810" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2647" y="829" font-size="12" font-weight="bold" fill="#000">FK AdministrativeRequestId: INT</text>
+<text x="2647" y="848" font-size="12" fill="#000">StartDate: DATETIME2</text>
+<text x="2647" y="867" font-size="12" fill="#000">EndDate: DATETIME2</text>
+<text x="2647" y="886" font-size="12" fill="#000">Session: INT</text>
+<text x="2647" y="905" font-size="12" fill="#000">KeepLunchService: BIT</text>
+<text x="2647" y="924" font-size="12" fill="#000">IsLunchCancelled: BIT</text>
+<text x="2647" y="943" font-size="12" fill="#000">Reason: NVARCHAR(500)</text>
+<text x="2647" y="962" font-size="12" fill="#000">DoctorNoteAttachmentUrl: NVARCHAR(4000)</text>
+<rect x="2100" y="420" width="260" height="224" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M2100,446 V427 Q2100,420 2107,420 H2353 Q2360,420 2360,427 V446 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2230.0" y="437.5" font-size="13" text-anchor="middle" fill="#000">ClassTransferDetail</text>
+<text x="2107" y="460" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2107" y="479" font-size="12" font-weight="bold" fill="#000">FK AdministrativeRequestId: INT</text>
+<text x="2107" y="498" font-size="12" font-weight="bold" fill="#000">FK FromClassId: INT</text>
+<text x="2107" y="517" font-size="12" font-weight="bold" fill="#000">FK ToClassId: INT</text>
+<text x="2107" y="536" font-size="12" fill="#000">TransferReason: NVARCHAR(1000)</text>
+<text x="2107" y="555" font-size="12" fill="#000">StaffRecommendation: NVARCHAR(1000)</text>
+<text x="2107" y="574" font-size="12" fill="#000">TargetClassCapacitySnapshot: INT</text>
+<text x="2107" y="593" font-size="12" fill="#000">IsExecuted: BIT</text>
+<text x="2107" y="612" font-size="12" fill="#000">ExecutedAt: DATETIME2</text>
+<text x="2107" y="631" font-size="12" fill="#000">EffectiveDate: DATETIME2</text>
+<rect x="2420" y="420" width="260" height="262" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M2420,446 V427 Q2420,420 2427,420 H2673 Q2680,420 2680,427 V446 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2550.0" y="437.5" font-size="13" text-anchor="middle" fill="#000">DocumentRequestDetail</text>
+<text x="2427" y="460" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2427" y="479" font-size="12" font-weight="bold" fill="#000">FK AdministrativeRequestId: INT</text>
+<text x="2427" y="498" font-size="12" fill="#000">DocumentType: NVARCHAR(150)</text>
+<text x="2427" y="517" font-size="12" fill="#000">NumberOfCopies: INT</text>
+<text x="2427" y="536" font-size="12" fill="#000">Purpose: NVARCHAR(1000)</text>
+<text x="2427" y="555" font-size="12" fill="#000">IssuedDate: DATETIME2</text>
+<text x="2427" y="574" font-size="12" fill="#000">StaffEndorsement: NVARCHAR(1000)</text>
+<text x="2427" y="593" font-size="12" fill="#000">DocumentContentDraft: NVARCHAR(MAX)</text>
+<text x="2427" y="612" font-size="12" fill="#000">IssuedDocumentUrl: NVARCHAR(500)</text>
+<text x="2427" y="631" font-size="12" fill="#000">CertificateNumber: NVARCHAR(100)</text>
+<text x="2427" y="650" font-size="12" fill="#000">DigitalSignatureInfo: NVARCHAR(500)</text>
+<text x="2427" y="669" font-size="12" fill="#000">IsPaperCopyRequested: BIT</text>
+<rect x="2300" y="770" width="260" height="167" rx="7" fill="#fff" stroke="#ae4132" stroke-width="1.2"/>
+<path d="M2300,796 V777 Q2300,770 2307,770 H2553 Q2560,770 2560,777 V796 Z" fill="#fad9d5" stroke="#ae4132" stroke-width="1.2"/>
+<text x="2430.0" y="787.5" font-size="13" text-anchor="middle" fill="#000">IssuedDocument</text>
+<text x="2307" y="810" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2307" y="829" font-size="12" font-weight="bold" fill="#000">FK DocumentRequestDetailId: INT</text>
+<text x="2307" y="848" font-size="12" font-weight="bold" fill="#000">FK RequestAttachmentId: INT</text>
+<text x="2307" y="867" font-size="12" fill="#000">CertificateNumber: NVARCHAR(100)</text>
+<text x="2307" y="886" font-size="12" fill="#000">DigitalSignatureInfo: NVARCHAR(500)</text>
+<text x="2307" y="905" font-size="12" fill="#000">IssuedDate: DATETIME2</text>
+<text x="2307" y="924" font-size="12" font-weight="bold" fill="#000">FK IssuedByUserId: INT → User</text>
+<rect x="2310" y="1310" width="230" height="281" rx="7" fill="#fff" stroke="#82b366" stroke-width="1.2"/>
+<path d="M2310,1336 V1317 Q2310,1310 2317,1310 H2533 Q2540,1310 2540,1317 V1336 Z" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="2425.0" y="1327.5" font-size="13" text-anchor="middle" fill="#000">AttendanceRecord</text>
+<text x="2317" y="1350" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2317" y="1369" font-size="12" font-weight="bold" fill="#000">FK StudentId: INT</text>
+<text x="2317" y="1388" font-size="12" font-weight="bold" fill="#000">FK ClassId: INT</text>
+<text x="2317" y="1407" font-size="12" fill="#000">Date: DATE</text>
+<text x="2317" y="1426" font-size="12" fill="#000">Session: INT</text>
+<text x="2317" y="1445" font-size="12" fill="#000">Status: INT</text>
+<text x="2317" y="1464" font-size="12" fill="#000">Remarks: NVARCHAR(500)</text>
+<text x="2317" y="1483" font-size="12" font-weight="bold" fill="#000">FK RecordedByUserId: INT → User</text>
+<text x="2317" y="1502" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="2317" y="1521" font-size="12" fill="#000">UpdatedAt: DATETIME2</text>
+<text x="2317" y="1540" font-size="12" font-weight="bold" fill="#000">FK UpdatedByUserId: INT → User</text>
+<text x="2317" y="1559" font-size="12" fill="#000">CorrectionReason: NVARCHAR(500)</text>
+<text x="2317" y="1578" font-size="12" font-weight="bold" fill="#000">FK LeaveRequestId: INT</text>
+<rect x="2300" y="1650" width="250" height="243" rx="7" fill="#fff" stroke="#82b366" stroke-width="1.2"/>
+<path d="M2300,1676 V1657 Q2300,1650 2307,1650 H2543 Q2550,1650 2550,1657 V1676 Z" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="2425.0" y="1667.5" font-size="13" text-anchor="middle" fill="#000">AbsenceContactNote</text>
+<text x="2307" y="1690" font-size="12" font-weight="bold" fill="#000">PK Id: INT</text>
+<text x="2307" y="1709" font-size="12" font-weight="bold" fill="#000">FK AttendanceRecordId: INT</text>
+<text x="2307" y="1728" font-size="12" fill="#000">ContactedAt: DATETIME2</text>
+<text x="2307" y="1747" font-size="12" fill="#000">Channel: INT</text>
+<text x="2307" y="1766" font-size="12" fill="#000">Outcome: INT</text>
+<text x="2307" y="1785" font-size="12" fill="#000">Note: NVARCHAR(500)</text>
+<text x="2307" y="1804" font-size="12" font-weight="bold" fill="#000">FK CreatedByUserId: INT → User</text>
+<text x="2307" y="1823" font-size="12" fill="#000">CreatedAt: DATETIME2</text>
+<text x="2307" y="1842" font-size="12" fill="#000">SupersededAt: DATETIME2</text>
+<text x="2307" y="1861" font-size="12" font-weight="bold" fill="#000">FK SupersededByUserId: INT → User</text>
+<text x="2307" y="1880" font-size="12" fill="#000">SupersedeReason: NVARCHAR(500)</text>
+</svg>

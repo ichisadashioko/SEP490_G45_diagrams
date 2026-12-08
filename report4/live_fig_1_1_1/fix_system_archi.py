@@ -16,6 +16,8 @@ block keep their content and style. The block showed the development setup:
 Note: code f05a172 does not serve static files yet (no UseStaticFiles / fallback to index.html in Program.cs,
 no step that copies the Vite build into wwwroot) - a gap for the team.
 
+Every page of the output loses the source prefixes that the original file has on some requirement ids.
+
 Usage: python3 fix_system_archi.py -> SAWP_figures_fixed.drawio (whole file) + fig_1_1_1_system_architecture.png
 """
 import html
@@ -90,6 +92,8 @@ def main():
     anchor = re.search(rf'<mxCell id="{P}104"[^>]*?(?:/>|>.*?</mxCell>)', page, re.S).group(0)
     page = page.replace(anchor, anchor + "".join(NEW), 1)
     doc = doc[:m.start()] + page + doc[m.end():]
+    # No source prefix before a requirement id, on any page (e.g. "Page-5"): write BR-11, as the SRS does
+    doc = re.sub(r"\b(?:pub|priv):(?=(?:UC|BR|MSG)-?(?:\d|xx))", "", doc)
     OUT.write_text(doc, encoding="utf-8")
     single = HERE / "_page.drawio"
     single.write_text(f'<mxfile host="fix">{page}</mxfile>', encoding="utf-8")

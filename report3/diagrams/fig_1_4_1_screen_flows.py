@@ -1,8 +1,8 @@
 """Figures 1.4.1.1 / 1.4.1.2 Screen Flow for the Administration Site and the Client Site (SSAWP-146).
 
-Format of the G81 sample (docs/sample): one figure per site inside a titled frame; screens are rounded boxes; the
+Format of the G81 sample SRS: one figure per site inside a titled frame; screens are rounded boxes; the
 Login screen leads to each role's dashboard (edge named after the portal), and each screen links to the screens it
-opens. Black and white (CLAUDE.md). Every screen of 1.4.3 appears, and no removed one: email-link recovery
+opens. Black and white (README.md, Diagram rules). Every screen of 1.4.3 appears, and no removed one: email-link recovery
 (Forgot Password -> Set New Password, Confirm Email Change; OVR-03, OVR-05) replaces "Verify OTP Gmail"; no parent
 link request screens (OVR-02); account requests (OVR-04); class import and Draft review (class-setup proposal).
 """

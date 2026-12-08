@@ -22,10 +22,10 @@ def main():
     cd.cls('uow', 'IUnitOfWork', 880, 20, 'interface', color='yellow',
            attrs=['+ Users: IUserRepository'], ops=['+ SaveChangesAsync(): Task<int>'])
     cd.cls('urepo', 'IUserRepository', 880, 170, 'interface', color='yellow',
-           ops=['+ GetByUsernameOrEmailWithRolesAsync(s)', '    : User?', '+ GetByIdWithRolesAsync(id): User?'])
+           ops=['+ GetByEmailWithRolesAsync(email)', '    : User?', '+ GetByIdWithRolesAsync(id): User?'])
     cd.cls('user', 'User', 880, 350, 'entity', color='blue',
-           attrs=['+ Id: int', '+ Username: string', '+ Email: string', '+ PasswordHash: string (BCrypt)',
-                  '+ FullName: string', '+ PhoneNumber: string?', '+ IsActive: bool'])
+           attrs=['+ Id: int', '+ Email: string (sign-in name)', '+ PasswordHash: string (BCrypt)',
+                  '+ FullName: string', '+ PhoneNumber: string?', '+ Status: AccountStatus'])
     cd.cls('ur', 'UserRole', 880, 640, 'entity', color='blue', attrs=['+ UserId: int', '+ RoleId: int',
                                                                          '+ AssignedAt: DateTime'])
     cd.cls('role', 'Role', 1130, 640, 'entity', color='blue', attrs=['+ Id: int', '+ Name: string',
@@ -34,9 +34,9 @@ def main():
            attrs=['Admin = 1', 'SchoolBoard = 2', 'OfficeStaff = 3', 'Teacher = 4', 'ServiceStaff = 5',
                   'Parent = 6'], min_w=170)
     cd.cls('dto', 'LoginResponseDto', 440, 520, 'DTO', color='gray',
-           attrs=['+ Token: string (JWT, HS256)', '+ Username, FullName: string', '+ Roles: List<string>',
+           attrs=['+ Token: string (JWT, HS256)', '+ Email, FullName: string', '+ Roles: List<string>',
                   '+ ExpiresAt: DateTime (now + Jwt:ExpiresHours)'])
-    cd.cls('req', 'LoginRequestDto', 440, 720, 'DTO', color='gray', attrs=['+ Username: string',
+    cd.cls('req', 'LoginRequestDto', 440, 720, 'DTO', color='gray', attrs=['+ Email: string',
                                                                           '+ Password: string'], min_w=170)
 
 
@@ -51,6 +51,9 @@ def main():
     xc = max(cd.right('iauth'), cd.right('auth'), cd.right('dto')) + G
     cd.move('uow', xc, cd.box('auth')['y'])
     cd.stack(['uow', 'urepo', 'user', 'ur'], xc, cd.box('auth')['y'], gap=60)
+    # a longer line between User and UserRole, so its two multiplicities ("1", "0..*") do not overlap
+    MULTIPLICITY_GAP = 110
+    cd.move('ur', xc, cd.bottom('user') + MULTIPLICITY_GAP)
     cd.move('role', cd.right('ur') + G, cd.box('ur')['y'])
 
     cd.rel('ctl', 'iauth', 'dep', '«use»')

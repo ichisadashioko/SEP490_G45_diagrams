@@ -1,6 +1,6 @@
 """Tiny draw.io writer for the SRS figures (workflows, use case diagrams, screen flow, ERD).
 
-Style rule (CLAUDE.md, "Diagrams: few colors"): black and white only. No fill or background colour is set on
+Style rule (README.md, "Diagram rules"): black and white only. No fill or background colour is set on
 any cell; stroke and font colours are draw.io's `default`, so a figure follows the viewer's theme and exports
 as black on white (light) or white on black (draw.io dark theme).
 
@@ -18,7 +18,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 INK = "strokeColor=default;fontColor=default;fillColor=none;"
-# The only fills allowed (CLAUDE.md "Confirmed exception - fills as in the G81 sample SRS"):
+# The only fills allowed (README.md, "Diagram rules": the only fills):
 FILL_BLUE = "#dae8fc"   # workflow action blocks, use case ellipses, use-case-list notes
 FILL_RED = "#f8cecc"    # workflow decision and merge diamonds
 TEXT = "fontFamily=Helvetica;fontSize=12;whiteSpace=wrap;html=1;"
@@ -129,7 +129,7 @@ class Diagram:
         """src/dst: a cell id, or an (x, y) point (e.g. a spot on a fork/join bar, which has no perimeter).
 
         mask=True centres the label on the line with an opaque, theme-following background (draw.io
-        `default`), so the line never crosses the letters (CLAUDE.md "No text crossed by a line").
+        `default`), so the line never crosses the letters (README.md, "Diagram rules": no text crossed by a line).
         straight=True draws a straight segment (use-case associations, ERD relationships)."""
         cid = self._id()
         bg = "labelBackgroundColor=default;spacing=3;" if mask else "labelBackgroundColor=none;"

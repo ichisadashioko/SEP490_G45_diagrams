@@ -6,7 +6,7 @@
  "changed_after_upload": [
   {
    "figure": "figure_1.1.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_1_1_2_backend_architecture.drawio",
     "fig_1_1_2_backend_architecture.png"
@@ -15,7 +15,7 @@
   },
   {
    "figure": "figure_3.1.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_1_2_login_seq.drawio",
     "fig_3_1_2_login_seq.png"
@@ -24,7 +24,7 @@
   },
   {
    "figure": "figure_3.1.4",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_1_4_change_password_seq.drawio",
     "fig_3_1_4_change_password_seq.png"
@@ -33,7 +33,7 @@
   },
   {
    "figure": "figure_3.1.5",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_1_5_logout_seq.drawio",
     "fig_3_1_5_logout_seq.png"
@@ -42,7 +42,7 @@
   },
   {
    "figure": "figure_3.2.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_2_2_create_student_seq.drawio",
     "fig_3_2_2_create_student_seq.png"
@@ -51,7 +51,7 @@
   },
   {
    "figure": "figure_3.3.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_3_2_school_year_seq.drawio",
     "fig_3_3_2_school_year_seq.png"
@@ -60,7 +60,7 @@
   },
   {
    "figure": "figure_3.3.3",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_3_3_assign_teacher_seq.drawio",
     "fig_3_3_3_assign_teacher_seq.png"
@@ -69,7 +69,7 @@
   },
   {
    "figure": "figure_3.3.4",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_3_4_assign_students_seq.drawio",
     "fig_3_3_4_assign_students_seq.png"
@@ -78,7 +78,7 @@
   },
   {
    "figure": "figure_3.4.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_4_2_record_attendance_seq.drawio",
     "fig_3_4_2_record_attendance_seq.png"
@@ -87,7 +87,7 @@
   },
   {
    "figure": "figure_3.4.3",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_4_3_edit_attendance_seq.drawio",
     "fig_3_4_3_edit_attendance_seq.png"
@@ -96,7 +96,7 @@
   },
   {
    "figure": "figure_3.4.5",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_4_5_submit_leave_seq.drawio",
     "fig_3_4_5_submit_leave_seq.png"
@@ -105,7 +105,7 @@
   },
   {
    "figure": "figure_3.4.6",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_4_6_review_leave_seq.drawio",
     "fig_3_4_6_review_leave_seq.png"
@@ -114,7 +114,7 @@
   },
   {
    "figure": "figure_3.5.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_5_2_register_lunch_seq.drawio",
     "fig_3_5_2_register_lunch_seq.png"
@@ -123,7 +123,7 @@
   },
   {
    "figure": "figure_3.5.3",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_5_3_meal_count_seq.drawio",
     "fig_3_5_3_meal_count_seq.png"
@@ -132,7 +132,7 @@
   },
   {
    "figure": "figure_3.5.4",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_5_4_adjust_lunch_seq.drawio",
     "fig_3_5_4_adjust_lunch_seq.png"
@@ -141,7 +141,7 @@
   },
   {
    "figure": "figure_3.6.2",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_6_2_submit_request_seq.drawio",
     "fig_3_6_2_submit_request_seq.png"
@@ -150,7 +150,7 @@
   },
   {
    "figure": "figure_3.6.3",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_6_3_review_request_seq.drawio",
     "fig_3_6_3_review_request_seq.png"
@@ -159,7 +159,7 @@
   },
   {
    "figure": "figure_3.6.4",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_6_4_apply_transfer_seq.drawio",
     "fig_3_6_4_apply_transfer_seq.png"
@@ -168,7 +168,7 @@
   },
   {
    "figure": "figure_3.7.3",
-   "reason": "pub:/priv: prefixes removed from labels (26/11/2026)",
+   "reason": "source prefixes removed from the requirement ids in labels (26/11/2026)",
    "files": [
     "fig_3_7_3_mark_read_seq.drawio",
     "fig_3_7_3_mark_read_seq.png"

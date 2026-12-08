@@ -1,6 +1,6 @@
 """Figure 1.2.3.1 Daily Attendance Tracking Workflow (SSAWP-144, SSAWP-155).
 
-28/11/2026 (OVR-10, docs/private/srs_overrides.md; drafted 27/11 as proposal P1): the team's 27/11 attendance
+28/11/2026 (OVR-10): the team's 27/11 attendance
 flow merged with the contact note:
 - From the team's figure: after saving the session, a fork bar starts the parallel branches; the lunch meal
   update has three outcomes (a Morning change to an excused absence before the kitchen cutoff cancels the meal,

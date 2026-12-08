@@ -17,7 +17,7 @@ W = 250
 # table -> (x, y, colour, extra non-key columns shown)
 LAYOUT = {
     'Roles': (C[0], 40, 'blue', ['Name']),
-    'Users': (C[1], 40, 'blue', ['Email', 'FullName', 'PhoneNumber', 'IsActive']),
+    'Users': (C[1], 40, 'blue', ['Email', 'FullName', 'PhoneNumber', 'Status']),
     'StaffProfiles': (C[2], 40, 'blue', ['Position', 'IsHomeroomTeacher']),
     'ClassSchedules': (C[3], 40, 'green', ['DayOfWeek', 'Period', 'Subject', 'EffectiveFrom']),
     'SchoolYears': (C[4], 40, 'green', ['YearName', 'StartDate', 'EndDate', 'IsActive']),

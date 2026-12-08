@@ -2,12 +2,12 @@
 
 Input (nothing is placed by hand):
   ../data/schema.json   tables, columns, keys and foreign keys of the app, extracted from the EF Core model snapshot:
-                        python3 docs/final/report4_sdd/tools/extract_schema.py --out docs/diagrams/report3/data/schema.json
+                        python3 tools/extract_schema.py --backend <SAWP.Backend> --out report3/data/schema.json
   erd_overlay.py        what the SRS changes on top of it: tables left out, planned entities, feature groups and the
                         relationship names (see its docstring)
 Output: ../figures/fig_1_4_5_conceptual_erd.drawio / .png and ../figures/fig_1_4_6_logical_erd.drawio / .png
 
-Format of the G81 sample, black and white (CLAUDE.md, diagram rules):
+Format of the G81 sample, black and white:
 - Logical ERD: every table with its typed columns, PK / FK marked, crow's-foot relationships. A foreign key that is
   not drawn as a line (who created or updated a row, see erd_overlay.VERBS) shows the table it points to.
 - Conceptual ERD: Chen notation, entities, relationship diamonds with the verb, cardinalities 1 / N.
@@ -21,10 +21,12 @@ Layout (automatic):
   the diamond in the middle, crossing as few other lines as possible and never through an entity. Lines are routed on a 10 px grid with A*: orthogonal, never through a table, few bends, and
 a penalty for running along or across another line.
 
-Every run prints how the drawn entities differ from the SRS entity table (docs/final/report3_srs, when present).
+With --srs, a run also prints how the drawn entities differ from the entity table (section 1.4.6) of the SRS,
+given as a Markdown file.
 
-Usage:  python3 fig_1_4_5_1_4_6_erd.py            # both figures
-        python3 fig_1_4_5_1_4_6_erd.py --check    # model and differences only, no figures
+Usage:  python3 fig_1_4_5_1_4_6_erd.py                     # both figures
+        python3 fig_1_4_5_1_4_6_erd.py --check             # model only, no figures
+        python3 fig_1_4_5_1_4_6_erd.py --check --srs SRS.md  # also compare with the SRS entity table
 """
 import heapq
 import html
@@ -41,7 +43,6 @@ HERE = Path(__file__).resolve().parent
 REPORT = HERE.parent
 SCHEMA = REPORT / "data" / "schema.json"
 FIG = REPORT / "figures"
-SRS_MD = REPORT.parents[1] / "final" / "report3_srs" / "SEP490_G45_Report3_SRS_updated.md"
 G = 10                      # routing grid
 
 
@@ -138,10 +139,23 @@ def load_model():
     return tables, rels, notes
 
 
+def srs_markdown_path():
+    """The Markdown file given after --srs, or None when the option is not used."""
+    if "--srs" not in sys.argv:
+        return None
+    position = sys.argv.index("--srs")
+    if position + 1 >= len(sys.argv):
+        sys.exit("--srs needs the path of the SRS Markdown file")
+    return Path(sys.argv[position + 1])
+
+
 def srs_differences(tables):
-    if not SRS_MD.exists():
-        return ["SRS draft not found; entity table not compared"]
-    md = SRS_MD.read_text(encoding="utf-8")
+    srs_md = srs_markdown_path()
+    if srs_md is None:
+        return []
+    if not srs_md.exists():
+        return [f"{srs_md} not found; entity table not compared"]
+    md = srs_md.read_text(encoding="utf-8")
     sec = md[md.index("#### 1.4.6"):]
     sec = sec[:sec.index("\n#", 5)]
     srs = set(re.findall(r"^\| \d+ \| ([A-Za-z]+) \|", sec, re.M))
@@ -197,20 +211,27 @@ def arrange(tables, rels, block_cols=3, per_row=4):
     rows_n = -(-k // block_cols)
     cells = [(c, r) for r in range(rows_n) for c in range(block_cols)]
     import itertools
-    best = None
+    import heapq as _hq
+    ranked = []                                         # the 40 cheapest grid assignments
     for perm in itertools.permutations(range(len(cells)), k):
         cost = 0
         for (a, b), w in weight.items():
             (ca, ra), (cb, rb) = cells[perm[a]], cells[perm[b]]
             cost += w * (abs(ca - cb) + 1.3 * abs(ra - rb) + (0.6 if ca != cb and ra != rb else 0))
-        if best is None or cost < best[0]:
-            best = (cost, perm)
-    cell_of = [cells[i] for i in best[1]]
-    return dict(blocks=blocks, cell_of=cell_of, neigh=neigh, cols=block_cols, rows=rows_n)
+        if len(ranked) < 40:
+            _hq.heappush(ranked, (-cost, perm))
+        elif -cost > ranked[0][0]:
+            _hq.heapreplace(ranked, (-cost, perm))
+    ranked = [perm for _, perm in sorted(ranked, key=lambda x: -x[0])]
+    cell_of = [cells[i] for i in ranked[0]]
+    return dict(blocks=blocks, cell_of=cell_of, neigh=neigh, cols=block_cols, rows=rows_n,
+                candidates=[[cells[i] for i in perm] for perm in ranked])
 
 
-def place(arr, sizes, col_gap, row_gap, block_gap, x0=40, y0=40):
-    """Coordinates for one figure (its own table sizes) from the shared arrangement."""
+def place(arr, sizes, col_gap, row_gap, block_gap, x0=40, y0=40, reorder=True, packed=False):
+    """Coordinates for one figure (its own table sizes) from the shared arrangement. packed: the blocks of a grid
+    column are stacked right under each other instead of sitting on grid rows shared by all columns (less empty
+    space)."""
     blocks, cell_of, neigh = arr["blocks"], arr["cell_of"], arr["neigh"]
 
     def block_size(rows):
@@ -231,9 +252,14 @@ def place(arr, sizes, col_gap, row_gap, block_gap, x0=40, y0=40):
         for i in range(1, arr["rows"]):
             cy.append(cy[-1] + bh[i - 1] + block_gap)
         boxes = {}
-        for rows, (c, r) in zip(blocks, cell_of):
-            w, _ = block_size(rows)
-            y = cy[r]
+        col_y = {}
+        for rows, (c, r) in sorted(zip(blocks, cell_of), key=lambda b: (b[1][0], b[1][1])):
+            w, h = block_size(rows)
+            if packed:
+                y = col_y.get(c, y0)
+                col_y[c] = y + h + block_gap
+            else:
+                y = cy[r]
             for row in rows:
                 rw = sum(sizes[n][0] for n in row) + col_gap * (len(row) - 1)
                 x = cx[c] + (bw[c] - rw) / 2
@@ -243,7 +269,7 @@ def place(arr, sizes, col_gap, row_gap, block_gap, x0=40, y0=40):
                 y += max(sizes[n][1] for n in row) + row_gap
         return boxes
 
-    for _ in range(4):                                 # order each row by where its links go
+    for _ in range(4 if reorder else 0):               # order each row by where its links go
         boxes = coords()
         centre = {n: b[0] + b[2] / 2 for n, b in boxes.items()}
         for rows in blocks:
@@ -262,9 +288,14 @@ BEND, OVER, CROSS, NEAR, PORT = 14, 40, 6, 5, 12
 
 
 class Router:
-    def __init__(self, boxes, W, H, margin=20, stub=20, head=26, port_cost=PORT, corner_cost=150, soft_cost=500):
+    def __init__(self, boxes, W, H, margin=20, stub=20, head=26, port_cost=PORT, corner_cost=150, soft_cost=500,
+                 bend=BEND, cross=CROSS, near=NEAR):
         self.W, self.H, self.m, self.stub, self.head = W // G, H // G, margin // G, stub, head
         self.port_cost, self.corner_cost, self.soft_cost = port_cost, corner_cost, soft_cost
+        self.bend, self.cross, self.near = bend, cross, near
+        # how many routes use each mark, so a route can be taken out again (release) and routed anew
+        self._uses, self._corner_uses, self._point_uses = {}, {}, {}
+        self.last = None         # what the last route added (see release)
         self.blocked, self.hard = set(), set()
         for x, y, w, h in boxes.values():
             self.block(x, y, w, h, margin)
@@ -316,9 +347,20 @@ class Router:
             cells.append((gx, gy))
         return cells
 
-    def route(self, a, abox, b, bbox):
-        starts = self.ports(abox, bbox)
-        goals = {p[1]: p for p in reversed(self.ports(bbox, abox))}
+    def port_at(self, box, side, frac):
+        """One fixed port: side N / S / E / W of the box, at frac (0..1) along that side."""
+        x, y, w, h = box
+        if side in "NS":
+            px, py, d = snap(x + frac * w), (y if side == "N" else y + h), ((0, -1) if side == "N" else (0, 1))
+        else:
+            px, py = (x if side == "W" else x + w), snap(y + self.head + frac * (h - self.head))
+            d = (-1, 0) if side == "W" else (1, 0)
+        return ((px, py), ((px + d[0] * self.stub) // G, (py + d[1] * self.stub) // G), d, -4)
+
+    def route(self, a, abox, b, bbox, start_at=None, goal_at=None):
+        """start_at / goal_at: (side, frac) to fix where the line leaves a / enters b (see port_at)."""
+        starts = [self.port_at(abox, *start_at)] if start_at else self.ports(abox, bbox)
+        goals = {p[1]: p for p in reversed([self.port_at(bbox, *goal_at)] if goal_at else self.ports(bbox, abox))}
         endpoints = set()
         for p in starts + list(goals.values()):
             endpoints.update(self.stub_cells(p))
@@ -336,7 +378,7 @@ class Router:
             c, d = st
             if c in goals:
                 g = goals[c]
-                extra = 0 if d == (-g[2][0], -g[2][1]) else BEND
+                extra = 0 if d == (-g[2][0], -g[2][1]) else self.bend
                 total = cost + extra + max(0, g[3] + 4) + self.port_cost * self.port_used.get((b, g[2]), 0) + \
                     (80 if g[0] in self.points else 0)
                 if found is None or total < found[0]:
@@ -352,12 +394,12 @@ class Router:
                     continue
                 orient = "H" if nd[1] == 0 else "V"
                 u = self.used.get(nc, ())
-                step = 1 + (BEND if nd != d else 0) + (OVER if orient in u else 0) + \
-                    (CROSS if u and orient not in u else 0)
+                step = 1 + (self.bend if nd != d else 0) + (OVER if orient in u else 0) + \
+                    (self.cross if u and orient not in u else 0)
                 side = [(nc[0], nc[1] - 1), (nc[0], nc[1] + 1)] if orient == "H" else \
                     [(nc[0] - 1, nc[1]), (nc[0] + 1, nc[1])]
                 if any(orient in self.used.get(q, ()) for q in side):   # keep a gap to a parallel line
-                    step += NEAR
+                    step += self.near
                 if nd != d and c in self.used:         # never turn on, or pass through a corner of, another line
                     step += self.corner_cost
                 if nc in self.corners:
@@ -380,22 +422,55 @@ class Router:
                 break
             st = p
         cells.reverse()
+        rec = dict(marks=[], corners=[], points=[start_port[0], goal[0]], ports=[(a, start_port[2]), (b, goal[2])])
         for i in range(1, len(cells) - 1):
             a0, a1, a2 = cells[i - 1], cells[i], cells[i + 1]
             if (a0[0] == a1[0]) != (a1[0] == a2[0]):
-                self.corners.add(a1)
+                rec["corners"].append(a1)
         for i, cell in enumerate(cells):
             o = set()
             if i and cells[i - 1][1] == cell[1]:
                 o.add("H")
             if i and cells[i - 1][0] == cell[0]:
                 o.add("V")
-            self.used.setdefault(cell, set()).update(o or {"H", "V"})
-        self.points.update({start_port[0], goal[0]})
-        self.port_used[(a, start_port[2])] = self.port_used.get((a, start_port[2]), 0) + 1
-        self.port_used[(b, goal[2])] = self.port_used.get((b, goal[2]), 0) + 1
+            rec["marks"] += [(cell, x) for x in (o or {"H", "V"})]
+        self.take(rec)
         pts = [start_port[0]] + [(cx * G, cy * G) for cx, cy in cells] + [goal[0]]
         return simplify(pts), start_port[2], goal[2]
+
+    def take(self, rec):
+        """Mark the cells, corners, end points and ports of a route as used."""
+        for cell, o in rec["marks"]:
+            self._uses[(cell, o)] = self._uses.get((cell, o), 0) + 1
+            self.used.setdefault(cell, set()).add(o)
+        for c in rec["corners"]:
+            self._corner_uses[c] = self._corner_uses.get(c, 0) + 1
+            self.corners.add(c)
+        for p in rec["points"]:
+            self._point_uses[p] = self._point_uses.get(p, 0) + 1
+            self.points.add(p)
+        for k in rec["ports"]:
+            self.port_used[k] = self.port_used.get(k, 0) + 1
+        self.last = rec
+
+    def release(self, rec):
+        """Take a route out again (rip-up), so it can be routed anew around all the others."""
+        for cell, o in rec["marks"]:
+            self._uses[(cell, o)] -= 1
+            if not self._uses[(cell, o)]:
+                self.used[cell].discard(o)
+                if not self.used[cell]:
+                    del self.used[cell]
+        for c in rec["corners"]:
+            self._corner_uses[c] -= 1
+            if not self._corner_uses[c]:
+                self.corners.discard(c)
+        for p in rec["points"]:
+            self._point_uses[p] -= 1
+            if not self._point_uses[p]:
+                self.points.discard(p)
+        for k in rec["ports"]:
+            self.port_used[k] -= 1
 
     def self_loop(self, box):
         """A relationship of a table with itself: out of the right side and back in, lower down (a table with
@@ -412,10 +487,10 @@ class Router:
             xb = snap(x + w * 0.25)
             pts = [(x, ym), (xo, ym), (xo, yb), (xb, yb), (xb, y + h)]
             out = (-1, 0), (0, 1)
-        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-            for gx in range(min(ax, bx) // G, max(ax, bx) // G + 1):
-                for gy in range(min(ay, by) // G, max(ay, by) // G + 1):
-                    self.used.setdefault((gx, gy), set()).update({"H", "V"})
+        marks = [((gx, gy), o) for (ax, ay), (bx, by) in zip(pts, pts[1:])
+                 for gx in range(min(ax, bx) // G, max(ax, bx) // G + 1)
+                 for gy in range(min(ay, by) // G, max(ay, by) // G + 1) for o in ("H", "V")]
+        self.take(dict(marks=marks, corners=[], points=[], ports=[]))
         return pts, *out
 
 

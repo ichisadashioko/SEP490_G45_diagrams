@@ -15,18 +15,19 @@ snapshot). The SRS is the requirements baseline, so this file adjusts that schem
   is drawn only when it is listed here; the others (who created, updated, recorded ... a row) stay as FK columns
   in their table and are marked with the table they point to, so User does not get a line from every table.
 
-Every build prints the differences between the drawn entities and the SRS entity table; add them to
-docs/final/report3_srs/TODO.md when they are new.
+A build with --srs prints the differences between the drawn entities and the SRS entity table; raise them
+with the SRS owner when they are new.
 """
 
 # --- left out ---------------------------------------------------------------------------------------------------
 EXCLUDE = {
     "LunchMonthlyQuota": "monthly quota and waitlist are out of scope (SSAWP-177)",
-    "Dish": "menus and dishes: no use case in the SRS (gap M8; 1.1 excludes nutrition planning)",
-    "LunchServiceDayDish": "menus and dishes: no use case in the SRS (gap M8)",
-    "WeeklyMenuTemplate": "menus and dishes: no use case in the SRS (gap M8)",
-    "WeeklyMenuTemplateItem": "menus and dishes: no use case in the SRS (gap M8)",
-    "StudentMealProfile": "student meal profile: not in the SRS entity table",
+    "Dish": "menus and dishes: no use case in the SRS (1.1 excludes nutrition planning)",
+    "LunchServiceDayDish": "menus and dishes: no use case in the SRS",
+    "WeeklyMenuTemplate": "menus and dishes: no use case in the SRS",
+    "WeeklyMenuTemplateItem": "menus and dishes: no use case in the SRS",
+    "EmailChangeRequest": "the team's administrator review of a Parent's email change: not decided",
+    "AttendanceReattendanceRequest": "the team's request to unlock an attendance sheet: not decided",
 }
 DROP_COLUMNS = {
     "User": {"Username": "sign in by email, no username (OVR-09, BR-01)"},
@@ -35,12 +36,6 @@ DROP_COLUMNS = {
 # --- planned entities (in the SRS, not in the app yet) ----------------------------------------------------------
 # columns: (name, type, nullable); fks: (column, referenced entity, required)
 ADD = {
-    "Permission": dict(
-        columns=[("Id", "int", False), ("Code", "nvarchar(100)", False), ("Description", "nvarchar(250)", True)],
-        pk=["Id"], fks=[]),
-    "RolePermission": dict(
-        columns=[("RoleId", "int", False), ("PermissionId", "int", False)],
-        pk=["RoleId", "PermissionId"], fks=[("RoleId", "Role", True), ("PermissionId", "Permission", True)]),
     "HomeroomAssignment": dict(
         columns=[("Id", "int", False), ("ClassId", "int", False), ("StaffProfileId", "int", False),
                  ("EffectiveFrom", "date", False), ("EffectiveTo", "date", True)],
@@ -74,7 +69,8 @@ ADD = {
 # --- feature groups (layout order) ------------------------------------------------------------------------------
 GROUPS = [
     ("Accounts and access", ["User", "Role", "UserRole", "Permission", "RolePermission", "VerificationToken",
-                             "StaffProfile", "AccountRequest", "AccountRequestItem", "Notification", "AuditLog"]),
+                             "StaffProfile", "AccountRequest", "AccountRequestItem", "Notification", "AuditLog",
+                             "NotificationTemplate", "ReferenceItem"]),
     ("Students and guardians", ["Guardian", "Student", "StudentGuardian"]),
     ("School years and classes", ["SchoolYear", "SchoolCalendarDay", "Class", "HomeroomAssignment",
                                   "ClassAssignment", "ClassSchedule"]),
@@ -135,6 +131,7 @@ VERBS = {
     ("BoardingIncident", "ClassId"): "logs",
     ("Class", "HomeroomTeacherId"): "leads",
     ("ClassSchedule", "SchoolYearId"): "dates",
+    ("StudentEvaluation", "SchoolYearId"): "dates",
     ("ClassSchedule", "TeacherStaffId"): "teaches",
     ("ClassTransferDetail", "FromClassId"): "leaves",
     ("ClassTransferDetail", "ToClassId"): "receives",

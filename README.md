@@ -16,8 +16,42 @@ and its PNG is built from that source. PNG files are build output and are never 
 
 A `.drawio` or `.svg` file that no script writes is exported on its own by `build.py` (every page of a `.drawio`).
 
-Diagram rules (black and white, the G81 sample fills only, no requirement ids in shapes, orthogonal routing, no
-text crossed by a line) are in the report project's `CLAUDE.md`.
+`tools/extract_schema.py` writes the app's database schema (`report3/data/schema.json`, `report4/data/schema.json`)
+from the EF Core model snapshot of `SAWP.Backend` (see "Report 3 ERDs").
+
+## Diagram rules
+
+Every diagram here follows these rules; the scripts refer to them as "Diagram rules".
+
+- **Formats as in the G81 sample SRS** (`SEP490_G81_Report3_SRS.docx`):
+  - Use case diagrams put the actor on the left and the system boundary on the right. Inside it the use cases are
+    grouped by feature group: one summary ellipse per group, joined by a dashed line to a note that lists the group's
+    use cases by name. External systems are actors on the far right, linked to the note of the use cases they take
+    part in.
+  - The screen flow is one figure per site, with screens as rounded boxes linked from the login and dashboard screens.
+  - The conceptual ERD uses Chen notation (entities, relationship diamonds, 1 / N). The logical ERD shows tables with
+    typed columns (PK / FK) and crow's-foot relationships.
+- **Black and white.** No greys, tints, gradients, shadows, icons or emoji. Fills and backgrounds stay unset
+  (transparent), and stroke and font colours are the theme default (draw.io `default`), so a diagram follows the
+  viewer's theme. Export in the light theme.
+- **The only fills, as in the G81 sample:**
+  - use case ellipses and use-case-list notes: `#dae8fc`;
+  - workflow (activity) diagrams: action blocks `#dae8fc`, decision and merge diamonds `#f8cecc`;
+  - conceptual ERD: entities `#ffff33`, relationship diamonds `#ffe6cc` with an orange border `#d79b00`;
+  - logical ERD: each table's header band by feature group, with draw.io's pastel presets (the caption names the
+    colour of each group).
+
+  Any other colour is added only when it carries meaning, and is explained in a legend or the caption.
+- **No commentary inside the image.** No note boxes or callouts that restate a rule; that goes in the report text or
+  the caption. The use-case-list notes of a use case diagram are content and are allowed.
+- **No requirement ids in shapes.** Write "Activate the school year", not "Activate the school year (UC-13)".
+- **Routing:** connectors are orthogonal and never run through or along a box; leave a gap between a line and any
+  box edge. To reach a lower box in another lane, leave the source, run across, then drop straight down into the
+  target.
+- **No text crossed by a line.** Put an edge label (e.g. a decision's "Yes" / "No") in clear space beside or just
+  above its line, never on it, not even with a masking background. Keep labels short.
+- **No wrapped labels.** A box or actor label must not wrap mid-phrase: widen it or set `whiteSpace=nowrap`, and use
+  `<br>` only where a break is meant.
 
 ## Build locally
 
@@ -38,10 +72,10 @@ The PNG files are written next to their sources and copied to `dist/<report>/…
 with typed columns and crow's feet) without any hand placement:
 
 - **Tables** come from the app: `report3/data/schema.json`, extracted from the EF Core model snapshot. Refresh it
-  after a migration (in the report project, where `code/` is checked out):
+  after a migration, with the path of the app's `SAWP.Backend` folder:
 
   ```bash
-  python3 docs/final/report4_sdd/tools/extract_schema.py --out docs/diagrams/report3/data/schema.json
+  python3 tools/extract_schema.py --backend <path to SAWP.Backend> --out report3/data/schema.json
   ```
 
 - **SRS overlay** (`report3/diagrams/erd_overlay.py`): tables left out (out of scope), planned entities that the
@@ -53,11 +87,12 @@ with typed columns and crow's feet) without any hand placement:
   annealing, hubs in the middle, every relationship one straight (also diagonal) line with its diamond in the middle,
   few crossings and never through an entity (fixed seeds, so the result is the same on every run). Logical ERD lines
   are routed orthogonally around the tables. A run takes about 7 minutes.
-- **Check:** every run prints how the drawn entities differ from the SRS entity table (1.4.6).
+- **Check:** with `--srs <SRS Markdown file>`, a run also prints how the drawn entities differ from the SRS entity
+  table (1.4.6).
 
 ```bash
 python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py           # both figures
-python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model and differences only
+python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model only, no figures
 ```
 
 ### Conceptual ERD in the G81 style (hand-laid SVG)
@@ -65,8 +100,26 @@ python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model and difference
 `report3/diagrams/fig_1_4_5_conceptual_erd_svg.py` draws Figure 1.4.5 as an SVG like the G81 sample: yellow entities,
 peach relationship diamonds, straight (also diagonal) lines, hubs in the middle. The content comes from the same
 model as above; the placement is set by hand in `POS` (grid cells), with `DIAMOND_AT` to move a diamond along its
-line. A table without a position stops the build, and every run reports a line through an entity or a diamond, or
-diamonds that overlap. Output: `report3/figures/fig_1_4_5_conceptual_erd_g81.svg` (PNG by `build.py`).
+line and `ROUTES` to bend a line that has no clear straight path. A table without a position stops the build, and
+every run reports a line through an entity or a diamond, or diamonds that overlap. Output: `report3/figures/fig_1_4_5_conceptual_erd_g81.svg` (PNG by `build.py`).
+
+### Logical ERD in the G81 style (SVG)
+
+`report3/diagrams/fig_1_4_6_logical_erd_svg.py` draws Figure 1.4.6 like the G81 sample: rounded tables with a white
+body and a header band coloured by feature group (purple accounts, yellow students and guardians, blue years and
+classes, green attendance, orange lunch and boarding, red requests, grey communication), rows `name: TYPE` with
+`PK` / `FK` in bold, and orthogonal crow's-foot lines (`||` one, `o|` zero or one, `o<` zero or many). Content
+and feature-group blocks are those of the generated logical ERD. To keep crossings and turns few, the placement is
+searched (the 40 best block arrangements, tables swapped inside each row, scored by straight-line crossings and
+lines that must turn), the router charges more for a crossing or a turn, and each line is then ripped up and
+rerouted around all the others while that improves it; the run prints the bends / crossings (about 1 minute). For
+viewability the blocks of a grid column are stacked without shared rows (less empty space), text is 12–13 px, and a
+horizontal line jumps over a vertical one where they cross. Hand placement on top: `PIN` fixes the position of
+named tables, `ANCHOR` fixes where a line meets a table, and `STRAIGHT` lists relationships that must be one
+straight line (the run reports any that is not). Several foreign keys between the same two tables are drawn as one
+line.
+Output:
+`report3/figures/fig_1_4_6_logical_erd_g81.svg` (PNG by `build.py`).
 
 ## Formatting .drawio files
 
@@ -99,7 +152,5 @@ The report builds link each figure caption to the figure's `.drawio` file here, 
 out of date when a figure is redrawn; a figure without one (Report 2) links to its script. `sources.py` finds the
 file of a PNG (`python3 sources.py` lists them all):
 
-- Report 2 (`docs/final/report2_dev/docx/build_pmp_docx.py`) and Report 4 (`docs/final/report4_sdd/docx/ooxml.py`,
-  `Document.figure`): every figure built here.
-- Report 3 (`docs/final/report3_srs/src/srs_edits.py`, edits W): our figures; the team's figures, which have no
-  source here, keep their captions.
+- Reports 2 and 4: every figure built here.
+- Report 3: the figures built here; the figures that have no source here keep their captions.

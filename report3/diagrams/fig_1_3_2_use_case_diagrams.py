@@ -2,7 +2,7 @@
 
 Each diagram shows the use cases whose specification names the actor as a primary actor (section 2), plus the
 use cases of "All authenticated user roles" for every signed-in role. Covers UC-01..UC-69 including UC-66..UC-68
-(OVR-03/OVR-04) and UC-69 (class-setup proposal). No UC ids are drawn, only use case names (CLAUDE.md).
+(OVR-03/OVR-04) and UC-69 (class-setup proposal). No UC ids are drawn, only use case names (README.md, Diagram rules).
 Layout and grouping as in the G81 sample: the actor on the left, the system boundary (with a
 title band) on the right; inside it one summary use case (ellipse) per feature group of section 2, each linked by
 a dashed line to a note that lists the group's use cases (names only, no UC ids) for this actor; external systems are

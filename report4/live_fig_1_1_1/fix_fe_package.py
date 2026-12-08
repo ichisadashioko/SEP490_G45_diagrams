@@ -1,5 +1,5 @@
 """Report 4, 1.2.1 Front-End Package Diagram - redrawn from the front-end directory structure, in the format of
-the G78 sample (docs/sample/SU26_SEP490_G78_Report4_Software_Design.docx, Figure 1.2.1).
+the G78 sample (SU26_SEP490_G78_Report4_Software_Design.docx, Figure 1.2.1).
 
 G78 format: a blue system package in the centre; around it one yellow UI package per area, each fed by a
 "View" frame holding green feature packages; arrows point from the views to their UI package and from the UI
@@ -8,7 +8,7 @@ packages to the centre.
 Replaces page "fe package" (id nFfdYR6iat1ABoQXpdM7) of the team's draw.io file. Run after fix_system_archi.py:
 it reads and rewrites SAWP_figures_fixed.drawio (falls back to the original download).
 
-Content comes from code/sawp-frontend/src (checkout f05a172), following its folders:
+Content comes from sawp-frontend/src (checkout f05a172), following its folders:
   - SAWP (src) contains pages, assets, components, constants, contexts, hooks, layouts, services, styles, types,
     utils and the root files App.tsx / main.tsx (entry point and routes); every folder is one package;
   - only pages is expanded: its folders (AdminPortal, Auth, Dashboard, OfficeStaffPortal, ParentPortal,
@@ -25,7 +25,7 @@ SRC = OUT if OUT.exists() else sorted(HERE.glob("original_*.drawio"))[-1]
 PNG = HERE / "fig_1_2_1_frontend_packages.png"
 PAGE_ID, PAGE_NAME = "nFfdYR6iat1ABoQXpdM7", "fe package"
 
-PORTALS = [  # (folder, pages) - from code/sawp-frontend/src/pages
+PORTALS = [  # (folder, pages) - from sawp-frontend/src/pages
     ("Auth", ["LoginPage", "ForgotPasswordPage", "SetPasswordPage", "ChangeTemporaryPasswordPage", "ProfilePage"]),
     ("Dashboard", ["DashboardPage"]),
     ("AdminPortal", ["UsersManagementPage", "AccountRequestReviewPage", "SystemConfigPage"]),

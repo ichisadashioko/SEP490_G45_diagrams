@@ -1,7 +1,7 @@
 """Entity-relationship diagrams (crow's-foot notation) for the physical schema.
 
     erd = ERD()
-    erd.table('Users', [('PK', 'Id', 'int'), ('UQ', 'Username', 'nvarchar(100)')], 40, 40, color='blue')
+    erd.table('Users', [('PK', 'Id', 'int'), ('UQ', 'Email', 'nvarchar(256)')], 40, 40, color='blue')
     erd.table('UserRoles', [('PK,FK', 'UserId', 'int'), ('PK,FK', 'RoleId', 'int')], 300, 40)
     erd.rel('UserRoles', 'UserId', 'Users')            # many-to-one, required
     erd.render('erd.png')

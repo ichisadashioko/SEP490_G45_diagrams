@@ -1,5 +1,5 @@
 {
-  "source": "code/SAWP.Backend/Infrastructure/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
+  "source": "SAWP.Backend/Infrastructure/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
   "ef_core_version": "8.0.13",
   "migrations": [
     "20261015040111_InitialCreate",
@@ -24,7 +24,18 @@
     "20261126222336_AddDraftSchoolYearAndClassReview",
     "20261126224905_RemovePlacementPlans",
     "20261128044052_AddAbsenceContactNote",
-    "20261128064932_RemoveAbsenceNoticeNotifications"
+    "20261128064932_RemoveAbsenceNoticeNotifications",
+    "20261128101137_AddAttendanceReattendanceRequests",
+    "20261128164209_IncreaseContactBookContentLengths",
+    "20261128170217_Phase2EmailGovernanceAndDeactivatedEmailIndex",
+    "20261128174148_Phase5LunchDayLockNotesAndUniqueDate",
+    "20261128180852_Phase6ContactBookEvalSchoolYearAndAdminMetadata",
+    "20261129082114_AddAuditLogTimestampIndex",
+    "20261129151355_AddStudentEvaluationFinalization",
+    "20261206030839_RemoveGuardianIdentityCardNumber",
+    "20261208041500_StudentGuardianContactOrder",
+    "20261208120000_RemoveUsername",
+    "20261208152417_SimplifyLunchToOneMeal"
   ],
   "tables": [
     {
@@ -714,6 +725,180 @@
       ]
     },
     {
+      "entity": "AttendanceReattendanceRequest",
+      "table": "AttendanceReattendanceRequests",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "ClassId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Date",
+          "clr": "DateTime",
+          "type": "date",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Session",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "RequestedByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Reason",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": false,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewedByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewNote",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "UnlockedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CompletedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "RequestedByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ReviewedByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "Status",
+            "CreatedAt"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ClassId",
+            "Date",
+            "Session",
+            "Status"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "ClassId",
+          "ref_entity": "Class",
+          "ref_table": "Classes",
+          "ref_column": "Id",
+          "navigation": "Class",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        },
+        {
+          "column": "RequestedByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "RequestedByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        },
+        {
+          "column": "ReviewedByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "ReviewedByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        }
+      ]
+    },
+    {
       "entity": "AttendanceRecord",
       "table": "AttendanceRecords",
       "columns": [
@@ -1007,6 +1192,14 @@
         {
           "columns": [
             "UserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "Timestamp",
+            "Id"
           ],
           "unique": false,
           "filter": null
@@ -1472,9 +1665,9 @@
         {
           "name": "Content",
           "clr": "string",
-          "type": "nvarchar(4000)",
+          "type": "nvarchar(max)",
           "nullable": false,
-          "max_length": 4000,
+          "max_length": 5000,
           "identity": false
         },
         {
@@ -1898,22 +2091,6 @@
           "identity": false
         },
         {
-          "name": "SuitableMealTypes",
-          "clr": "string",
-          "type": "nvarchar(100)",
-          "nullable": false,
-          "max_length": 100,
-          "identity": false
-        },
-        {
-          "name": "AllergenTags",
-          "clr": "string",
-          "type": "nvarchar(200)",
-          "nullable": true,
-          "max_length": 200,
-          "identity": false
-        },
-        {
           "name": "IsActive",
           "clr": "bool",
           "type": "bit",
@@ -2080,6 +2257,203 @@
       ]
     },
     {
+      "entity": "EmailChangeRequest",
+      "table": "EmailChangeRequests",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "TargetUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "GuardianId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "OldEmail",
+          "clr": "string",
+          "type": "nvarchar(256)",
+          "nullable": false,
+          "max_length": 256,
+          "identity": false
+        },
+        {
+          "name": "NewEmail",
+          "clr": "string",
+          "type": "nvarchar(256)",
+          "nullable": false,
+          "max_length": 256,
+          "identity": false
+        },
+        {
+          "name": "Reason",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": false,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "Status",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "RequestedByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewedByUserId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewNote",
+          "clr": "string",
+          "type": "nvarchar(500)",
+          "nullable": true,
+          "max_length": 500,
+          "identity": false
+        },
+        {
+          "name": "CreatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "ReviewedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "CompletedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "GuardianId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "RequestedByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "ReviewedByUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "TargetUserId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "Status",
+            "CreatedAt"
+          ],
+          "unique": false,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "GuardianId",
+          "ref_entity": "Guardian",
+          "ref_table": "Guardians",
+          "ref_column": "Id",
+          "navigation": "Guardian",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "SetNull",
+          "required": false
+        },
+        {
+          "column": "RequestedByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "RequestedByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        },
+        {
+          "column": "ReviewedByUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "ReviewedByUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
+        },
+        {
+          "column": "TargetUserId",
+          "ref_entity": "User",
+          "ref_table": "Users",
+          "ref_column": "Id",
+          "navigation": "TargetUser",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": true
+        }
+      ]
+    },
+    {
       "entity": "Guardian",
       "table": "Guardians",
       "columns": [
@@ -2121,14 +2495,6 @@
           "type": "nvarchar(256)",
           "nullable": true,
           "max_length": 256,
-          "identity": false
-        },
-        {
-          "name": "IdentityCardNumber",
-          "clr": "string",
-          "type": "nvarchar(50)",
-          "nullable": false,
-          "max_length": 50,
           "identity": false
         },
         {
@@ -2407,14 +2773,6 @@
           "identity": false
         },
         {
-          "name": "MealType",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
           "name": "IsActive",
           "clr": "bool",
           "type": "bit",
@@ -2539,7 +2897,7 @@
         {
           "name": "Date",
           "clr": "DateTime",
-          "type": "datetime2",
+          "type": "date",
           "nullable": false,
           "max_length": null,
           "identity": false
@@ -2583,12 +2941,28 @@
           "nullable": true,
           "max_length": 250,
           "identity": false
+        },
+        {
+          "name": "LockNotes",
+          "clr": "string",
+          "type": "nvarchar(250)",
+          "nullable": true,
+          "max_length": 250,
+          "identity": false
         }
       ],
       "pk": [
         "Id"
       ],
-      "indexes": [],
+      "indexes": [
+        {
+          "columns": [
+            "Date"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
       "fks": []
     },
     {
@@ -2605,14 +2979,6 @@
         },
         {
           "name": "LunchServiceDayId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "MealType",
           "clr": "int",
           "type": "int",
           "nullable": false,
@@ -2650,7 +3016,6 @@
         {
           "columns": [
             "LunchServiceDayId",
-            "MealType",
             "DishId"
           ],
           "unique": true,
@@ -2795,6 +3160,132 @@
       ]
     },
     {
+      "entity": "NotificationTemplate",
+      "table": "NotificationTemplates",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "BodyTemplate",
+          "clr": "string",
+          "type": "nvarchar(1000)",
+          "nullable": false,
+          "max_length": 1000,
+          "identity": false
+        },
+        {
+          "name": "Code",
+          "clr": "string",
+          "type": "nvarchar(80)",
+          "nullable": false,
+          "max_length": 80,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "TitleTemplate",
+          "clr": "string",
+          "type": "nvarchar(200)",
+          "nullable": false,
+          "max_length": 200,
+          "identity": false
+        },
+        {
+          "name": "UpdatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": []
+    },
+    {
+      "entity": "Permission",
+      "table": "Permissions",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "Code",
+          "clr": "string",
+          "type": "nvarchar(100)",
+          "nullable": false,
+          "max_length": 100,
+          "identity": false
+        },
+        {
+          "name": "Description",
+          "clr": "string",
+          "type": "nvarchar(300)",
+          "nullable": true,
+          "max_length": 300,
+          "identity": false
+        },
+        {
+          "name": "Module",
+          "clr": "string",
+          "type": "nvarchar(80)",
+          "nullable": false,
+          "max_length": 80,
+          "identity": false
+        },
+        {
+          "name": "Name",
+          "clr": "string",
+          "type": "nvarchar(150)",
+          "nullable": false,
+          "max_length": 150,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "Code"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": []
+    },
+    {
       "entity": "PostAttachment",
       "table": "PostAttachments",
       "columns": [
@@ -2912,9 +3403,9 @@
         {
           "name": "Content",
           "clr": "string",
-          "type": "nvarchar(500)",
+          "type": "nvarchar(1000)",
           "nullable": false,
-          "max_length": 500,
+          "max_length": 1000,
           "identity": false
         },
         {
@@ -3062,6 +3553,82 @@
       ]
     },
     {
+      "entity": "ReferenceItem",
+      "table": "ReferenceItems",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "Category",
+          "clr": "string",
+          "type": "nvarchar(80)",
+          "nullable": false,
+          "max_length": 80,
+          "identity": false
+        },
+        {
+          "name": "Code",
+          "clr": "string",
+          "type": "nvarchar(80)",
+          "nullable": false,
+          "max_length": 80,
+          "identity": false
+        },
+        {
+          "name": "IsActive",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "Label",
+          "clr": "string",
+          "type": "nvarchar(200)",
+          "nullable": false,
+          "max_length": 200,
+          "identity": false
+        },
+        {
+          "name": "SortOrder",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "UpdatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "Category",
+            "Code"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": []
+    },
+    {
       "entity": "Role",
       "table": "Roles",
       "columns": [
@@ -3095,6 +3662,96 @@
       ],
       "indexes": [],
       "fks": []
+    },
+    {
+      "entity": "RolePermission",
+      "table": "RolePermissions",
+      "columns": [
+        {
+          "name": "Id",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "IsGranted",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "PermissionId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "RoleId",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "UpdatedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        }
+      ],
+      "pk": [
+        "Id"
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "PermissionId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "RoleId",
+            "PermissionId"
+          ],
+          "unique": true,
+          "filter": null
+        }
+      ],
+      "fks": [
+        {
+          "column": "PermissionId",
+          "ref_entity": "Permission",
+          "ref_table": "Permissions",
+          "ref_column": "Id",
+          "navigation": "Permission",
+          "inverse": "RolePermissions",
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        },
+        {
+          "column": "RoleId",
+          "ref_entity": "Role",
+          "ref_table": "Roles",
+          "ref_column": "Id",
+          "navigation": "Role",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Cascade",
+          "required": true
+        }
+      ]
     },
     {
       "entity": "SchoolCalendarDay",
@@ -3489,6 +4146,14 @@
           "identity": false
         },
         {
+          "name": "SchoolYearId",
+          "clr": "int",
+          "type": "int",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
           "name": "TeacherUserId",
           "clr": "int",
           "type": "int",
@@ -3577,6 +4242,30 @@
           "identity": false
         },
         {
+          "name": "IsFinalized",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "FinalizedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "IsManuallyUnlocked",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
           "name": "CreatedAt",
           "clr": "DateTime",
           "type": "datetime2",
@@ -3606,6 +4295,13 @@
         },
         {
           "columns": [
+            "SchoolYearId"
+          ],
+          "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
             "TeacherUserId"
           ],
           "unique": false,
@@ -3626,6 +4322,15 @@
           ],
           "unique": false,
           "filter": null
+        },
+        {
+          "columns": [
+            "StudentId",
+            "SchoolYearId",
+            "WeekNumber"
+          ],
+          "unique": true,
+          "filter": "[SchoolYearId] IS NOT NULL"
         }
       ],
       "fks": [
@@ -3650,6 +4355,17 @@
           "cardinality": "many-to-one",
           "on_delete": "Restrict",
           "required": true
+        },
+        {
+          "column": "SchoolYearId",
+          "ref_entity": "SchoolYear",
+          "ref_table": "SchoolYears",
+          "ref_column": "Id",
+          "navigation": "SchoolYear",
+          "inverse": null,
+          "cardinality": "many-to-one",
+          "on_delete": "Restrict",
+          "required": false
         },
         {
           "column": "StudentId",
@@ -3710,6 +4426,22 @@
           "nullable": false,
           "max_length": null,
           "identity": false
+        },
+        {
+          "name": "ContactOrder",
+          "clr": "int",
+          "type": "int",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
+        },
+        {
+          "name": "ManagesInApp",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": true
         }
       ],
       "pk": [
@@ -3722,6 +4454,21 @@
             "GuardianId"
           ],
           "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "StudentId"
+          ],
+          "unique": true,
+          "filter": "[ManagesInApp] = 1"
+        },
+        {
+          "columns": [
+            "StudentId",
+            "ContactOrder"
+          ],
+          "unique": true,
           "filter": null
         }
       ],
@@ -3751,111 +4498,6 @@
       ]
     },
     {
-      "entity": "StudentMealProfile",
-      "table": "StudentMealProfiles",
-      "columns": [
-        {
-          "name": "Id",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": true
-        },
-        {
-          "name": "StudentId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "DefaultMealType",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "AllergenTags",
-          "clr": "string",
-          "type": "nvarchar(200)",
-          "nullable": true,
-          "max_length": 200,
-          "identity": false
-        },
-        {
-          "name": "AllergyNotes",
-          "clr": "string",
-          "type": "nvarchar(250)",
-          "nullable": true,
-          "max_length": 250,
-          "identity": false
-        },
-        {
-          "name": "UpdatedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "UpdatedByUserId",
-          "clr": "int",
-          "type": "int",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        }
-      ],
-      "pk": [
-        "Id"
-      ],
-      "indexes": [
-        {
-          "columns": [
-            "StudentId"
-          ],
-          "unique": true,
-          "filter": null
-        },
-        {
-          "columns": [
-            "UpdatedByUserId"
-          ],
-          "unique": false,
-          "filter": null
-        }
-      ],
-      "fks": [
-        {
-          "column": "StudentId",
-          "ref_entity": "Student",
-          "ref_table": "Students",
-          "ref_column": "Id",
-          "navigation": "Student",
-          "inverse": null,
-          "cardinality": "one-to-one",
-          "on_delete": "Cascade",
-          "required": true
-        },
-        {
-          "column": "UpdatedByUserId",
-          "ref_entity": "User",
-          "ref_table": "Users",
-          "ref_column": "Id",
-          "navigation": "UpdatedByUser",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "SetNull",
-          "required": false
-        }
-      ]
-    },
-    {
       "entity": "User",
       "table": "Users",
       "columns": [
@@ -3866,14 +4508,6 @@
           "nullable": false,
           "max_length": null,
           "identity": true
-        },
-        {
-          "name": "Username",
-          "clr": "string",
-          "type": "nvarchar(100)",
-          "nullable": false,
-          "max_length": 100,
-          "identity": false
         },
         {
           "name": "Email",
@@ -3965,14 +4599,7 @@
             "Email"
           ],
           "unique": true,
-          "filter": null
-        },
-        {
-          "columns": [
-            "Username"
-          ],
-          "unique": true,
-          "filter": null
+          "filter": "[Status] <> 3"
         },
         {
           "columns": [
@@ -4278,14 +4905,6 @@
           "identity": false
         },
         {
-          "name": "MealType",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
           "name": "SortOrder",
           "clr": "int",
           "type": "int",
@@ -4317,7 +4936,6 @@
           "columns": [
             "TemplateId",
             "DayOfWeek",
-            "MealType",
             "DishId"
           ],
           "unique": true,
@@ -4561,6 +5179,28 @@
         "value": 5
       }
     ],
+    "EmailChangeRequestStatus": [
+      {
+        "name": "Pending",
+        "value": 1
+      },
+      {
+        "name": "Approved",
+        "value": 2
+      },
+      {
+        "name": "Rejected",
+        "value": 3
+      },
+      {
+        "name": "Completed",
+        "value": 4
+      },
+      {
+        "name": "EmailFailed",
+        "value": 5
+      }
+    ],
     "LeaveSession": [
       {
         "name": "Morning",
@@ -4593,17 +5233,21 @@
         "value": 4
       }
     ],
-    "MealType": [
+    "ReattendanceRequestStatus": [
       {
-        "name": "StandardLunch",
+        "name": "Pending",
+        "value": 0
+      },
+      {
+        "name": "Unlocked",
         "value": 1
       },
       {
-        "name": "VegetarianLunch",
+        "name": "Completed",
         "value": 2
       },
       {
-        "name": "SpecialDiet",
+        "name": "Rejected",
         "value": 3
       }
     ],

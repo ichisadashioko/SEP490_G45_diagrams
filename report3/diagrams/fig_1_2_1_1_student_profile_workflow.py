@@ -1,6 +1,6 @@
 """Figure 1.2.1.1 Student Profile & Parent Account Workflow.
 
-Title changed by the 27/11 quick fix (../../report3_srs_quickfix): section 1.2.1 is split
+Title changed on 27/11/2026: section 1.2.1 is split
 into 1.2.1 (this workflow) and 1.2.2 (class setup, Figure 1.2.2.1), so "Class Management" left this title.
 
 Original notes (SSAWP-143):

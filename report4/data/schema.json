@@ -1,5 +1,5 @@
 {
-  "source": "code/SAWP.Backend/Infrastructure/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
+  "source": "SAWP.Backend/Infrastructure/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
   "ef_core_version": "8.0.13",
   "migrations": [
     "20261015040111_InitialCreate",
@@ -2080,14 +2080,6 @@
           "identity": true
         },
         {
-          "name": "Username",
-          "clr": "string",
-          "type": "nvarchar(100)",
-          "nullable": false,
-          "max_length": 100,
-          "identity": false
-        },
-        {
           "name": "Email",
           "clr": "string",
           "type": "nvarchar(256)",
@@ -2096,9 +2088,33 @@
           "identity": false
         },
         {
+          "name": "EmailVerifiedAt",
+          "clr": "DateTime",
+          "type": "datetime2",
+          "nullable": true,
+          "max_length": null,
+          "identity": false
+        },
+        {
           "name": "PasswordHash",
           "clr": "string",
           "type": "nvarchar(max)",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "MustChangePassword",
+          "clr": "bool",
+          "type": "bit",
+          "nullable": false,
+          "max_length": null,
+          "identity": false
+        },
+        {
+          "name": "SessionVersion",
+          "clr": "int",
+          "type": "int",
           "nullable": false,
           "max_length": null,
           "identity": false
@@ -2120,12 +2136,12 @@
           "identity": false
         },
         {
-          "name": "IsActive",
-          "clr": "bool",
-          "type": "bit",
+          "name": "Status",
+          "clr": "int",
+          "type": "int",
           "nullable": false,
           "max_length": null,
-          "identity": false
+          "identity": true
         },
         {
           "name": "CreatedAt",
@@ -2150,9 +2166,17 @@
       "indexes": [
         {
           "columns": [
-            "Username"
+            "Email"
           ],
           "unique": true,
+          "filter": "[Status] <> 3"
+        },
+        {
+          "columns": [
+            "CreatedAt",
+            "Id"
+          ],
+          "unique": false,
           "filter": null
         }
       ],
@@ -2367,5 +2391,8 @@
         "value": 6
       }
     ]
-  }
+  },
+  "patches": [
+    "2026-12-08: table Users taken from the model at migration 20261208120000_RemoveUsername (Username removed, IsActive replaced by Status). The other tables are still from the migrations listed above."
+  ]
 }
