@@ -1,7 +1,7 @@
 """Figures 1.3.2.1-1.3.2.7 Use case diagrams, one per actor (SSAWP-145).
 
 Each diagram shows the use cases whose specification names the actor as a primary actor (section 2), plus the
-use cases of "All authenticated user roles" for every signed-in role. Covers UC-01..UC-69 including UC-66..UC-68
+use cases of "All authenticated user roles" for every signed-in role. Covers UC-01..UC-69 including UC-66, UC-67
 (OVR-03/OVR-04) and UC-69 (class-setup proposal). No UC ids are drawn, only use case names (README.md, Diagram rules).
 Layout and grouping as in the G81 sample: the actor on the left, the system boundary (with a
 title band) on the right; inside it one summary use case (ellipse) per feature group of section 2, each linked by
@@ -19,8 +19,8 @@ UC = {
     6: "View Student Profile", 7: "Create Student Record", 8: "Update Student Record", 9: "Import Student Records",
     10: "Link or Unlink Guardian to Student", 11: "Update Contact Information",
     12: "View Student Administrative History", 13: "Manage School Years", 14: "Manage Classes",
-    15: "Assign Teacher", 16: "Assign Students to Class", 17: "View Class Roster", 18: "Manage Class Schedule",
-    19: "View Child or Class Schedule", 20: "Manage School Calendar", 21: "Record Daily Attendance",
+    15: "Assign Teacher", 16: "Assign Students to Class", 17: "View Class Roster",
+    20: "Manage School Calendar", 21: "Record Daily Attendance",
     22: "Edit Attendance Record", 23: "View Class Attendance", 24: "View Child Attendance",
     25: "Submit Leave or Absence Request", 26: "Review Routine Leave Request",
     27: "Approve or Reject Escalated Leave Request", 28: "Generate Attendance Summary",
@@ -34,12 +34,12 @@ UC = {
     47: "Publish School Announcement", 48: "View Role Dashboard", 49: "View Student and Class Reports",
     50: "View Attendance Reports", 51: "View Lunch Service Reports", 52: "View Administrative Request Reports",
     53: "Manage User Accounts", 54: "Manage Roles and Permissions",
-    55: "Link User Account to Guardian or Staff Profile", 56: "Manage Reference Data",
-    57: "Configure Notification Templates", 58: "View Audit Logs", 59: "Manage System Settings",
+    55: "Link User Account to Guardian or Staff Profile",
+    58: "View Audit Logs", 59: "Manage System Settings",
     60: "Reset User Password", 61: "Publish Class Feed Post", 62: "Interact with Class Feed",
     63: "Record Student Periodic Evaluation and Conduct Badges",
-    64: "View Student Evaluation and Submit Parent Feedback", 65: "Track Official Announcement Acknowledgement",
-    66: "Forgot and Reset Password", 67: "Request Parent Accounts", 68: "Review Account Requests",
+    64: "View Student Evaluation and Submit Parent Feedback",
+    66: "Forgot and Reset Password", 67: "Create Parent Accounts",
     69: "Import Class Assignments",
 }
 COMMON = [2, 3, 4, 5, 45, 46, 48]  # "All authenticated user roles"
@@ -47,29 +47,29 @@ COMMON = [2, 3, 4, 5, 45, 46, 48]  # "All authenticated user roles"
 # Primary actors per use case, as written in the specifications (section 2); 27/11: actors of the team's
 # version taken over in the restore review (group 4).
 PRIMARY = {
-    'Parent / Guardian': [6, 11, 19, 24, 25, 29, 30, 31, 36, 40, 42, 43, 44, 62, 64],
-    'Teacher': [6, 17, 19, 21, 23, 26, 28, 33, 50, 61, 62, 63],
-    'Office Staff': [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 28, 33, 35, 37, 39, 41, 42, 43, 47, 49, 50, 51, 52, 58, 59, 65, 67, 69],
+    'Parent / Guardian': [6, 11, 12, 24, 25, 29, 30, 31, 36, 40, 42, 43, 44, 62, 64],
+    'Teacher': [6, 12, 17, 21, 23, 26, 28, 33, 50, 61, 62, 63],
+    'Office Staff': [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 28, 33, 35, 37, 39, 41, 42, 43, 47, 49, 50, 51, 52, 58, 59, 67, 69],
     'Service Staff': [32, 33, 34, 35, 51],
-    'School Board': [6, 12, 17, 23, 27, 28, 33, 35, 38, 43, 47, 49, 50, 51, 52, 58, 65],
-    'System Administrator': [20, 32, 34, 49, 53, 54, 55, 56, 57, 58, 59, 60, 68],
+    'School Board': [6, 12, 17, 23, 27, 28, 33, 35, 38, 43, 47, 49, 50, 51, 52, 58],
+    'System Administrator': [53, 54, 55, 58, 59, 60],  # OVR-19: no school operations; OVR-25: UC-68; OVR-29: UC-56, UC-57
 }
-FEATURE_ORDER = [1, 2, 3, 4, 5, 66, 6, 7, 8, 9, 10, 11, 12, 67, 13, 14, 15, 16, 17, 18, 19, 20, 69] + \
-    list(range(21, 61)) + [68, 61, 62, 63, 64, 65]
+FEATURE_ORDER = [1, 2, 3, 4, 5, 66, 6, 7, 8, 9, 10, 11, 12, 67, 13, 14, 15, 16, 17, 20, 69] + \
+    [n for n in range(21, 61) if n not in (56, 57)] + [61, 62, 63, 64]  # OVR-28, OVR-29, OVR-27 removals
 
 GROUPS = [
     ("Authentication & Profile", [1, 2, 3, 4, 5, 66]),
     ("Student & Guardian Records", [6, 7, 8, 9, 10, 11, 12, 67]),
-    ("School Year, Class & Schedule", [13, 14, 15, 16, 17, 18, 19, 20, 69]),
+    ("School Year, Class & Schedule", [13, 14, 15, 16, 17, 20, 69]),
     ("Attendance & Leave", list(range(21, 29))),
     ("School Lunch Service", list(range(29, 36))),
     ("Administrative Requests & Documents", list(range(36, 45))),
     ("Notifications & Announcements", [45, 46, 47]),
     ("Dashboards & Reports", [48, 49, 50, 51, 52]),
-    ("System Administration & Audit", [53, 54, 55, 56, 57, 58, 59, 60, 68]),
-    ("Home-School Communication", [61, 62, 63, 64, 65]),
+    ("System Administration & Audit", [53, 54, 55, 58, 59, 60]),
+    ("Home-School Communication", [61, 62, 63, 64]),
 ]
-EXTERNAL = {66: "Email Service", 53: "Email Service", 68: "Email Service"}
+EXTERNAL = {66: "Email Service", 53: "Email Service", 67: "Email Service"}
 EW, EH, NW, LINE, GAP = 230, 60, 330, 16, 26
 
 

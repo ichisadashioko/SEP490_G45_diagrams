@@ -98,8 +98,9 @@ class Diagram:
                                                "spacingTop=6;spacingLeft=10;", centre=False)
 
     # --- screen flow / ERD -----------------------------------------------------------------------
-    def box(self, x: float, y: float, text: str, w: float = 170, h: float = 44, bold: bool = False) -> str:
-        return self.vertex(x, y, w, h, text, "rounded=1;arcSize=12;" + ("fontStyle=1;" if bold else ""))
+    def box(self, x: float, y: float, text: str, w: float = 170, h: float = 44, bold: bool = False,
+            fill: str | None = None) -> str:
+        return self.vertex(x, y, w, h, text, "rounded=1;arcSize=12;" + ("fontStyle=1;" if bold else ""), fill=fill)
 
     def entity(self, x0: float, y0: float, name: str, fields: list[str], w: float = 190) -> str:
         """ERD table: bold name on top, a rule, then one field per line (PK / FK marked in front)."""

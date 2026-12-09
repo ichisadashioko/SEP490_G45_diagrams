@@ -121,6 +121,22 @@ line.
 Output:
 `report3/figures/fig_1_4_6_logical_erd_g81.svg` (PNG by `build.py`).
 
+## Report 3 screen layout wireframes (generated)
+
+Each use case of the SRS (section 2, "a. Screen Layouts") has a low-fidelity wireframe, `report3/figures/wf_uc_NN.png`,
+drawn in black and white like the other figures: boxes for fields, buttons, tables and panels, no styling. Each one
+follows the app's page (menus, titles, labels, buttons, table columns) and shows the decided SRS version where the
+app does not follow it yet; a comment above the screen names that decision.
+
+- `report3/diagrams/wireframe.py` – the building blocks (page with title bar, left menu and role bar; headings, fields,
+  tables, stat cards, panels, tabs, dialogs, columns) and their layout.
+- `report3/diagrams/wireframe_screens.py` – every screen as data, one `screen(N, Screen(...))` per use case.
+- `report3/diagrams/fig_2_x_wireframes.py` – writes the `.drawio` files and exports them one at a time (parallel
+  draw.io exports can hang). `python3 fig_2_x_wireframes.py 21 47` redraws only those use cases.
+
+To change a screen, edit its entry in `wireframe_screens.py` and redraw it; keep the texts in Vietnamese as on the app's
+screens, and the sample data made up.
+
 ## Formatting .drawio files
 
 ```bash

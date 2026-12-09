@@ -28,9 +28,13 @@ EXCLUDE = {
     "WeeklyMenuTemplateItem": "menus and dishes: no use case in the SRS",
     "EmailChangeRequest": "the team's administrator review of a Parent's email change: not decided",
     "AttendanceReattendanceRequest": "the team's request to unlock an attendance sheet: not decided",
+    "ClassSchedule": "no class timetables in SAWP (OVR-28)",
+    "ReferenceItem": "no reference data use case (OVR-29)",
+    "NotificationTemplate": "no notification template use case (OVR-29)",
 }
 DROP_COLUMNS = {
     "User": {"Username": "sign in by email, no username (OVR-09, BR-01)"},
+    "Class": {"RoomNumber": "no room field on a class (OVR-31)"},
 }
 
 # --- planned entities (in the SRS, not in the app yet) ----------------------------------------------------------
@@ -59,26 +63,20 @@ ADD = {
                  ("IssuedByUserId", "int", False)],
         pk=["Id"], fks=[("DocumentRequestDetailId", "DocumentRequestDetail", True),
                         ("RequestAttachmentId", "RequestAttachment", False), ("IssuedByUserId", "User", True)]),
-    "Announcement": dict(
-        columns=[("Id", "int", False), ("CreatedByUserId", "int", False), ("Title", "nvarchar(200)", False),
-                 ("Content", "nvarchar(4000)", False), ("AudienceRule", "nvarchar(200)", False),
-                 ("RequiresAcknowledgement", "bit", False), ("PublishAt", "datetime2", True), ("Status", "int", False)],
-        pk=["Id"], fks=[("CreatedByUserId", "User", True)]),
 }
 
 # --- feature groups (layout order) ------------------------------------------------------------------------------
 GROUPS = [
     ("Accounts and access", ["User", "Role", "UserRole", "Permission", "RolePermission", "VerificationToken",
-                             "StaffProfile", "AccountRequest", "AccountRequestItem", "Notification", "AuditLog",
-                             "NotificationTemplate", "ReferenceItem"]),
+                             "StaffProfile", "AccountRequest", "AccountRequestItem", "Notification", "AuditLog"]),
     ("Students and guardians", ["Guardian", "Student", "StudentGuardian"]),
     ("School years and classes", ["SchoolYear", "SchoolCalendarDay", "Class", "HomeroomAssignment",
-                                  "ClassAssignment", "ClassSchedule"]),
+                                  "ClassAssignment"]),
     ("Attendance", ["AttendanceRecord", "AbsenceContactNote"]),
     ("Lunch and boarding", ["LunchServiceDay", "LunchRegistration", "BoardingIncident"]),
     ("Requests", ["AdministrativeRequest", "RequestStatusHistory", "RequestAttachment", "LeaveRequest",
                   "ClassTransferDetail", "DocumentRequestDetail", "IssuedDocument"]),
-    ("Communication", ["Announcement", "ClassPost", "PostAttachment", "PostComment", "PostReaction",
+    ("Communication", ["ClassPost", "PostAttachment", "PostComment", "PostReaction",
                        "StudentEvaluation"]),
 ]
 
@@ -91,7 +89,6 @@ VERBS = {
     ("VerificationToken", "UserId"): "verifies",
     ("Notification", "UserId"): "receives",
     ("AuditLog", "UserId"): "records",
-    ("Announcement", "CreatedByUserId"): "publishes",
     ("StaffProfile", "UserId"): "is",
     ("Guardian", "UserId"): "is",
     ("AccountRequest", "RequestedByUserId"): "sends",
@@ -106,7 +103,6 @@ VERBS = {
     ("HomeroomAssignment", "StaffProfileId"): "serves in",
     ("ClassAssignment", "ClassId"): "holds",
     ("ClassAssignment", "StudentId"): "has",
-    ("ClassSchedule", "ClassId"): "follows",
     ("AttendanceRecord", "ClassId"): "groups",
     ("AttendanceRecord", "StudentId"): "has",
     ("AttendanceRecord", "LeaveRequestId"): "excuses",
@@ -130,9 +126,7 @@ VERBS = {
     ("StudentEvaluation", "AcknowledgedByGuardianId"): "acknowledges",
     ("BoardingIncident", "ClassId"): "logs",
     ("Class", "HomeroomTeacherId"): "leads",
-    ("ClassSchedule", "SchoolYearId"): "dates",
     ("StudentEvaluation", "SchoolYearId"): "dates",
-    ("ClassSchedule", "TeacherStaffId"): "teaches",
     ("ClassTransferDetail", "FromClassId"): "leaves",
     ("ClassTransferDetail", "ToClassId"): "receives",
     ("IssuedDocument", "RequestAttachmentId"): "stores",
