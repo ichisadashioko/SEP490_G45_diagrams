@@ -80,7 +80,7 @@ RIGHT = [
         ("Leave & absence requests", IN),
         ("Lunch registrations & cancellations", IN),
         ("Child lunch calendar", OUT_),
-        ("Transfer & document requests", IN),
+        ("Transfer, document & other requests", IN),
         ("Request status & issued documents", OUT_),
         ("Class feed & weekly evaluations", OUT_),
         ("Comments, likes & acknowledgements", IN),
@@ -88,14 +88,13 @@ RIGHT = [
     ]),
     ("System Administrator", False, [
         ("Staff accounts & staff import file", IN),
+        # No profile links (OVR-61), password resets (OVR-40) or system settings (OVR-58) any more.
         ("Account enabling, roles & permissions", IN),
-        ("Profile links & password resets", IN),
-        ("System settings", IN),
         ("Parent account list", OUT_),
         ("Audit log", OUT_),
     ]),
     ("Service Staff", False, [
-        ("Lunch service days & meal locks", IN),
+        ("Lunch service days, cutoffs & meal locks", IN),
         ("Meal restorations", IN),
         ("Daily meal list & counts", OUT_),
         ("Lunch reports", OUT_),

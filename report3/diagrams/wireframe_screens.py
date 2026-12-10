@@ -144,18 +144,27 @@ STUDENTS_HEADER = PageHeader("Quản trị Giáo vụ · /students", "Hồ sơ h
                                       Button("Thêm học sinh mới", primary=True)])
 STUDENT_DETAIL_HEADER = PageHeader("← Quay lại · /students/HS001", "Hồ sơ: Trần Gia Bảo")
 
-screen(6, Screen("Hồ sơ học sinh", "/students", menu=OFFICE, active="Hồ sơ học sinh", body=[
-    STUDENTS_HEADER,
-    Stats([("Tổng số học sinh", "263"), ("Chưa phân lớp", "17")]),
-    Fields([Field("", "Tìm theo Mã học sinh hoặc Họ tên...", span=3), Field("", "Tất cả các lớp", "select")],
-           button=Button("Lọc kết quả")),
-    Table(["Mã HS", "Họ và tên", "Ngày sinh", "Giới tính", "Lớp học", "GV chủ nhiệm", "Phụ huynh liên hệ", "Thao tác"],
-          [["HS001", "Trần Gia Bảo", "15/03/2020", "Nam", "Lớp 1A", "Cô Nguyễn Mai Hương", "Trần Văn Nam 0912345678",
-            "Chi tiết"],
-           ["HS002", "Nguyễn An Nhiên", "02/07/2020", "Nữ", "Chưa xếp lớp", "-", "Lê Quốc Nam 0363263505",
-            "Chi tiết"]],
-          widths=[7, 12, 9, 7, 9, 14, 17, 7]),
-    PAGER,
+# OVR-48: the student detail view that every role opens (StudentDetailModal): a page for Office Staff and the School
+# Board (/students/HS001), a pop-up for the Teacher (/teacher/roster) and the Parent (/parent/children). Drawn as the
+# read-only view all of them see; the Office Staff actions (edit, guardians) are in UC-06 A3, UC-08 and UC-10.
+screen(6, Screen("Hồ sơ học sinh", "/students/HS001 · /teacher/roster · /parent/children", body=[
+    Dialog("Hồ sơ học sinh", width=720, blocks=[
+        Text("Trần Gia Bảo   (Đang học)", bold=True),
+        Text("Mã định danh: HS001 • Giới tính: Nam"),
+        Tabs(["Hồ sơ", "Lịch sử học sinh"], active=0),
+        Fields([Field("Ngày sinh", "15/03/2020", "readonly"), Field("Lớp đang học", "Lớp 1A", "readonly"),
+                Field("Giáo viên chủ nhiệm", "Cô Nguyễn Mai Hương", "readonly")]),
+        Fields([Field("Người giám hộ chính", "Trần Văn Nam (Bố) · 0912345678", "readonly"),
+                Field("Hỗ trợ đặc biệt", "Dị ứng hải sản", "readonly")]),
+        Fields([Field("Địa chỉ thường trú", "12 Nguyễn Trãi, Thanh Xuân, Hà Nội", "readonly")]),
+        Panel("Người giám hộ", blocks=[
+            Table(["Thứ tự liên hệ", "Họ và tên", "Quan hệ", "Số điện thoại", "Email", "Quản lý trên ứng dụng"],
+                  [["1", "Trần Văn Nam", "Bố", "0912345678", "nam.tran@gmail.com", "Có"],
+                   ["2", "Nguyễn Thị Lan", "Mẹ", "0987654321", "-", "Không"]],
+                  widths=[13, 14, 8, 12, 19, 19]),
+        ]),
+        Buttons([Button("Đóng")], align="right"),
+    ]),
 ]))
 
 # OVR-23: the date-of-birth note is a warning, not the 5–15 band with an exception.
@@ -368,15 +377,26 @@ screen(20, Screen("Lịch năm học & Học bù", "/admin/config", menu=OFFICE,
 ]))
 
 # OVR-06: classes and class assignments are imported into a Draft school year.
+# OVR-53: the template's sheets are "Lớp" and "Học sinh"; all or nothing (BR-77), so the preview drawn is a file with
+# no refused row, whose warnings (BR-79 age, capacity) are acknowledged before confirming.
+# OVR-56: no mode choice (the former Merge is gone).
 screen(69, Screen("Nhập xếp lớp từ tệp", "/classes/import", menu=OFFICE, active="Lớp học & Xếp lớp", body=[
-    PageHeader("← Quay lại · /classes/import", "Nhập xếp lớp từ tệp", "Năm học 2027-2028 (Bản nháp)"),
+    PageHeader("← Quay lại · /classes/import", "Nhập xếp lớp từ tệp", "Năm học 2027-2028 (Bản nháp)",
+               buttons=[Button("Tải mẫu Excel (trang Lớp, Học sinh)")]),
     Fields([Field("Tệp dữ liệu xếp lớp", "[ Chọn tệp .xlsx ]", span=3)], button=Button("Kiểm tra tệp")),
-    Panel("Năm học đã có dữ liệu xếp lớp – cách áp dụng tệp", lines=["(•) Gộp     ( ) Thay thế"]),
+    # OVR-56: one mode; a re-import replaces the Draft's classes and assignments, and the differences are listed first.
+    Panel("Năm học đã có dữ liệu xếp lớp – tệp sẽ thay thế toàn bộ lớp và xếp lớp của bản nháp", lines=[
+        "Thêm 1 lớp, xóa 0 lớp · thêm 12 học sinh, chuyển lớp 3 học sinh, 2 học sinh không còn lớp · đổi GVCN 1 lớp"]),
     Text("Danh sách lớp sau khi nhập", bold=True),
     Table(["Lớp", "Khối", "Sĩ số / Tối đa", "GV chủ nhiệm", "Trạng thái"],
-          [["1A", "1", "34 / 35", "Cô Nguyễn Mai Hương", "Có thay đổi – cần rà soát lại"],
+          [["1A", "1", "36 / 35", "Cô Nguyễn Mai Hương", "Có thay đổi – cần rà soát lại"],
            ["1D", "1", "28 / 35", "Chưa phân công", "Lớp mới"]]),
-    Table(["Dòng", "Dữ liệu", "Lý do"], [["14", "HS9999 → 1C", "Không tìm thấy học sinh"]]),
+    Text("Cảnh báo cần kiểm tra", bold=True),
+    Table(["Trang", "Dòng", "Dữ liệu", "Cảnh báo"],
+          [["Lớp", "2", "1A", "Lớp vượt sĩ số tối đa (36 / 35)."],
+           ["Học sinh", "57", "HS0412 → 1D", "Học sinh lớn hơn độ tuổi chuẩn của Khối 1 1 tuổi. Kiểm tra hồ sơ của trường (…)"]],
+          widths=[8, 6, 14, 40]),
+    Fields([Field("Tôi đã kiểm tra 2 cảnh báo của tệp này", kind="checkbox")]),
     Buttons([Button("Hủy"), Button("Xác nhận nhập 641 dòng", primary=True)], align="right"),
 ]))
 
@@ -545,6 +565,7 @@ KITCHEN_HEADER = PageHeader("Tổ Bán trú & Bếp ăn · /service/headcount", 
                             buttons=[Button("Cấu hình ngày"), Button("Chốt suất (08h15)", primary=True)])
 KITCHEN_TABS = ["1. Tổng hợp & Chốt suất", "2. Danh sách học sinh", "3. Nhật ký biến động", "4. Báo cáo thống kê"]
 
+# OVR-58: Service Staff set a day's cutoff for the selected day or every day of its week.
 screen(32, Screen("Cấu hình ngày phục vụ", "/service/headcount", menu=SERVICE, active="Tổng hợp & Chốt suất", body=[
     KITCHEN_HEADER,
     Dialog("Cấu hình Ngày Phục Vụ Bán Trú — 10/12/2026", width=640, blocks=[
@@ -553,6 +574,7 @@ screen(32, Screen("Cấu hình ngày phục vụ", "/service/headcount", menu=SE
                  [Panel("( ) Nghỉ phục vụ", lines=["Nghỉ lễ, ngoại khóa hoặc nghỉ bếp"])]]),
         Fields([Field("2. HẠN ĐĂNG KÝ / HỦY SUẤT ĂN", "08:15 (Mặc định)", "select")]),
         Fields([Field("3. THỰC ĐƠN TRONG NGÀY", "Cơm, thịt kho trứng, canh rau ngót…")]),
+        Fields([Field("Áp dụng cho toàn bộ tuần học đang chọn", kind="checkbox")]),
         Buttons([Button("Hủy"), Button("Lưu cấu hình phục vụ", primary=True)]),
     ]),
 ]))
@@ -750,12 +772,13 @@ screen(46, Screen("Đánh dấu đã đọc", "/dashboard", menu=PARENT, body=[
                            "[ ] Thực đơn bán trú tuần mới đã được cập nhật — Hôm qua"]),
 ]))
 
+# OVR-51: "the whole school" is the five school roles (not the System Administrator), never the sender.
 screen(47, Screen("Phát thông báo trường", "/notifications/broadcast", menu=OFFICE, active="Phát thông báo trường",
                   body=[
     PageHeader("Thông báo nhà trường · /notifications/broadcast", "Phát thông báo chung"),
     Columns([
         [Panel("Soạn thông báo mới", blocks=[
-            Fields([Field("Đối tượng nhận", "Toàn trường (Tất cả tài khoản đang hoạt động)", "select")]),
+            Fields([Field("Đối tượng nhận", "Toàn trường (5 vai trò của nhà trường)", "select")]),
             Fields([Field("Tiêu đề thông báo", "Ví dụ: Lịch nghỉ Lễ & Họp phụ huynh học kỳ I", required=True)]),
             Fields([Field("Nội dung thông báo (5–450 ký tự)", "Nhập nội dung ngắn gọn, rõ ràng...", "textarea",
                           required=True)]),
@@ -825,7 +848,7 @@ USERS_HEADER = PageHeader("Quản trị hệ thống · /admin/users", "Quản l
                           buttons=[Button("Nhập nhân sự (.xlsx)"), Button("Tạo tài khoản", primary=True)])
 USERS_TABLE = Table(["Tài khoản", "Liên hệ", "Vai trò", "Trạng thái", "Thao tác"],
                     [["Nguyễn Mai Hương", "teacher1@truong.edu.vn", "Giáo viên", "Đang hoạt động",
-                      "Quyền  Hồ sơ  MK  Đổi email  Khóa"],
+                      "Quyền  Hồ sơ  Đổi email  Khóa"],
                      ["Trần Văn Hùng", "hung.tv@truong.edu.vn", "Giáo vụ", "Chưa bật",
                       "Quyền  Hồ sơ  Gửi lại link  Mở"]],
                     widths=[14, 18, 9, 11, 22])
@@ -845,9 +868,10 @@ screen(53, Screen("Quản lý tài khoản", "/admin/users", menu=ADMIN, active=
     ]),
 ]))
 
+# OVR-58: Service Staff own the lunch cutoff, so the page keeps only the role permission tab.
 screen(54, Screen("Phân quyền", "/admin/config", menu=ADMIN, active="Cấu hình hệ thống", body=[
     PageHeader("Quản trị hệ thống · /admin/config", "Cấu hình hệ thống"),
-    Tabs(["Giờ chốt bán trú", "Phân quyền vai trò"], active=1),
+    Tabs(["Phân quyền vai trò"], active=0),
     Panel("Cấu hình phân quyền theo vai trò", blocks=[
         Fields([Field("Vai trò", "Giáo viên (4 quyền)", "select")]),
         Table(["Cho phép", "Quyền", "Nhóm", "Mô tả"],
@@ -856,18 +880,6 @@ screen(54, Screen("Phân quyền", "/admin/config", menu=ADMIN, active="Cấu h�
                ["[ ]", "Quản lý lớp học & năm học (CLASSES_MANAGE)", "Lớp học", "Tạo, sửa lớp, gán GVCN"]],
               widths=[6, 26, 9, 26]),
         Buttons([Button("Lưu phân quyền", primary=True)]),
-    ]),
-]))
-
-screen(55, Screen("Liên kết tài khoản với hồ sơ", "/admin/users", menu=ADMIN, active="Quản lý tài khoản", body=[
-    USERS_HEADER,
-    USERS_TABLE,
-    Dialog("Liên kết hồ sơ — teacher1@truong.edu.vn", width=620, blocks=[
-        Text("Tài khoản: Nguyễn Mai Hương (Giáo viên)   |   Nhân sự đang gắn: GV001"),
-        Tabs(["Hồ sơ nhân sự", "Hồ sơ phụ huynh"], active=0),
-        Fields([Field("", "Tìm mã NV, họ tên, phòng ban...")]),
-        Fields([Field("", "GV001 — Nguyễn Mai Hương — Tổ Khối 1", "select")]),
-        Buttons([Button("Hủy"), Button("Lưu liên kết", primary=True)]),
     ]),
 ]))
 
@@ -880,27 +892,6 @@ screen(58, Screen("Nhật ký hoạt động", "/system/audit-logs", menu=ADMIN,
             "Xem chi tiết"],
            ["08:40 08/12/2026", "Phạm Thu Hà", "Điều chỉnh điểm danh", "Điểm danh HS010", "Xem chi tiết"]]),
     Text("Đầu   ← Trước   Trang 1 / 12   Sau →   Cuối"),
-]))
-
-# T56: who owns the cutoff is left to the part's owner; the draft gives the Administrator the cutoff tab.
-screen(59, Screen("Cấu hình hệ thống", "/admin/config", menu=ADMIN, active="Cấu hình hệ thống", body=[
-    PageHeader("Quản trị hệ thống · /admin/config", "Cấu hình hệ thống"),
-    Tabs(["Giờ chốt bán trú", "Phân quyền vai trò"], active=0),
-    Panel("Cập nhật giờ chốt bán trú", blocks=[
-        Fields([Field("Từ ngày", "dd-mm-yyyy"), Field("Đến ngày", "dd-mm-yyyy"), Field("Giờ chốt suất", "08:15"),
-                Field("Có phục vụ ăn trưa", kind="checkbox")]),
-        Fields([Field("Ghi chú", "Ghi chú vận hành...")], button=Button("Lưu cấu hình", primary=True)),
-    ]),
-]))
-
-screen(60, Screen("Đặt lại mật khẩu", "/admin/users", menu=ADMIN, active="Quản lý tài khoản", body=[
-    USERS_HEADER,
-    USERS_TABLE,
-    Dialog("Đặt lại mật khẩu: teacher1@truong.edu.vn", width=600, blocks=[
-        Text("Người dùng sẽ phải đổi mật khẩu ở lần đăng nhập tiếp theo."),
-        Fields([Field("", "Mật khẩu tạm thời (≥ 8 ký tự, hoa/thường/số/đặc biệt)")]),
-        Buttons([Button("Hủy"), Button("Đặt lại mật khẩu", primary=True)]),
-    ]),
 ]))
 
 
@@ -938,10 +929,18 @@ screen(62, Screen("Tương tác bảng tin lớp", "/parent/contact-book", menu=
                   Fields([Field("", "Viết lời nhắn / bình luận cho lớp...")], button=Button("Gửi", primary=True))]),
 ]))
 
+# OVR-43: the Teacher finalizes one evaluation [Chốt] or the whole week, and unlocks one that the Parent has not
+# acknowledged yet.
 screen(63, Screen("Sổ nhận xét tuần", "/teacher/contact-book", menu=TEACHER, active="Sổ liên lạc lớp", body=[
     TEACHER_BOOK_HEADER,
     Tabs(["Bảng tin lớp (14)", "Sổ nhận xét (T15)"], active=1),
-    Fields([Field("Chọn tuần học", "Tuần 15 (07/12 – 13/12)", "select")]),
+    Fields([Field("Chọn tuần học", "Tuần 15 (07/12 – 13/12)", "select")], button=Button("Chốt nhận xét Tuần 15")),
+    Table(["Học sinh", "Nề nếp", "Huy hiệu", "Phụ huynh", "Thao tác"],
+          [["Trần Gia Bảo (HS001)", "Chưa nhận xét", "--", "--", "Viết nhận xét"],
+           ["Lê Minh An (HS002)", "Tích cực", "2 huy hiệu", "Chờ phụ huynh xác nhận", "Chốt  Cập nhật"],
+           ["Ngô Bảo Ngọc (HS003)", "Đạt yêu cầu", "1 huy hiệu", "Đã chốt nhận xét", "Mở khóa nhận xét"],
+           ["Đỗ Minh Khang (HS004)", "Tích cực", "1 huy hiệu", "Đã xác nhận", "Xem chi tiết"]],
+          widths=[16, 10, 9, 15, 14]),
     Dialog("Nhận xét nề nếp – Tuần 15 — Trần Gia Bảo (HS001)", width=680, blocks=[
         Text("Đánh giá nề nếp chung *:   (•) Tích cực   ( ) Đạt yêu cầu   ( ) Cần nhắc nhở"),
         Text("Huy hiệu tuyên dương:  [✓] Phát biểu sôi nổi  [✓] Giúp đỡ bạn bè  [ ] Đi học đúng giờ  [ ] Chăm đọc sách"),

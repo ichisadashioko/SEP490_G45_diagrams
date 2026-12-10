@@ -3,8 +3,9 @@
 Drawn from UC-61 to UC-64. The weekly evaluation is published to the Parent, who reads it and may acknowledge it
 with optional feedback; the acknowledgement locks the evaluation and notifies the Teacher (UC-64, BR-59). OVR-27
 removed only the broadcast read-count use case, not this acknowledgement.
-- the homeroom Teacher publishes a class post (title, content, attachments, pin, comments on or off); SAWP checks that
-  the Teacher is the class's homeroom Teacher and saves the post (UC-61);
+- the homeroom Teacher publishes a class post (title, content, attachments, pin, comments on or off); SAWP checks the post
+  (title, content, link, attachments) and saves it, or the Teacher corrects it (UC-61 E1); only the class's homeroom
+  Teacher can post at all (UC-61 E2), so that check offers nothing to correct;
 - Parents of the class read the post and may react and comment while comments are on; the Teacher can moderate
   comments (UC-62);
 - once a week the Teacher records each student's evaluation (rating, badges, remarks); SAWP publishes it to the
@@ -29,7 +30,7 @@ for (x0, x1), name in ((L_TE, "Homeroom Teacher"), (L_PF, "SAWP Platform"), (L_P
 
 start = d.start(TE, 100)
 write = d.act(TE, 180, "Write a Class Post<br>(Attachments, Pin, Comments)", w=250, h=52)
-check = d.dec(PF, 280, "Homeroom Teacher<br>of the Class?", w=220, h=84)
+check = d.dec(PF, 280, "Post Valid?", w=220, h=84)
 fix = d.act(TE, 280, "Correct the Post", w=200, h=48)
 save = d.act(PF, 400, "Save & Publish the Post<br>to the Class", w=230, h=52)
 read = d.act(PA, 400, "Read the Post, React<br>and Comment", w=220, h=52)

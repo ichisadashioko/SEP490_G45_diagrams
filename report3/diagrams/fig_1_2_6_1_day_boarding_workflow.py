@@ -6,8 +6,9 @@ which SAWP no longer tracks (BR-75), so they are gone.
   (UC-32);
 - the Parent registers or cancels a meal for a service day; SAWP refuses a change after the cutoff or a registration
   that conflicts with an approved leave (UC-29, UC-30), otherwise saves it and updates the meal count;
-- Service Staff review the meal list and headcount, lock the day's list, and restore a cancelled meal when needed (a
-  reason is required after the cutoff); the summaries follow (UC-33, UC-34, UC-35).
+- Service Staff review the meal list and headcount, restore a cancelled meal when needed (a reason is required after
+  the cutoff), and then lock the day's list: a locked day refuses a restore until it is unlocked (UC-34 E1); the
+  summaries follow (UC-33, UC-34, UC-35).
 The System Administrator takes no part (OVR-19). No requirement ids inside shapes.
 """
 from pathlib import Path
@@ -34,10 +35,11 @@ refuse = d.act(PA, 380, "Receive the Refusal", w=200, h=48)
 end_r = d.end(PA, 460)
 save = d.act(PF, 510, "Save the Registration or<br>Cancellation & Update the<br>Meal Count", w=250, h=64)
 review = d.act(SS, 610, "Review the Meal List<br>and Headcount", w=230, h=52)
-lock = d.act(SS, 700, "Lock the Day's List", w=200, h=48)
-restore_q = d.dec(SS, 800, "Meal to<br>Restore?", w=170, h=76)
-restore = d.act(SS, 910, "Restore the Meal<br>(Reason after the Cutoff)", w=250, h=52)
-update = d.act(PF, 910, "Update the Meal List<br>& Count", w=230, h=52)
+# A meal is restored before the day is locked: a locked day refuses a restore.
+restore_q = d.dec(SS, 710, "Meal to<br>Restore?", w=170, h=76)
+restore = d.act(SS, 820, "Restore the Meal<br>(Reason after the Cutoff)", w=250, h=52)
+update = d.act(PF, 820, "Update the Meal List<br>& Count", w=230, h=52)
+lock = d.act(SS, 930, "Lock the Day's List", w=200, h=48)
 summ = d.act(SS, 1020, "View the Meal Summaries", w=230, h=48)
 end = d.end(SS, 1100)
 
@@ -51,14 +53,14 @@ d.edge(refuse, end_r, exit="bottom", entry="top")
 d.edge(allowed, save, exit="bottom", entry="top")
 d.text(PF + 14, 450, "Yes", w=26)
 d.edge(save, review, exit="left", entry="top", points=[(SS, 510)])
-d.edge(review, lock, exit="bottom", entry="top")
-d.edge(lock, restore_q, exit="bottom", entry="top")
+d.edge(review, restore_q, exit="bottom", entry="top")
 d.edge(restore_q, restore, exit="bottom", entry="top")
-d.text(SS + 10, 862, "Yes", w=26)
-d.edge(restore_q, summ, exit="left", entry="left", points=[(16, 800), (16, 1020)])
-d.text(SS - 100, 782, "No", w=24)
+d.text(SS + 10, 772, "Yes", w=26)
+d.edge(restore_q, lock, exit="left", entry="left", points=[(16, 710), (16, 930)])
+d.text(SS - 100, 692, "No", w=24)
 d.edge(restore, update, exit="right", entry="left")
-d.edge(update, summ, exit="bottom", entry="right", points=[(PF, 1020)])
+d.edge(update, lock, exit="bottom", entry="right", points=[(PF, 930)])
+d.edge(lock, summ, exit="bottom", entry="top")
 d.edge(summ, end, exit="bottom", entry="top")
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Figure 3.3.1 - School Year, Class & Placement Management class diagram."""
+"""Figure 3.3.1 - School Year & Class Management class diagram."""
 from common import out
 from sawpdraw.classdiag import ClassDiagram
 

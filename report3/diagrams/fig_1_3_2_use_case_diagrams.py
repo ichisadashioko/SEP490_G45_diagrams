@@ -47,15 +47,15 @@ COMMON = [2, 3, 4, 5, 45, 46, 48]  # "All authenticated user roles"
 # Primary actors per use case, as written in the specifications (section 2); 27/11: actors of the team's
 # version taken over in the restore review (group 4).
 PRIMARY = {
-    'Parent / Guardian': [6, 11, 12, 24, 25, 29, 30, 31, 36, 40, 42, 43, 44, 62, 64],
+    'Parent': [6, 11, 12, 24, 25, 29, 30, 31, 36, 40, 42, 43, 44, 62, 64],
     'Teacher': [6, 12, 17, 21, 23, 26, 28, 33, 50, 61, 62, 63],
-    'Office Staff': [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 28, 33, 35, 37, 39, 41, 42, 43, 47, 49, 50, 51, 52, 58, 59, 67, 69],
+    'Office Staff': [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 28, 33, 35, 37, 39, 41, 42, 43, 47, 49, 50, 51, 52, 58, 67, 69],
     'Service Staff': [32, 33, 34, 35, 51],
     'School Board': [6, 12, 17, 23, 27, 28, 33, 35, 38, 43, 47, 49, 50, 51, 52, 58],
-    'System Administrator': [53, 54, 55, 58, 59],  # OVR-19: no school operations; OVR-25: UC-68; OVR-29: UC-56, UC-57; OVR-40: UC-60
+    'System Administrator': [53, 54, 58],  # OVR-19: no school operations; OVR-25: UC-68; OVR-29: UC-56, UC-57; OVR-40: UC-60; OVR-58: UC-59; OVR-61: UC-55
 }
 FEATURE_ORDER = [1, 2, 3, 4, 5, 66, 6, 7, 8, 9, 10, 11, 12, 67, 13, 14, 15, 16, 17, 20, 69] + \
-    [n for n in range(21, 61) if n not in (56, 57, 60)] + [61, 62, 63, 64]  # OVR-28, OVR-29, OVR-27, OVR-40 removals
+    [n for n in range(21, 61) if n not in (55, 56, 57, 59, 60)] + [61, 62, 63, 64]  # OVR-28, OVR-29, OVR-27, OVR-40, OVR-58, OVR-61 removals
 
 GROUPS = [
     ("Authentication & Profile", [1, 2, 3, 4, 5, 66]),
@@ -66,7 +66,7 @@ GROUPS = [
     ("Administrative Requests & Documents", list(range(36, 45))),
     ("Notifications & Announcements", [45, 46, 47]),
     ("Dashboards & Reports", [48, 49, 50, 51, 52]),
-    ("System Administration & Audit", [53, 54, 55, 58, 59]),  # OVR-40: UC-60 removed
+    ("System Administration & Audit", [53, 54, 58]),  # OVR-40: UC-60, OVR-58: UC-59, OVR-61: UC-55 removed
     ("Home-School Communication", [61, 62, 63, 64]),
 ]
 EXTERNAL = {66: "Email Service", 53: "Email Service", 67: "Email Service"}
@@ -116,7 +116,7 @@ def draw(actor, ucs, out, site):
 
 if __name__ == "__main__":
     draw("Guest", [1, 66], "fig_1_3_2_1_uc_guest.drawio", "SAWP - Public Site")
-    for role, out, site in [("Parent / Guardian", "fig_1_3_2_2_uc_parent.drawio", "SAWP - Client Site"),
+    for role, out, site in [("Parent", "fig_1_3_2_2_uc_parent.drawio", "SAWP - Client Site"),
                             ("Teacher", "fig_1_3_2_3_uc_teacher.drawio", "SAWP - Administration Site"),
                             ("Office Staff", "fig_1_3_2_4_uc_office_staff.drawio", "SAWP - Administration Site"),
                             ("Service Staff", "fig_1_3_2_5_uc_service_staff.drawio", "SAWP - Administration Site"),
