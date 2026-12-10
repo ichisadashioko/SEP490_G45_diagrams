@@ -36,7 +36,7 @@ def main():
     sd.call('u', 'fe', 'cancel one day in the lunch calendar')
     sd.call('fe', 'api', 'POST /api/lunch/registrations/{studentId}/{date}/cancel')
     sd.call('api', 'svc', 'CancelLunchDayAsync(parentUserId, studentId, date)')
-    with sd.alt('now ≥ date + School:LunchCutoffTime (08:30)') as b:
+    with sd.alt('now ≥ date + School:LunchCutoffTime (08:15)') as b:
         sd.ret('svc', 'api', 'Fail(MSG27)')
         b.else_('before cutoff')
         sd.call('svc', 'repo', 'IsActive = false, CancellationSource = Parent, CancelledAt, CancelledBy')

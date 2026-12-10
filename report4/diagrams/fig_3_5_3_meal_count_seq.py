@@ -19,7 +19,7 @@ def main():
     sd.call('repo', 'db', 'SELECT LunchServiceDays WHERE Date = @date')
     sd.ret('db', 'repo', 'row?')
     sd.ret('repo', 'svc', 'service day?')
-    sd.self_call('svc', 'IsServiceDay (row or weekday); IsFinalized = past day or now ≥ 08:30')
+    sd.self_call('svc', 'IsServiceDay (row or weekday); IsFinalized = past day or now ≥ 08:15')
     with sd.alt('not a service day') as a:
         sd.ret('svc', 'api', 'Ok(MealHeadcountDto {IsServiceDay = false})')
         a.else_('service day')

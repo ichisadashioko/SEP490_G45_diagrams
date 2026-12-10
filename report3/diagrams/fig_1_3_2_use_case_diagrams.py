@@ -52,21 +52,21 @@ PRIMARY = {
     'Office Staff': [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 28, 33, 35, 37, 39, 41, 42, 43, 47, 49, 50, 51, 52, 58, 59, 67, 69],
     'Service Staff': [32, 33, 34, 35, 51],
     'School Board': [6, 12, 17, 23, 27, 28, 33, 35, 38, 43, 47, 49, 50, 51, 52, 58],
-    'System Administrator': [53, 54, 55, 58, 59, 60],  # OVR-19: no school operations; OVR-25: UC-68; OVR-29: UC-56, UC-57
+    'System Administrator': [53, 54, 55, 58, 59],  # OVR-19: no school operations; OVR-25: UC-68; OVR-29: UC-56, UC-57; OVR-40: UC-60
 }
 FEATURE_ORDER = [1, 2, 3, 4, 5, 66, 6, 7, 8, 9, 10, 11, 12, 67, 13, 14, 15, 16, 17, 20, 69] + \
-    [n for n in range(21, 61) if n not in (56, 57)] + [61, 62, 63, 64]  # OVR-28, OVR-29, OVR-27 removals
+    [n for n in range(21, 61) if n not in (56, 57, 60)] + [61, 62, 63, 64]  # OVR-28, OVR-29, OVR-27, OVR-40 removals
 
 GROUPS = [
     ("Authentication & Profile", [1, 2, 3, 4, 5, 66]),
     ("Student & Guardian Records", [6, 7, 8, 9, 10, 11, 12, 67]),
-    ("School Year, Class & Schedule", [13, 14, 15, 16, 17, 20, 69]),
+    ("School Year & Class", [13, 14, 15, 16, 17, 20, 69]),  # OVR-36: no schedules since OVR-28
     ("Attendance & Leave", list(range(21, 29))),
     ("School Lunch Service", list(range(29, 36))),
     ("Administrative Requests & Documents", list(range(36, 45))),
     ("Notifications & Announcements", [45, 46, 47]),
     ("Dashboards & Reports", [48, 49, 50, 51, 52]),
-    ("System Administration & Audit", [53, 54, 55, 58, 59, 60]),
+    ("System Administration & Audit", [53, 54, 55, 58, 59]),  # OVR-40: UC-60 removed
     ("Home-School Communication", [61, 62, 63, 64]),
 ]
 EXTERNAL = {66: "Email Service", 53: "Email Service", 67: "Email Service"}

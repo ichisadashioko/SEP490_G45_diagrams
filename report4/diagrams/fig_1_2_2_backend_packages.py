@@ -8,29 +8,29 @@ def main():
     c = Canvas(1100, 790)
     c.folder(14, 14, 1072, 762, 'SAWP.Backend (SAWP.sln, .NET 8)', 'gray', size=15, fill='#FCFCFC')
     package(c, 60, 64, 1004, 142, 'API  (ASP.NET Core Web API)', 'orange', cols=4, subs=[
-        ('Controllers', '8 controllers + 3 empty placeholders'),
-        ('Middlewares', 'ExceptionHandlingMiddleware (+2 unused)'),
+        ('Controllers', '16 controllers (Auth, Admin, Students, Classes, … )'),
+        ('Middlewares', 'ExceptionHandling · PasswordChangeGate'),
         ('Extensions', 'ClaimsPrincipalExtensions'),
         ('Program.cs', 'DI composition root, pipeline'),
     ], sub_h=56, note='appsettings.json: ConnectionStrings, Jwt (Issuer, Audience, ExpiresHours), School '
-                      '(TimeZoneId, LunchCutoffTime) · Swagger UI at /swagger')
+                      '(TimeZoneId, LunchCutoffTime 08:15, leave limits) · Swagger UI at /swagger')
     package(c, 60, 290, 420, 180, 'Services', 'green', cols=1, subs=[
-        ('Interfaces', 'IAuthService, IStudentService, IClassService, … (11)'),
-        ('Implementations', 'business rules · ClosedXML import · BCrypt hashing'),
+        ('Interfaces', 'IAuthService, IStudentService, IClassService, … (22)'),
+        ('Implementations', 'business rules · 3 importers (ClosedXML) · BCrypt hashing'),
     ], sub_h=56)
     package(c, 560, 290, 504, 180, 'Infrastructure', 'yellow', cols=2, subs=[
         ('Data', 'ApplicationDbContext · Configurations'),
         ('Data/Migrations', 'migrations · DbInitializer seed'),
-        ('Repositories', 'Repository<T> · UnitOfWork · 7 repos'),
+        ('Repositories', 'Repository<T> · UnitOfWork · specific repos'),
         ('ExternalServices · Common', 'Email, FileStorage · SchoolClock'),
     ], sub_h=56)
     package(c, 60, 560, 1004, 196, 'Core  (no dependencies)', 'blue', cols=3, subs=[
-        ('Entities', '22 entity classes (EF Core POCOs)'),
+        ('Entities', '42 entity classes (EF Core POCOs)'),
         ('Enums', 'UserRoles, AttendanceStatus, RequestStatus, …'),
         ('DTOs', 'request/response DTOs per feature · ApiResponse<T>'),
         ('Interfaces', 'IRepository<T>, IUnitOfWork, I*Repository, ISchoolClock'),
-        ('Constants', 'SystemMessages, NotificationTemplates, RequestTypes'),
-        ('Configuration', 'SchoolOptions (time zone, lunch cutoff)'),
+        ('Constants', 'SystemMessages, RequestTypes, ImportModes'),
+        ('Configuration', 'SchoolOptions (time zone, cutoffs, leave limits)'),
     ], sub_h=56)
 
     dep(c, [(270, 206), (270, 290)], dx=30, dy=0)

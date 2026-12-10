@@ -39,7 +39,7 @@ def main():
             sd.call('svc', 'repo', 'existing record → ExcusedAbsence + LeaveRequestId; else pre-create '
                                    'ExcusedAbsence record')
         with sd.opt('KeepLunchService = false and the leave covers the morning'):
-            with sd.loop('each day still before its 08:30 cutoff'):
+            with sd.loop('each day still before its 08:15 cutoff'):
                 sd.call('svc', 'lunch', 'CancelMealForLeaveAsync(studentId, date, reason)')
                 sd.call('lunch', 'repo', 'IsActive = false, CancellationSource = Leave')
                 sd.call('repo', 'db', 'UPDATE LunchRegistrations')

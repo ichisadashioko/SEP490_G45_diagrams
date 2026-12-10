@@ -285,6 +285,10 @@ def place(arr, sizes, col_gap, row_gap, block_gap, x0=40, y0=40, reorder=True, p
 DIRS = {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}
 # routing costs: a bend, running on / across / right beside another line, reusing a side of a table
 BEND, OVER, CROSS, NEAR, PORT = 14, 40, 6, 5, 12
+ANY_PORT_COST = 36       # a port that is not one of the preferred spots of a side (those cost 0..32)
+CORNER_CLEARANCE = 20    # no port closer than this to a corner of a table (px)
+MARKER_COST = 300        # crossing a line where its end marker (crow's foot, bar, circle) is drawn
+MARKER_CELLS = 2         # grid steps past the stub at each end of a line that hold its end marker
 
 
 class Router:
@@ -300,6 +304,8 @@ class Router:
         for x, y, w, h in boxes.values():
             self.block(x, y, w, h, margin)
         self.used, self.port_used, self.corners, self.points = {}, {}, set(), set()
+        # the cells next to each end of a line, where its end marker is drawn; another line should not cross them
+        self.markers, self._marker_uses = set(), {}
         self.soft = set()        # diamonds: passable only at a high cost, so a line is never walled in
 
     def block(self, x, y, w, h, margin=10):
@@ -333,6 +339,19 @@ class Router:
                 pts = [(xx, snap(y + self.head + f * (h - self.head))) for f in (0.5, 0.3, 0.7, 0.15, 0.85)]
             for i, (px, py) in enumerate(pts):
                 out.append(((px, py), ((px + d[0] * self.stub) // G, (py + d[1] * self.stub) // G), d, i * 4))
+            # Every other grid point of the side is a port too, at a cost above the preferred ones but below the two
+            # turns of a jog: a line that arrives in line with the side then goes straight in instead of turning twice
+            # to reach a preferred port (user, 09/12/2026: "lines taking more turns than necessary because of their
+            # anchor location").
+            listed = set(pts)
+            if side in "NS":
+                side_points = [(px, yy) for px in range(snap(x) + CORNER_CLEARANCE, snap(x + w) - CORNER_CLEARANCE + 1, G)]
+            else:
+                side_points = [(xx, py) for py in range(snap(y + self.head) + G, snap(y + h) - CORNER_CLEARANCE + 1, G)]
+            for px, py in side_points:
+                if (px, py) not in listed:
+                    out.append(((px, py), ((px + d[0] * self.stub) // G, (py + d[1] * self.stub) // G), d,
+                                ANY_PORT_COST))
         return out
 
     def free(self, c, endpoints):
@@ -406,6 +425,8 @@ class Router:
                     step += self.corner_cost
                 if nc in self.soft:
                     step += self.soft_cost
+                if nc in self.markers:                 # a crossing here would sit on another line's end marker
+                    step += MARKER_COST
                 ns = (nc, nd)
                 if cost + step < best.get(ns, 1e18):
                     best[ns], prev[ns] = cost + step, (st, None)
@@ -423,6 +444,10 @@ class Router:
             st = p
         cells.reverse()
         rec = dict(marks=[], corners=[], points=[start_port[0], goal[0]], ports=[(a, start_port[2]), (b, goal[2])])
+        rec["markers"] = []
+        for cell in cells[:MARKER_CELLS] + cells[-MARKER_CELLS:]:
+            if cell not in rec["markers"]:
+                rec["markers"].append(cell)
         for i in range(1, len(cells) - 1):
             a0, a1, a2 = cells[i - 1], cells[i], cells[i + 1]
             if (a0[0] == a1[0]) != (a1[0] == a2[0]):
@@ -451,6 +476,9 @@ class Router:
             self.points.add(p)
         for k in rec["ports"]:
             self.port_used[k] = self.port_used.get(k, 0) + 1
+        for cell in rec.get("markers", []):
+            self._marker_uses[cell] = self._marker_uses.get(cell, 0) + 1
+            self.markers.add(cell)
         self.last = rec
 
     def release(self, rec):
@@ -471,6 +499,10 @@ class Router:
                 self.points.discard(p)
         for k in rec["ports"]:
             self.port_used[k] -= 1
+        for cell in rec.get("markers", []):
+            self._marker_uses[cell] -= 1
+            if not self._marker_uses[cell]:
+                self.markers.discard(cell)
 
     def self_loop(self, box):
         """A relationship of a table with itself: out of the right side and back in, lower down (a table with

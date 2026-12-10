@@ -191,11 +191,12 @@ screen(8, Screen("Cập nhật hồ sơ học sinh", "/students/HS001", menu=OFF
     ]),
 ]))
 
-screen(9, Screen("Nhập danh sách học sinh từ Excel", "/students/import", menu=OFFICE, active="Hồ sơ học sinh", body=[
-    PageHeader("← Quay lại · /students/import", "Nhập danh sách học sinh từ Excel"),
-    Panel("Chế độ nhập (chọn trước khi chọn tệp)", lines=[
-        "(•) Chỉ thêm mới – tạo học sinh mới; mã học sinh đã có trong hệ thống là lỗi.",
-        "( ) Chỉ cập nhật – sửa học sinh đã có theo mã; ô để trống giữ nguyên, mã chưa có là lỗi."]),
+# OVR-39: two import dialogs opened from Student Records, each with its own template (no mode choice); this one is
+# Nhập học sinh mới (UC-09 N1); the other is Cập nhật học sinh (A6).
+screen(9, Screen("Nhập học sinh mới từ Excel", "/students", menu=OFFICE, active="Hồ sơ học sinh", body=[
+    PageHeader("← Quay lại · Hồ sơ học sinh", "Nhập học sinh mới từ Excel"),
+    Notice("Nhập học sinh mới và Cập nhật học sinh là hai hộp thoại riêng, mỗi hộp thoại có tệp mẫu riêng."),
+    Buttons([Button("Tải Mẫu Excel (học sinh mới)")]),
     Notice("Nhập theo nguyên tắc tất cả hoặc không: nếu còn dòng lỗi, không dòng nào được lưu – sửa tệp rồi nhập lại."),
     Fields([Field("Tự động chuẩn hóa viết hoa họ tên (học sinh và phụ huynh), trả lại tệp để kiểm tra",
                   kind="checkbox")]),

@@ -30,7 +30,7 @@ def main():
                                'LeaveRequestId')
         with sd.opt('morning record'):
             sd.call('svc', 'repo', 'to excused → cancel lunch (source Staff); back from excused → restore '
-                                   'if today before 08:30')
+                                   'if today before 08:15')
         sd.call('svc', 'repo', 'SaveChanges; audit ATTENDANCE_CORRECTION (old/new values); Commit')
         sd.call('repo', 'db', 'UPDATE AttendanceRecords, LunchRegistrations; INSERT AuditLogs')
         sd.ret('db', 'repo', 'committed')

@@ -1,4 +1,4 @@
-"""Figure 3.4.1 - Attendance & Leave Management class diagram (incl. OVR-01 additions)."""
+"""Figure 3.4.1 - Attendance & Leave Management class diagram (contact notes, OVR-10)."""
 from common import out
 from sawpdraw.classdiag import ClassDiagram
 
@@ -9,7 +9,8 @@ def main():
            ops=['+ GetMyClasses(date, session)', '+ GetAttendanceSheet(classId, date, session)',
                 '+ SubmitAttendanceSheet(classId, dto)', '+ CorrectAttendance(recordId, dto)',
                 '+ GetClassSummary(classId, from, to)', '+ GetStudentHistory(studentId, from, to)',
-                '+ SendAbsenceNotice(recordId)'])
+                '+ GetContactNotes · AddContactNote · SupersedeContactNote', '+ GetAbsencesWithoutContactNote(from, to)',
+                '+ RequestReattendance · Unlock · Lock · Reject'])
     cd.cls('lc', 'LeaveRequestsController', 20, 270, 'controller', color='orange',
            ops=['+ SubmitLeaveRequest(CreateLeaveRequestDto)', '+ GetMyLeaveRequests() · GetClassLeaveRequests()',
                 '+ GetLeaveRequestDetails(id)', '+ ReviewLeaveRequest(id, ReviewLeaveRequestDto)',
@@ -18,12 +19,13 @@ def main():
            ops=['+ GetMyClassesAsync(user, roles, date, session)', '+ GetAttendanceSheetAsync(...)',
                 '+ RecordDailyAttendanceAsync(classId, dto, user)', '+ CorrectAttendanceAsync(recordId, dto, user)',
                 '+ GetClassSummaryAsync(...) · GetStudentHistoryAsync(...)',
-                '+ SendAbsenceNoticeAsync(recordId, user)', '- CanRecordAsync(classId, date, user)',
+                '+ AddContactNoteAsync(recordId, dto, user)', '+ SupersedeContactNoteAsync(noteId, dto, user)',
+                '+ RequestReattendanceAsync · UnlockAttendanceSheetAsync', '- CanRecordAsync(classId, date, user)',
                 '- CanViewClassAsync(classId, user, roles)', '- ValidateSchoolDayAsync(date)'])
     cd.cls('ls', 'LeaveRequestService', 440, 320, 'service · ILeaveRequestService', color='green',
            ops=['+ SubmitLeaveRequestAsync(parent, dto)', '+ GetMyLeaveRequestsAsync(parent)',
                 '+ GetClassLeaveRequestsAsync(teacher, …)', '+ ReviewLeaveRequestAsync(id, reviewer, dto)',
-                '+ CancelLeaveRequestAsync(id, parent)',
+                '+ CancelLeaveRequestAsync · WithdrawLeaveRequestAsync',
                 '+ UploadAttachmentAsync(file) · GetAttachmentAsync(path)'])
     cd.cls('lun', 'ILunchService', 870, 320, 'interface', color='green',
            ops=['+ CancelMealForLeaveAsync(student, date, reason)', '+ RestoreMealForStudentAsync(...)'])
@@ -32,15 +34,17 @@ def main():
     cd.cls('arepo', 'IAttendanceRepository', 870, 20, 'interface', color='yellow',
            ops=['+ GetDailyClassAttendanceAsync(class, date, session)', '+ GetActiveLeavesCoveringDateAsync(...)',
                 '+ GetSubmittedClassIdsAsync(...)', '+ GetStudentAttendanceHistoryAsync(...)'])
-    cd.cls('srepo', 'IClassScheduleRepository', 870, 170, 'interface', color='yellow',
-           ops=['+ GetFirstPeriodTeacherIdAsync(class, date)', '+ GetClassesWhereTeacherHasFirstPeriodAsync(...)'])
     cd.cls('clock', 'ISchoolClock', 870, 450, 'interface', color='purple',
            ops=['+ Now, Today: DateTime (UTC+7)'])
     cd.cls('rec', 'AttendanceRecord', 20, 560, 'entity', color='blue',
            attrs=['+ StudentId, ClassId: int', '+ Date: date · Session: AttendanceSession',
                   '+ Status: AttendanceStatus', '+ Remarks, CorrectionReason: string?',
                   '+ RecordedByUserId, UpdatedByUserId?', '+ LeaveRequestId: int?',
-                  '+ AbsenceNoticeSentByUserId: int? ', '+ AbsenceNoticeSentAt: DateTime? '])
+                  ])
+    cd.cls('cn', 'AbsenceContactNote', 20, 560, 'entity', color='blue',
+           attrs=['+ AttendanceRecordId: int', '+ GuardianId: int?', '+ Channel: ContactChannel',
+                  '+ Outcome: ContactOutcome', '+ Note: string', '+ ContactedAt, CreatedByUserId',
+                  '+ SupersededAt, SupersedeReason?'])
     cd.cls('lr', 'LeaveRequest', 440, 600, 'entity', color='blue',
            attrs=['+ StartDate, EndDate: DateTime', '+ Session: LeaveSession', '+ KeepLunchService: bool',
                   '+ IsLunchCancelled: bool', '+ Reason, DoctorNoteAttachmentUrl'])
@@ -60,7 +64,7 @@ def main():
     cd.move('as', cd.right('ac') + G, 20)
     xc = max(cd.right('as'), cd.right('ls')) + G
     cd.move('arepo', xc, 20)
-    cd.move('srepo', xc, cd.bottom('arepo') + 20)
+    cd.move('cn', xc, cd.bottom('arepo') + 20)
     cd.move('clock', 20, cd.bottom('ac') + 12)
     y2 = max(cd.bottom('as'), cd.bottom('clock')) + 70
     cd.move('lc', 20, y2)
@@ -78,9 +82,9 @@ def main():
     cd.rel('ac', 'as', 'dep', '«use»', at=90)
     cd.rel('lc', 'ls', 'dep', '«use»')
     cd.rel('as', 'arepo', 'dep', None, 'r', 'l')
-    cd.rel('as', 'srepo', 'dep', None, 'r', 'l')
     cd.rel('ls', 'lun', 'dep', 'meal sync')
     cd.rel('ls', 'fs', 'dep', 'files')
+    cd.rel('as', 'cn', 'dep', '«create»', 'r', 'l')
     cd.rel('as', 'clock', 'dep', None, 'l', 'r')
     cd.rel('rec', 'lr', 'assoc', 'excused by', 'r', 'l', ma='0..*', mb='0..1')
     cd.rel('lr', 'ar', 'comp', None, 'r', 'l', ma='0..1', mb='1')

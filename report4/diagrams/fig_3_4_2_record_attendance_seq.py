@@ -35,7 +35,7 @@ def main():
         sd.call('svc', 'repo', 'BeginTransaction; upsert AttendanceRecords (unique student/date/session)')
         with sd.opt('morning session'):
             sd.call('svc', 'repo', 'cancel lunch of newly excused; restore lunch of attending students '
-                                   'before 08:30 cutoff')
+                                   'before 08:15 cutoff')
         sd.call('svc', 'repo', 'SaveChanges; audit ATTENDANCE_SUBMIT / UPDATE; Commit')
         sd.call('repo', 'db', 'INSERT/UPDATE AttendanceRecords, LunchRegistrations, AuditLogs')
         sd.ret('db', 'repo', 'committed (unique violation → rollback, MSG09)')

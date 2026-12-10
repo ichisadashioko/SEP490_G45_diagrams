@@ -1,6 +1,4 @@
-"""Figure 3.7.1 - Notifications class diagram (back end and front-end polling).
-Shows the design that must be built: NotificationsController -> NotificationService -> INotificationRepository
-(implemented, IMP-01 in data/implementation_todo.json)."""
+"""Figure 3.7.1 - Notifications class diagram (back end and front-end polling, school notices)."""
 from common import out
 from sawpdraw.classdiag import ClassDiagram
 
@@ -16,11 +14,12 @@ def main():
     cd.cls('nc', 'NotificationsController', 420, 20, 'controller · [Authorize]', color='orange',
            attrs=['- _notificationService: INotificationService'],
            ops=['+ GetUnreadCount(): UnreadCountDto', '+ GetNotifications(page = 1, size = 20)',
-                '+ MarkAsRead(id)', '+ MarkAllRead()'])
+                '+ MarkAsRead(id)', '+ MarkAllRead()', '+ Broadcast(dto) · GetBroadcastHistory()'])
     cd.cls('ns', 'NotificationService', 420, 220, 'service · INotificationService', color='green',
            attrs=['- _unitOfWork: IUnitOfWork'],
            ops=['+ GetUnreadCountAsync(userId)', '+ GetNotificationsAsync(userId, page, size)',
-                '+ MarkAsReadAsync(userId, id)  (owner check)', '+ MarkAllReadAsync(userId)'])
+                '+ MarkAsReadAsync(userId, id)  (owner check)', '+ MarkAllReadAsync(userId)',
+                '+ BroadcastAsync(sender, dto)', '+ GetBroadcastHistoryAsync(...)'])
     cd.cls('repo', 'INotificationRepository', 420, 420, 'interface', color='yellow',
            ops=['+ CountUnreadAsync(userId)', '+ GetPagedAsync(userId, page, size)', '+ MarkAllReadAsync(userId)',
                 '+ GetExistingKeysAsync(userIds, keys)'])
@@ -28,12 +27,13 @@ def main():
            attrs=['+ Id, UserId: int', '+ Title (≤ 200), Content', '+ Type (≤ 50), LinkUrl?',
                   '+ ReferenceKey? (unique per user)', '+ IsRead: bool', '+ CreatedAt: DateTime'])
     cd.cls('tpl', 'NotificationTemplates', 820, 250, 'constants', color='gray',
-           attrs=['+ AttendanceAbsentType / Title / Content', '+ AbsentKey(studentId, date)'])
+           attrs=['+ Type, Title and Content texts of the built-in events'])
     cd.cls('dto', 'PaginatedResult<NotificationDto>', 420, 420, 'DTO · returned by GetNotifications', color='gray',
            attrs=['+ Items, TotalCount', '+ PageIndex, PageSize'])
     cd.cls('prod', 'Producers (services)', 820, 400, 'writers', color='green',
            ops=['+ LeaveRequestService – submit / review', '+ ClassService – assignment, placement',
-                '+ GuardianService – link verification', '+ AttendanceService – absence notice'])
+                '+ RequestWorkflowEngine – status changes', '+ EContactBookService – evaluation, comments',
+                '+ AccountRequestService – account events'])
 
     # col A: front end (api on top, hook and bell below it); col B: controller -> service -> repository;
     # col C: DTO (beside the service), entity (beside the repository), producers below the entity

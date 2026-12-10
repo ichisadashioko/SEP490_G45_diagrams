@@ -39,14 +39,19 @@ FS_ROW, FS_HEAD = 12, 13
 # Hand placement on top of the automatic one (user, 30/11/2026): (x, y) of a table's top-left corner in px. Check
 # the figure after a schema change: a pinned table keeps its place even when its neighbours move.
 PIN = {
-    # requests: status history beside the request, the two details straight under it, the rest one row down
-    "RequestStatusHistory": (2020, 110), "ClassTransferDetail": (2100, 420), "DocumentRequestDetail": (2420, 420),
-    "RequestAttachment": (1990, 770), "IssuedDocument": (2300, 770), "LeaveRequest": (2640, 770),
+    # Empty since 09/12/2026: after the removals of OVR-27..OVR-31 and OVR-38 the automatic layout keeps the request
+    # tables together on its own, and the pins of 30/11 put them on top of other tables.
+}
+# Tables placed only by hand, outside the automatic layout: (x, y) of the top-left corner in px. A table added to the
+# schema late goes here, so the automatic layout of the others (and the PIN places above) stays as it was.
+HAND_PLACED = {
+    # Empty since 09/12/2026: AttendanceReattendanceRequest (OVR-32) is placed by the automatic layout with its group.
 }
 # Where a line meets a table, fixed by hand: (table, FK column) -> {"start": (side, frac)} at the table with the
 # foreign key and/or {"goal": (side, frac)} at the referenced table (side N / S / E / W, frac 0..1 along it).
 ANCHOR = {
-    ("ClassPost", "ClassId"): {"start": ("S", 0.8)},     # Class -> ClassPost to the right of PostReaction's line
+    # Empty since 09/12/2026: the router now has a port at every grid point of a side, and the fixed start of
+    # ClassPost.ClassId (S, 0.8, set on 30/11) sent that line round ClassPost with four turns.
 }
 # Relationships that must be one straight line (table, FK column); the build reports any that is not.
 STRAIGHT = [("ClassTransferDetail", "AdministrativeRequestId"),
@@ -254,12 +259,27 @@ def optimise(arr, sizes, rels):
 def main():
     tables, rels, notes = erd.load_model()
     rels = one_per_pair([r for r in rels if r.logical and r.drawn])   # FKs to User without a name stay "→ User"
-    arr = erd.arrange(tables, rels)
+    # The automatic layout leaves out the tables placed by hand (HAND_PLACED), so adding one moves no other table
+    auto_tables = {}
+    for name, table in tables.items():
+        if name not in HAND_PLACED:
+            auto_tables[name] = table
+    auto_rels = []
+    for r in rels:
+        if r.child not in HAND_PLACED and r.parent not in HAND_PLACED:
+            auto_rels.append(r)
     sizes = sizes_of(tables)
-    arr = optimise(arr, sizes, rels)
-    boxes, W, H = erd.place(arr, sizes, reorder=False, **GAPS)
+    auto_sizes = {}
+    for name in auto_tables:
+        auto_sizes[name] = sizes[name]
+    arr = erd.arrange(auto_tables, auto_rels)
+    arr = optimise(arr, auto_sizes, auto_rels)
+    boxes, W, H = erd.place(arr, auto_sizes, reorder=False, **GAPS)
     for n, (x, y) in PIN.items():                                       # hand placement
         boxes[n] = (x, y, *boxes[n][2:])
+    for name, (x, y) in HAND_PLACED.items():
+        width, height = sizes[name]
+        boxes[name] = (x, y, width, height)
     W = erd.snap(max(x + w for x, _, w, _ in boxes.values()) + 40)
     H = erd.snap(max(y + h for _, y, _, h in boxes.values()) + 40)
     overlap = [(a, b) for a in boxes for b in boxes if a < b and

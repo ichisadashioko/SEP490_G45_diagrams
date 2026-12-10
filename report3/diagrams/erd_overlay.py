@@ -27,10 +27,10 @@ EXCLUDE = {
     "WeeklyMenuTemplate": "menus and dishes: no use case in the SRS",
     "WeeklyMenuTemplateItem": "menus and dishes: no use case in the SRS",
     "EmailChangeRequest": "the team's administrator review of a Parent's email change: not decided",
-    "AttendanceReattendanceRequest": "the team's request to unlock an attendance sheet: not decided",
     "ClassSchedule": "no class timetables in SAWP (OVR-28)",
     "ReferenceItem": "no reference data use case (OVR-29)",
     "NotificationTemplate": "no notification template use case (OVR-29)",
+    "BoardingIncident": "no use case; meal and rest supervision out of scope (1.1); unused by the app since 22/11 (OVR-41)",
 }
 DROP_COLUMNS = {
     "User": {"Username": "sign in by email, no username (OVR-09, BR-01)"},
@@ -40,10 +40,7 @@ DROP_COLUMNS = {
 # --- planned entities (in the SRS, not in the app yet) ----------------------------------------------------------
 # columns: (name, type, nullable); fks: (column, referenced entity, required)
 ADD = {
-    "HomeroomAssignment": dict(
-        columns=[("Id", "int", False), ("ClassId", "int", False), ("StaffProfileId", "int", False),
-                 ("EffectiveFrom", "date", False), ("EffectiveTo", "date", True)],
-        pk=["Id"], fks=[("ClassId", "Class", True), ("StaffProfileId", "StaffProfile", True)]),
+    # HomeroomAssignment removed (OVR-38): a change of homeroom Teacher takes effect at once, as built
     "RequestStatusHistory": dict(
         columns=[("Id", "int", False), ("AdministrativeRequestId", "int", False), ("FromStatus", "int", True),
                  ("ToStatus", "int", False), ("ActorUserId", "int", False), ("Note", "nvarchar(1000)", True),
@@ -70,10 +67,10 @@ GROUPS = [
     ("Accounts and access", ["User", "Role", "UserRole", "Permission", "RolePermission", "VerificationToken",
                              "StaffProfile", "AccountRequest", "AccountRequestItem", "Notification", "AuditLog"]),
     ("Students and guardians", ["Guardian", "Student", "StudentGuardian"]),
-    ("School years and classes", ["SchoolYear", "SchoolCalendarDay", "Class", "HomeroomAssignment",
+    ("School years and classes", ["SchoolYear", "SchoolCalendarDay", "Class",
                                   "ClassAssignment"]),
-    ("Attendance", ["AttendanceRecord", "AbsenceContactNote"]),
-    ("Lunch and boarding", ["LunchServiceDay", "LunchRegistration", "BoardingIncident"]),
+    ("Attendance", ["AttendanceRecord", "AbsenceContactNote", "AttendanceReattendanceRequest"]),
+    ("Lunch and boarding", ["LunchServiceDay", "LunchRegistration"]),
     ("Requests", ["AdministrativeRequest", "RequestStatusHistory", "RequestAttachment", "LeaveRequest",
                   "ClassTransferDetail", "DocumentRequestDetail", "IssuedDocument"]),
     ("Communication", ["ClassPost", "PostAttachment", "PostComment", "PostReaction",
@@ -99,16 +96,14 @@ VERBS = {
     ("StudentGuardian", "StudentId"): "links",
     ("SchoolCalendarDay", "SchoolYearId"): "contains",
     ("Class", "SchoolYearId"): "contains",
-    ("HomeroomAssignment", "ClassId"): "has",
-    ("HomeroomAssignment", "StaffProfileId"): "serves in",
     ("ClassAssignment", "ClassId"): "holds",
     ("ClassAssignment", "StudentId"): "has",
     ("AttendanceRecord", "ClassId"): "groups",
     ("AttendanceRecord", "StudentId"): "has",
     ("AttendanceRecord", "LeaveRequestId"): "excuses",
     ("AbsenceContactNote", "AttendanceRecordId"): "follows up",
+    ("AttendanceReattendanceRequest", "ClassId"): "has",
     ("LunchRegistration", "StudentId"): "registers",
-    ("BoardingIncident", "StudentId"): "concerns",
     ("AdministrativeRequest", "StudentId"): "is about",
     ("AdministrativeRequest", "RequesterUserId"): "submits",
     ("RequestStatusHistory", "AdministrativeRequestId"): "records",
@@ -124,7 +119,6 @@ VERBS = {
     ("StudentEvaluation", "StudentId"): "evaluates",
     ("StudentEvaluation", "ClassId"): "collects",
     ("StudentEvaluation", "AcknowledgedByGuardianId"): "acknowledges",
-    ("BoardingIncident", "ClassId"): "logs",
     ("Class", "HomeroomTeacherId"): "leads",
     ("StudentEvaluation", "SchoolYearId"): "dates",
     ("ClassTransferDetail", "FromClassId"): "leaves",

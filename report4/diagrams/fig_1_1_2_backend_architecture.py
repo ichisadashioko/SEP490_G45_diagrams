@@ -65,7 +65,7 @@ def main():
     cross = [
         ('ISchoolClock → SchoolClock', 'singleton · school time zone "SE Asia Standard Time" (UTC+7) · '
                                       'Now / Today (BR-53)', 'purple'),
-        ('IOptions<SchoolOptions>', 'School:TimeZoneId · School:LunchCutoffTime = 08:30', 'purple'),
+        ('IOptions<SchoolOptions>', 'School:TimeZoneId · School:LunchCutoffTime = 08:15', 'purple'),
         ('IAuditService → AuditService', 'append-only AuditLogs entries (BR-11, BR-45)', 'purple'),
         ('SystemMessages (Core.Constants)', 'MSG01–MSG50 with the exact Vietnamese SRS texts', 'purple'),
         ('IEmailService → EmailService', 'MailKit message builder; SMTP delivery not yet enabled', 'teal'),

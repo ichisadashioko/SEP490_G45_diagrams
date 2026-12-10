@@ -14,8 +14,8 @@ def main():
     sd.call('u', 'fe', 'open a page that loads data, e.g. the attendance sheet of class 12')
     sd.self_call('fe', 'apiClient adds header Authorization: Bearer <JWT>')
     sd.call('fe', 'api', 'GET /api/attendance/classes/12/sheet (HTTPS)')
-    sd.self_call('api', 'JwtBearer middleware: validate signature, issuer, audience, expiry → ClaimsPrincipal')
-    with sd.alt('token missing, invalid or expired') as a:
+    sd.self_call('api', 'JwtBearer: validate signature, issuer, audience, expiry; SessionValidator: account active and SessionVersion current')
+    with sd.alt('token missing, invalid, expired or session ended') as a:
         sd.ret('api', 'fe', '401 Unauthorized')
         sd.self_call('fe', 'clear token → /login?expired=1')
         sd.ret('fe', 'u', 'MSG07 "Phiên đăng nhập đã hết hạn"')
@@ -26,8 +26,8 @@ def main():
             b.else_('role allowed')
             sd.self_call('api', 'User.GetRequiredUserId(), User.GetRoles()')
             sd.call('api', 'svc', 'GetAttendanceSheetAsync(classId, date, session, userId, roles)')
-            sd.call('svc', 'repo', 'class, homeroom teacher, first-period teacher, roster')
-            sd.call('repo', 'db', 'SELECT Classes, ClassSchedules, ClassAssignments')
+            sd.call('svc', 'repo', 'class, homeroom teacher, roster')
+            sd.call('repo', 'db', 'SELECT Classes, StaffProfiles, ClassAssignments')
             sd.ret('db', 'repo', 'rows')
             sd.ret('repo', 'svc', 'data')
             sd.self_call('svc', 'data scope check (CanViewClassAsync)')

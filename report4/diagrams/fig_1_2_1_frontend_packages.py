@@ -9,29 +9,29 @@ def main():
     c.folder(14, 14, 1072, 832, 'sawp-frontend/src', 'gray', size=15, fill='#FCFCFC')
     # row 1
     package(c, 36, 64, 690, 170, 'pages', 'orange', cols=3, subs=[
-        ('Auth', 'LoginPage'), ('Dashboard', 'DashboardPage'),
-        ('TeacherPortal', 'Attendance, LeaveApproval, HomeroomRoster'),
-        ('ParentPortal', 'ChildDashboard, ChildAttendance, LeaveRequest'),
-        ('OfficeStaffPortal', 'Students · Classes · LinkRequests'),
-        ('ServiceStaffPortal', 'MealHeadcount')], sub_h=50)
+        ('Auth', 'Login, Forgot/SetPassword, Profile'), ('Dashboard', 'DashboardPage'),
+        ('TeacherPortal', 'Attendance, LeaveApproval, ContactBook'),
+        ('ParentPortal', 'ChildDashboard, Lunch, Requests, EContactBook'),
+        ('OfficeStaffPortal', 'Students · Classes · AccountRequests'),
+        ('Admin · System · Shared', 'Users, Config, AuditLogs, Broadcast')], sub_h=50)
     package(c, 752, 64, 312, 170, 'layouts + App', 'purple', cols=1, subs=[
         ('App.tsx · main.tsx', 'routes, RequireAuth, Toaster'),
         ('MainLayout.tsx', 'role menu, header, NotificationBell')], sub_h=50)
     # row 2
     package(c, 36, 300, 690, 170, 'components', 'blue', cols=3, subs=[
         ('attendance', 'roster table, status toggle, summary'),
-        ('classes', 'assign teacher / students, batch init'),
-        ('students', 'create, detail, Excel import, duplicates'),
-        ('parent', 'child selector, link child'),
-        ('auth', 'ChangePasswordModal'),
+        ('classes', 'class dialogs, placement, import'),
+        ('students', 'student form, Excel import, guardians'),
+        ('parent', 'child selector'),
+        ('auth', 'password forms'),
         ('common', 'GeometricModal, ConfirmDialog, Bell')], sub_h=50)
     package(c, 752, 300, 150, 170, 'hooks', 'green', note='useAttendanceSheet\nuseUnreadCount\nuseUnsaved-\nChangesWarning')
     package(c, 914, 300, 150, 170, 'contexts', 'green', note='ParentChildContext\n(linked children,\nactive child)')
     # row 3
     package(c, 36, 540, 520, 286, 'services', 'yellow', cols=1, subs=[
         ('contracts', 'IAuthApi · IAttendanceApi · INotificationApi (TypeScript interfaces)'),
-        ('implementations', 'authApi · studentApi · classApi · guardianApi · attendanceApi · leaveRequestApi · '
-                            'lunchApi · notificationApi'),
+        ('implementations', 'auth · student · class · guardian · attendance · leaveRequest · lunch · '
+                            'administrativeRequest · contactBook · accountRequest · admin · notification'),
         ('apiClient.ts', 'axios instance · baseURL /api · Bearer token · 401 → /login?expired=1')], sub_h=60)
     package(c, 580, 540, 150, 132, 'types', 'teal', note='auth, student, class, guardian, attendance, lunch, '
                                                         'notification, common (ApiResponse)')

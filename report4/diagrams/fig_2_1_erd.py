@@ -1,78 +1,84 @@
-"""Figure 2.1 - Physical ERD of SAWP_DB, generated from data/schema.json (EF Core model snapshot).
+"""Figures 2.1.1 - 2.1.6 - Physical ERD of SAWP_DB in six parts, generated from data/schema.json (EF Core model).
 
-Tables, keys, column types and foreign keys come from the schema file; this
-script only decides which non-key columns to show, where each table goes and
-how connectors are routed. Foreign keys that only record which user performed
-an action (RecordedBy, UpdatedBy, CancelledBy, Requester, Reviewer) are marked
-with a dagger instead of a connector to keep the drawing readable.
-
-Grid: six columns (x = 20, 310, 600, 890, 1180, 1470; width 250) separated by
-40-unit routing channels; four rows.
+The model has 42 tables, too many for one readable drawing (09/12/2026), so the ERD is split by feature group:
+2.1.1 accounts and people, 2.1.2 school years and classes, 2.1.3 attendance, 2.1.4 lunch and boarding,
+2.1.5 requests and account creation, 2.1.6 class feed, evaluations, notifications and audit.
+A table that belongs to another part but is referenced here is drawn again as a context table (grey outline text
+"context"); every table has its own place in exactly one part. A foreign key to Users that only records who did
+something (recorded by, reviewed by, ...) is marked FK† without a connector, as before.
+Tables, keys, column types and foreign keys come from the schema file; this script decides which non-key columns
+to show and where each table goes.
 """
 from common import out, load_schema
 from sawpdraw.erd import ERD
 
-C = [20, 310, 600, 890, 1180, 1470]
 W = 250
-# table -> (x, y, colour, extra non-key columns shown)
-LAYOUT = {
-    'Roles': (C[0], 40, 'blue', ['Name']),
-    'Users': (C[1], 40, 'blue', ['Email', 'FullName', 'PhoneNumber', 'Status']),
-    'StaffProfiles': (C[2], 40, 'blue', ['Position', 'IsHomeroomTeacher']),
-    'ClassSchedules': (C[3], 40, 'green', ['DayOfWeek', 'Period', 'Subject', 'EffectiveFrom']),
-    'SchoolYears': (C[4], 40, 'green', ['YearName', 'StartDate', 'EndDate', 'IsActive']),
-    'SchoolCalendarDays': (C[5], 40, 'green', ['Date', 'IsSchoolDay']),
-    'UserRoles': (C[0], 150, 'blue', ['AssignedAt']),
-    'Guardians': (C[1], 250, 'yellow', ['IdentityCardNumber', 'Occupation']),
-    'Classes': (C[3], 250, 'green', ['ClassName', 'Grade', 'Capacity', 'Status', 'IsPlacementPublished']),
-    'ClassTransferDetails': (C[4], 250, 'purple', ['TransferReason']),
-    'Notifications': (C[0], 470, 'gray', ['Title', 'Type', 'ReferenceKey', 'IsRead', 'CreatedAt']),
-    'StudentGuardians': (C[1], 470, 'yellow', ['Relationship', 'IsPrimaryContact']),
-    'Students': (C[2], 470, 'yellow', ['FullName', 'DateOfBirth', 'Gender', 'Status']),
-    'ClassAssignments': (C[3], 470, 'green', ['AcademicYear', 'StartDate', 'IsActive']),
-    'AdministrativeRequests': (C[4], 470, 'purple', ['RequestType', 'Status', 'SubmissionDate']),
-    'DocumentRequestDetails': (C[5], 470, 'purple', ['DocumentType', 'NumberOfCopies']),
-    'AuditLogs': (C[0], 710, 'gray', ['Action', 'EntityName', 'EntityId', 'Timestamp']),
-    'LunchServiceDays': (C[1], 710, 'red', ['Date', 'IsServing', 'CutoffTime', 'IsLocked']),
-    'LunchRegistrations': (C[2], 710, 'red', ['Date', 'MealType', 'IsActive', 'CancellationSource']),
-    'AttendanceRecords': (C[3], 710, 'orange', ['Date', 'Session', 'Status']),
-    'LeaveRequests': (C[4], 710, 'purple', ['StartDate', 'EndDate', 'Session', 'KeepLunchService']),
-    'GuardianLinkDetails': (C[5], 710, 'purple', ['StudentCode', 'Relationship', 'AutoVerificationPassed']),
+COL_GAP = 90
+ROW_GAP = 60
+X0, Y0 = 20, 20
+
+# Foreign keys to Users that are a real owner link (drawn); every other FK to Users is marked FK† (no line).
+OWNER_LINKS = {('UserRoles', 'UserId'), ('VerificationTokens', 'UserId'), ('StaffProfiles', 'UserId'),
+               ('Guardians', 'UserId'), ('Notifications', 'UserId'), ('AccountRequestItems', 'CreatedUserId'),
+               ('EmailChangeRequests', 'TargetUserId'), ('AuditLogs', 'UserId')}
+
+# Non-key columns shown per table (default: the first three).
+EXTRAS = {
+    'Users': ['Email', 'FullName', 'Status'],
+    'Students': ['StudentCode', 'FullName', 'DateOfBirth'],
+    'Guardians': ['FullName', 'Email', 'PhoneNumber'],
+    'StudentGuardians': ['Relationship', 'IsPrimaryContact', 'ContactOrder', 'ManagesInApp'],
+    'Classes': ['ClassName', 'Grade', 'Capacity', 'IsReviewed'],
+    'SchoolYears': ['YearName', 'StartDate', 'EndDate', 'Status'],
+    'AttendanceRecords': ['Date', 'Session', 'Status'],
+    'LunchRegistrations': ['Date', 'IsActive', 'CancellationSource'],
+    'AdministrativeRequests': ['RequestType', 'Status', 'SubmissionDate'],
+    'StudentEvaluations': ['WeekNumber', 'Rating', 'IsFinalized'],
 }
-ACTOR_FKS = {('AttendanceRecords', 'RecordedByUserId'), ('AttendanceRecords', 'UpdatedByUserId'),
-             ('LunchRegistrations', 'CancelledByUserId'), ('AdministrativeRequests', 'RequesterUserId'),
-             ('AdministrativeRequests', 'ReviewerUserId')}
-G = [c + W + 20 for c in C[:-1]]          # centres of the routing channels
-# (table, fk column) -> routing hints for ERD.rel
-ROUTES = {
-    ('UserRoles', 'RoleId'): dict(child_side='l', parent_side='l', mid=10),
-    ('UserRoles', 'UserId'): dict(child_side='r', parent_side='l', mid=G[0] - 10),
-    ('Notifications', 'UserId'): dict(child_side='r', parent_side='l', mid=G[0] - 1),
-    ('AuditLogs', 'UserId'): dict(child_side='r', parent_side='l', mid=G[0] + 8),
-    ('Guardians', 'UserId'): dict(child_side='t', parent_side='b'),
-    ('StaffProfiles', 'UserId'): dict(child_side='l', parent_side='r', mid=G[1]),
-    ('StudentGuardians', 'GuardianId'): dict(child_side='t', parent_side='b'),
-    ('StudentGuardians', 'StudentId'): dict(child_side='r', parent_side='l', mid=G[1]),
-    ('Classes', 'HomeroomTeacherId'): dict(child_side='l', parent_side='r', mid=G[2] - 8),
-    ('ClassSchedules', 'TeacherStaffId'): dict(child_side='l', parent_side='r', mid=G[2] + 6),
-    ('ClassSchedules', 'SchoolYearId'): dict(child_side='r', parent_side='l', mid=G[3] - 8),
-    ('ClassSchedules', 'ClassId'): dict(child_side='b', parent_side='t', child_t=0.4, parent_t=0.4),
-    ('Classes', 'SchoolYearId'): dict(pts='classes_year'),
-    ('SchoolCalendarDays', 'SchoolYearId'): dict(child_side='l', parent_side='r', mid=G[4]),
-    ('ClassAssignments', 'ClassId'): dict(child_side='t', parent_side='b'),
-    ('ClassAssignments', 'StudentId'): dict(child_side='l', parent_side='r', mid=G[2] + 14),
-    ('ClassTransferDetails', 'FromClassId'): dict(child_side='l', parent_side='r', mid=G[3] + 6),
-    ('ClassTransferDetails', 'ToClassId'): dict(child_side='l', parent_side='r', mid=G[3] - 6),
-    ('ClassTransferDetails', 'AdministrativeRequestId'): dict(child_side='b', parent_side='t'),
-    ('DocumentRequestDetails', 'AdministrativeRequestId'): dict(child_side='l', parent_side='r', mid=G[4] + 5),
-    ('LeaveRequests', 'AdministrativeRequestId'): dict(child_side='t', parent_side='b'),
-    ('GuardianLinkDetails', 'AdministrativeRequestId'): dict(child_side='l', parent_side='r', mid=G[4] - 5),
-    ('AdministrativeRequests', 'StudentId'): dict(pts='admin_student'),
-    ('AttendanceRecords', 'StudentId'): dict(child_side='l', parent_side='r', mid=G[2] - 8),
-    ('AttendanceRecords', 'ClassId'): dict(child_side='r', parent_side='r', mid=G[3] - 14),
-    ('AttendanceRecords', 'LeaveRequestId'): dict(child_side='r', parent_side='l', mid=G[3]),
-    ('LunchRegistrations', 'StudentId'): dict(child_side='t', parent_side='b'),
-}
+
+# part number, title, file, columns of tables (left to right); a table is a (name, colour) pair, colour "ctx" = context table.
+# A foreign key is drawn only between neighbouring columns (parent on the left or on the right), so connectors stay
+# short and never cross a table; any other foreign key is marked FK* in its column and has no connector.
+PARTS = [
+    ('2.1.1', 'Accounts and people', 'fig_2_1_1_erd_accounts.png', [
+        [('Roles', 'blue'), ('Permissions', 'blue')],
+        [('UserRoles', 'blue'), ('RolePermissions', 'blue'), ('Students', 'yellow')],
+        [('Users', 'blue'), ('StudentGuardians', 'yellow')],
+        [('VerificationTokens', 'blue'), ('StaffProfiles', 'blue'), ('Guardians', 'yellow')],
+    ]),
+    ('2.1.2', 'School years and classes', 'fig_2_1_2_erd_classes.png', [
+        [('SchoolYears', 'green'), ('StaffProfiles', 'ctx')],
+        [('SchoolCalendarDays', 'green'), ('Classes', 'green')],
+        [('ClassAssignments', 'green'), ('ClassSchedules', 'green')],
+        [('Students', 'ctx')],
+    ]),
+    ('2.1.3', 'Attendance', 'fig_2_1_3_erd_attendance.png', [
+        [('Students', 'ctx'), ('Classes', 'ctx'), ('LeaveRequests', 'ctx')],
+        [('AttendanceRecords', 'orange'), ('AttendanceReattendanceRequests', 'orange')],
+        [('AbsenceContactNotes', 'orange')],
+    ]),
+    ('2.1.4', 'Lunch and boarding', 'fig_2_1_4_erd_lunch.png', [
+        [('LunchServiceDays', 'red'), ('Dishes', 'red'), ('WeeklyMenuTemplates', 'red'),
+         ('LunchMonthlyQuotas', 'red')],
+        [('LunchServiceDayDishes', 'red'), ('WeeklyMenuTemplateItems', 'red')],
+        [('Students', 'ctx'), ('Classes', 'ctx')],
+        [('LunchRegistrations', 'red'), ('BoardingIncidents', 'red')],
+    ]),
+    ('2.1.5', 'Requests and account creation', 'fig_2_1_5_erd_requests.png', [
+        [('Students', 'ctx'), ('Guardians', 'ctx'), ('Users', 'ctx')],
+        [('AdministrativeRequests', 'purple'), ('AccountRequestItems', 'purple'),
+         ('EmailChangeRequests', 'purple')],
+        [('LeaveRequests', 'purple'), ('ClassTransferDetails', 'purple'), ('DocumentRequestDetails', 'purple'),
+         ('AccountRequests', 'purple')],
+    ]),
+    ('2.1.6', 'Class feed, evaluations, notifications and audit', 'fig_2_1_6_erd_feed.png', [
+        [('Classes', 'ctx'), ('Students', 'ctx'), ('Users', 'ctx')],
+        [('ClassPosts', 'gray'), ('StudentEvaluations', 'gray'), ('Notifications', 'gray'),
+         ('AuditLogs', 'gray')],
+        [('PostAttachments', 'gray'), ('PostComments', 'gray'), ('PostReactions', 'gray'),
+         ('NotificationTemplates', 'gray'), ('ReferenceItems', 'gray')],
+    ]),
+]
 
 
 def flags(table, col):
@@ -86,53 +92,82 @@ def flags(table, col):
     return ','.join(f)
 
 
+def build_rows(table, actor_fks, far_fks):
+    """Rows (flag, name, type) of one table: key columns first, then a few other columns."""
+    order = [c['name'] for c in table['columns']]
+    types = {c['name']: c['type'] for c in table['columns']}
+    keys = [n for n in order if flags(table, n) and n not in actor_fks]
+    keys.sort(key=lambda n: (0 if 'PK' in flags(table, n) else 1, order.index(n)))
+    plain = [n for n in order if not flags(table, n)]
+    extra = EXTRAS.get(table['table'], plain[:3])
+    names = keys + [n for n in extra if n not in keys]
+    rows = []
+    for n in names:
+        fl = flags(table, n)
+        if n in actor_fks:
+            fl = 'FK†'
+        elif n in far_fks:
+            fl = fl.replace('FK', 'FK*')
+        rows.append((fl, n, types[n]))
+    return rows
+
+
 def main():
     schema = load_schema()
     tables = {t['table']: t for t in schema['tables']}
-    assert set(tables) == set(LAYOUT), 'every table must have a place in LAYOUT'
-    erd = ERD(size=12)
-    for name, (x, y, color, extra) in LAYOUT.items():
-        t = tables[name]
-        order = [c['name'] for c in t['columns']]
-        coltypes = {c['name']: c['type'] for c in t['columns']}
-        keys = sorted((n for n in order if flags(t, n)),
-                      key=lambda n: (0 if 'PK' in flags(t, n) else 1, order.index(n)))
-        rows = []
-        for n in keys + [e for e in extra if e not in keys]:
-            fl = 'FK†' if (name, n) in ACTOR_FKS else flags(t, n)
-            rows.append((fl, n, coltypes[n]))
-        erd.table(name, rows, x, y, color, w=W)
-
-    def classes_year():
-        cl = erd.tables['Classes']
-        x = cl['x'] + cl['w'] * 0.78
-        y_year = erd.row_y('SchoolYears', 'Id')
-        return [(x, cl['y']), (x, 232), (G[3] + 8, 232), (G[3] + 8, y_year), (C[4], y_year)]
-
-    def admin_student():
-        y0 = erd.row_y('AdministrativeRequests', 'StudentId')
-        ys = erd.row_y('Students', 'Id')
-        return [(C[4], y0), (G[3] + 12, y0), (G[3] + 12, 678), (G[2] + 7, 678), (G[2] + 7, ys), (C[2] + W, ys)]
-    special = {'classes_year': classes_year, 'admin_student': admin_student}
-
-    for t in schema['tables']:
-        for fk in t['fks']:
-            key = (t['table'], fk['column'])
-            if key in ACTOR_FKS:
+    placed = set()
+    for number, title, filename, columns in PARTS:
+        # column index of every table of this part
+        column_of = {}
+        for index, column in enumerate(columns):
+            for name, colour in column:
+                column_of[name] = index
+        # which foreign keys are drawn, and which are far (neighbouring columns only)
+        drawn, far = [], {}
+        for t in schema['tables']:
+            if t['table'] not in column_of:
                 continue
-            hint = dict(ROUTES[key])
-            child_end = 'zero_one' if fk['cardinality'] == 'one-to-one' else 'zero_many'
-            parent_end = 'one' if fk['required'] else 'zero_one'
-            if isinstance(hint.get('pts'), str):
-                hint['pts'] = special[hint['pts']]()
-            erd.rel(t['table'], fk['column'], fk['ref_table'], fk['ref_column'], child_end, parent_end, **hint)
-    erd.note(C[2], 250, W, 140,
-             'Legend\n'
-             'PK primary key · FK foreign key\n'
-             'UQ unique index\n'
-             'FK† = FK to Users(Id), line omitted\n'
-             '|| one · o| zero or one · o< zero or many')
-    erd.render(out('fig_2_1_erd.png'))
+            for fk in t['fks']:
+                if fk['ref_table'] == 'Users' and (t['table'], fk['column']) not in OWNER_LINKS:
+                    continue
+                if fk['ref_table'] not in column_of:
+                    far.setdefault(t['table'], set()).add(fk['column'])
+                    continue
+                gap = abs(column_of[t['table']] - column_of[fk['ref_table']])
+                if gap == 1:
+                    drawn.append((t, fk))
+                else:
+                    far.setdefault(t['table'], set()).add(fk['column'])
+        erd = ERD(size=12)
+        for index, column in enumerate(columns):
+            y = Y0
+            for name, colour in column:
+                t = tables[name]
+                actor_fks = {fk['column'] for fk in t['fks']
+                             if fk['ref_table'] == 'Users' and (name, fk['column']) not in OWNER_LINKS}
+                is_context = colour == 'ctx'
+                if not is_context:
+                    placed.add(name)
+                label = name + ('  (context)' if is_context else '')
+                erd.table(name, build_rows(t, actor_fks, far.get(name, set())), X0 + index * (W + COL_GAP), y,
+                          'gray' if is_context else colour, title=label, w=W)
+                y += erd.tables[name]['h'] + ROW_GAP
+        # connectors: one vertical channel position per connector inside its gap
+        per_gap = {}
+        for t, fk in drawn:
+            gap_index = min(column_of[t['table']], column_of[fk['ref_table']])
+            per_gap.setdefault(gap_index, []).append((t, fk))
+        for gap_index, items in per_gap.items():
+            gap_left = X0 + gap_index * (W + COL_GAP) + W
+            for k, (t, fk) in enumerate(items):
+                mid = gap_left + COL_GAP * (k + 1) / (len(items) + 1)
+                child_end = 'zero_one' if fk['cardinality'] == 'one-to-one' else 'zero_many'
+                parent_end = 'one' if fk['required'] else 'zero_one'
+                erd.rel(t['table'], fk['column'], fk['ref_table'], fk['ref_column'], child_end, parent_end,
+                        mid=mid)
+        erd.render(out(filename))
+        print('rendered', filename, 'far FKs:', {k: sorted(v) for k, v in far.items()})
+    assert placed == set(tables), sorted(set(tables) - placed)
 
 
 if __name__ == '__main__':

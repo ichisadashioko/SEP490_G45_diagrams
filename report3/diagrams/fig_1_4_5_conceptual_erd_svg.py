@@ -41,12 +41,14 @@ POS = {
     # class feed (top)
     "PostComment": (3.6, -0.6), "PostReaction": (4.6, -0.8), "PostAttachment": (5.6, -0.6), "ClassPost": (4.75, 0.5),
     # school year and classes (centre)
-    "StaffProfile": (3, 1.7), "ClassSchedule": (4, 1.7), "SchoolYear": (5.4, 1.7), "SchoolCalendarDay": (6.3, 0.8),
-    "HomeroomAssignment": (3, 3.1), "Class": (4, 3.1), "ClassTransferDetail": (5.4, 3.1),
+    "StaffProfile": (3, 1.7), "SchoolYear": (5.4, 1.7),
+    # the unlock request (OVR-32) takes the place of the removed ClassSchedule, above Class
+    "AttendanceReattendanceRequest": (3.85, 1.7), "SchoolCalendarDay": (6.3, 0.8),
+    "Class": (4, 3.1), "ClassTransferDetail": (5.4, 3.1),
     "StudentEvaluation": (3, 4.4), "ClassAssignment": (4, 4.4),
     # students, attendance, lunch (bottom)
     "StudentGuardian": (3, 5.8), "Student": (4, 5.8), "LunchRegistration": (4, 7.0), "LunchServiceDay": (5.3, 7.0),
-    "BoardingIncident": (5.3, 5.8), "AttendanceRecord": (5.8, 4.7), "AbsenceContactNote": (7.1, 5.4),
+    "AttendanceRecord": (5.8, 4.7), "AbsenceContactNote": (7.1, 5.4),
     # requests (right)
     "LeaveRequest": (6.8, 3.6), "AdministrativeRequest": (7.2, 2.4), "RequestAttachment": (7.2, 1.2),
     "IssuedDocument": (8.4, 0.5), "DocumentRequestDetail": (8.4, 1.7), "RequestStatusHistory": (8.4, 3.1),
@@ -60,9 +62,8 @@ ROUTES = {
 # Diamond position along the line (0..1, from the child entity), where the middle is taken.
 DIAMOND_AT = {
     ("AdministrativeRequest", "RequesterUserId"): 0.17,      # "submits": next to AdministrativeRequest, in a free spot
-    ("ClassSchedule", "ClassId"): 0.3,                       # diamonds between row 1.7 and row 3.1 stay above row 2.4
+    ("AttendanceReattendanceRequest", "ClassId"): 0.3,       # diamonds between row 1.7 and row 3.1 stay above row 2.4
     ("Class", "SchoolYearId"): 0.72,
-    ("HomeroomAssignment", "StaffProfileId"): 0.72,
     ("Class", "HomeroomTeacherId"): 0.72,
     ("ClassPost", "ClassId"): 0.2,                           # above ClassSchedule / SchoolYear
     ("AttendanceRecord", "StudentId"): 0.3,                  # clear of the "logs" line

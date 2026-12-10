@@ -10,6 +10,16 @@ The screens are exactly those of 1.4.2 Screen Descriptions and 1.4.3 Screen Auth
 09/12/2026): no public landing page, no reference data or notification template screens (OVR-29), no timetable
 screens (OVR-28), Office Staff create the Parent accounts (OVR-25), Student History and School Notices as built
 (OVR-27). The Student History tab opens from the student detail of each portal that shows it.
+
+Lines (organised 09/12/2026, user: "organize screen flow diagram lines"): every line is straight or has the fewest turns.
+- Each dashboard is a tall box beside its screens, as high as its portal's screen columns, so every dashboard-to-screen
+  line is one straight horizontal arrow (no turns, no shared segment, nothing crossed).
+- The Login Page stands in the middle column, under the Teacher portal and above the Service Staff portal: those two
+  links are straight vertical lines. The links to the left portals (Office Staff, Admin) leave the Login Page on its
+  left part and the links to the right portals (School Board, Parent) on its right part, each with two turns, so the
+  left and the right links never meet.
+- The password recovery screens are on the right of the Login Page and return to it below the row; Confirm Email Change
+  is on its left and returns to it with one straight arrow.
 """
 from pathlib import Path
 
@@ -17,12 +27,8 @@ from srsdraw import Diagram, export_png
 
 FIG = Path(__file__).resolve().parents[1] / "figures"
 BW, BH = 210, 56                   # screen box size
-DASH_H = 100                       # dashboard height: tall enough for the separate lines that leave it
 ROW = 84                           # vertical distance between two rows of boxes
 GAP = 120                          # horizontal gap between the columns of a portal
-# Where the lines leave the side of a dashboard, as a fraction of its height from the top.
-UPPER_EXIT_FROM, UPPER_EXIT_TO = 0.1, 0.4
-LOWER_EXIT_FROM, LOWER_EXIT_TO = 0.6, 0.9
 PORTAL_WIDTH = 3 * BW + 2 * GAP    # a portal is a grid of three columns: screens, dashboard, screens
 
 
@@ -31,7 +37,7 @@ def portal(d, x, y, dash_name, left, right, fill):
 
     left / right: lists of (screen name, screen opened from it or None). A screen opened from another one is drawn
     right below it and joined to it. (x, y) is the top-left corner of the grid.
-    Every screen gets its own line from the dashboard (lines are never grouped on a shared trunk).
+    The dashboard is as tall as the screen columns, so each screen gets one straight horizontal line from it.
     Returns (dashboard id, dashboard centre x, dashboard top y, dashboard bottom y, grid bottom y).
     """
     left_x = x + BW / 2
@@ -47,102 +53,99 @@ def portal(d, x, y, dash_name, left, right, fill):
         return total
 
     row_count = max(rows_used(left), rows_used(right))
-    dash_y = y + BH / 2 + (row_count - 1) * ROW / 2
-    dash_id = d.box(dash_x, dash_y, dash_name, w=BW, h=DASH_H, bold=True, fill=fill)
-    dash_top = dash_y - DASH_H / 2
+    grid_height = (row_count - 1) * ROW + BH
+    dash_top = y
+    dash_bottom = y + grid_height
+    dash_id = d.box(dash_x, y + grid_height / 2, dash_name, w=BW, h=grid_height, bold=True, fill=fill)
 
     # side: -1 for the left column, +1 for the right column.
     for side, column_x, screens in [(-1, left_x, left), (1, right_x, right)]:
-        screen_ids = []
-        screen_ys = []
+        if side < 0:
+            exit_x = 0      # the dashboard's left side
+            entry = "right"
+        else:
+            exit_x = 1      # the dashboard's right side
+            entry = "left"
         row = 0
         for name, opened in screens:
-            cy = y + BH / 2 + row * ROW
-            screen_id = d.box(column_x, cy, name, w=BW, h=BH, fill=fill)
-            screen_ids.append(screen_id)
-            screen_ys.append(cy)
+            screen_y = y + BH / 2 + row * ROW
+            screen_id = d.box(column_x, screen_y, name, w=BW, h=BH, fill=fill)
+            # The line leaves the dashboard at the height of the screen's centre: one straight segment
+            exit_y = (screen_y - dash_top) / grid_height
+            d.edge(dash_id, screen_id, exit=(exit_x, exit_y), entry=entry, straight=True)
             row += 1
             if opened:
                 opened_id = d.box(column_x, y + BH / 2 + row * ROW, opened, w=BW, h=BH, fill=fill)
                 d.edge(screen_id, opened_id, exit="bottom", entry="top")
                 row += 1
-        connect_dashboard(d, dash_id, dash_x, dash_y, dash_top, side, column_x, screen_ids, screen_ys)
-    return dash_id, dash_x, dash_top, dash_y + DASH_H / 2, y + row_count * ROW - (ROW - BH)
+    return dash_id, dash_x, dash_top, dash_bottom, dash_bottom
 
 
-def connect_dashboard(d, dash_id, dash_x, dash_y, dash_top, side, column_x, screen_ids, screen_ys):
-    """One separate line from the dashboard to each screen of a column (no shared trunk).
+LOGIN_W = 170                      # width of the Login Page box
+LOGIN_LEFT_EXIT = 0.3              # where the links to the left portals leave the Login Page (0 = its left edge)
+LOGIN_TEMP_EXIT = 0.12             # where the line to Change Temporary Password leaves the Login Page's bottom edge
+LOGIN_RIGHT_EXIT = 0.8             # where the links to the right portals leave it
+PASSWORD_SET_ENTRY = 0.95          # where the "Password set" line comes back into the Login Page's bottom edge
 
-    A screen level with the dashboard gets a straight line. The other screens leave the dashboard's side at their
-    own height and turn at their own vertical line, which is what keeps the lines apart and uncrossed:
-    - screens above the dashboard leave in its upper half, the highest screen at the highest point and with the
-      vertical line nearest to the dashboard;
-    - screens below it do the same in its lower half, the lowest screen first.
+
+def public_row(d, y, login_x):
+    """The screens every role shares, in one row centred on the Login Page at login_x.
+
+    Right of it: Forgot Password -> Request Reset Link -> (email link) Set New Password, which returns to the Login
+    Page below the row. Left of it: Confirm Email Change (opened from an email link), which returns to it straight.
     """
-    above = []   # (screen id, centre y), from the top down
-    below = []   # (screen id, centre y), from the top down
-    for screen_id, cy in zip(screen_ids, screen_ys):
-        if abs(cy - dash_y) < 1:
-            d.edge(dash_id, screen_id, exit=(0.5 + 0.5 * side, 0.5), entry="right" if side < 0 else "left")
-        elif cy < dash_y:
-            above.append((screen_id, cy))
-        else:
-            below.append((screen_id, cy))
-    dash_edge_x = dash_x + side * BW / 2             # x of the dashboard's side facing the column
-    box_edge_x = column_x - side * BW / 2            # x of the screens' side facing the dashboard
-    entry_side = "right" if side < 0 else "left"
-    for position, (screen_id, cy) in enumerate(above):
-        count = len(above)
-        exit_fraction = UPPER_EXIT_FROM + (UPPER_EXIT_TO - UPPER_EXIT_FROM) * position / max(count - 1, 1)
-        lane = (position + 1) / (count + 1)          # 0 = at the dashboard, 1 = at the screens
-        turn_x = dash_edge_x + (box_edge_x - dash_edge_x) * lane
-        d.edge(dash_id, screen_id, exit=(0.5 + 0.5 * side, exit_fraction), entry=entry_side,
-               points=[(turn_x, dash_top + exit_fraction * DASH_H), (turn_x, cy)])
-    for position, (screen_id, cy) in enumerate(below):
-        count = len(below)
-        exit_fraction = LOWER_EXIT_FROM + (LOWER_EXIT_TO - LOWER_EXIT_FROM) * position / max(count - 1, 1)
-        lane = (count - position) / (count + 1)
-        turn_x = dash_edge_x + (box_edge_x - dash_edge_x) * lane
-        d.edge(dash_id, screen_id, exit=(0.5 + 0.5 * side, exit_fraction), entry=entry_side,
-               points=[(turn_x, dash_top + exit_fraction * DASH_H), (turn_x, cy)])
-
-
-def public_row(d, y, x0):
-    """Login -> Forgot Password -> Request Reset Link -> (email link) Set New Password -> Login; Confirm Email Change."""
-    login = d.box(x0 + 420, y, "Login Page", w=170, h=BH, bold=True)
-    forgot = d.box(x0 + 760, y, "Forgot Password", w=BW, h=BH)
-    request = d.box(x0 + 1060, y, "Request Reset Link", w=BW, h=BH)
-    setpw = d.box(x0 + 1360, y, "Set New Password", w=BW, h=BH)
-    confirm = d.box(x0 + 1700, y, "Confirm Email Change", w=BW, h=BH)
+    login = d.box(login_x, y, "Login Page", w=LOGIN_W, h=BH, bold=True)
+    forgot_x = login_x + 330
+    request_x = login_x + 630
+    setpw_x = login_x + 930
+    confirm_x = login_x - 330
+    forgot = d.box(forgot_x, y, "Forgot Password", w=BW, h=BH)
+    request = d.box(request_x, y, "Request Reset Link", w=BW, h=BH)
+    setpw = d.box(setpw_x, y, "Set New Password", w=BW, h=BH)
+    confirm = d.box(confirm_x, y, "Confirm Email Change", w=BW, h=BH)
     d.edge(login, forgot, exit="right", entry="left")
-    d.text(x0 + 590, y - 12, "Forgot password?", w=100)
+    d.text((login_x + LOGIN_W / 2 + forgot_x - BW / 2) / 2, y - 12, "Forgot password?", w=100)
     d.edge(forgot, request, exit="right", entry="left")
-    d.text(x0 + 910, y - 12, "Enter email", w=64)
+    d.text((forgot_x + request_x) / 2, y - 12, "Enter email", w=64)
     d.edge(request, setpw, exit="right", entry="left")
-    d.text(x0 + 1210, y - 12, "Email link", w=64)
-    d.edge(setpw, login, exit="bottom", entry=(0.75, 1), points=[(x0 + 1360, y + 50), (x0 + 420 - 85 + 127, y + 50)])
-    d.text(x0 + 900, y + 40, "Password set", w=80)
-    d.text(x0 + 1700, y - 52, "Email link", w=64)
-    d.edge((x0 + 1700, y - 40), confirm, entry="top")
-    d.edge(confirm, login, exit="bottom", entry=(0.92, 1), points=[(x0 + 1700, y + 75), (x0 + 420 - 85 + 156, y + 75)])
-    d.text(x0 + 1100, y + 65, "Email confirmed", w=96)
-    return login, x0 + 420
+    d.text((request_x + setpw_x) / 2, y - 12, "Email link", w=64)
+    # Set New Password back to the Login Page, below the row
+    return_y = y + 50
+    entry_x = login_x - LOGIN_W / 2 + LOGIN_W * PASSWORD_SET_ENTRY
+    d.edge(setpw, login, exit="bottom", entry=(PASSWORD_SET_ENTRY, 1), points=[(setpw_x, return_y), (entry_x, return_y)])
+    d.text((forgot_x + request_x) / 2, return_y + 12, "Password set", w=80)
+    # Confirm Email Change: opened from an email link (from the left), returns straight to the Login Page
+    link_start_x = confirm_x - BW / 2 - 70
+    d.edge((link_start_x, y), confirm, entry="left")
+    d.text(link_start_x + 35, y - 12, "Email link", w=64)
+    d.edge(confirm, login, exit="right", entry="left")
+    d.text((confirm_x + BW / 2 + login_x - LOGIN_W / 2) / 2, y - 12, "Email confirmed", w=96)
+    return login
 
 
-def fraction_below(login_x, dash_x):
-    """Where on the Login Page's top or bottom edge (0 = left, 1 = right) a straight vertical line reaches dash_x."""
-    login_left = login_x - 85
-    return (dash_x - login_left) / 170
+def portal_label(d, dash_x, y, name):
+    """The name of the link from the Login Page, just right of the line where it meets the dashboard."""
+    width = len(name) * 6.4
+    d.text(dash_x + 8 + width / 2, y, name, w=width)
 
 
-def link_up(d, login, login_x, login_top, fx, dash, dash_x, dash_bottom, gap_y, name):
-    d.edge(login, dash, exit=(fx, 0), entry="bottom", points=[(login_x - 85 + 170 * fx, gap_y), (dash_x, gap_y)])
-    d.text(dash_x + 8 + len(name) * 3.2, dash_bottom + 14, name, w=len(name) * 6.4)
+def link_straight(d, login, dash, dash_x, upward, label_y, name):
+    """A portal straight above (upward) or below the Login Page: one vertical line."""
+    if upward:
+        d.edge(login, dash, exit="top", entry="bottom", straight=True)
+    else:
+        d.edge(login, dash, exit="bottom", entry="top", straight=True)
+    portal_label(d, dash_x, label_y, name)
 
 
-def link_down(d, login, login_x, fx, dash, dash_x, dash_top, gap_y, name):
-    d.edge(login, dash, exit=(fx, 1), entry="top", points=[(login_x - 85 + 170 * fx, gap_y), (dash_x, gap_y)])
-    d.text(dash_x + 8 + len(name) * 3.2, dash_top - 14, name, w=len(name) * 6.4)
+def link_turning(d, login, login_x, exit_fraction, dash, dash_x, upward, turn_y, label_y, name):
+    """A portal to the left or right: up (or down) from the Login Page to turn_y, across to the dashboard, into it."""
+    start_x = login_x - LOGIN_W / 2 + LOGIN_W * exit_fraction
+    if upward:
+        d.edge(login, dash, exit=(exit_fraction, 0), entry="bottom", points=[(start_x, turn_y), (dash_x, turn_y)])
+    else:
+        d.edge(login, dash, exit=(exit_fraction, 1), entry="top", points=[(start_x, turn_y), (dash_x, turn_y)])
+    portal_label(d, dash_x, label_y, name)
 
 
 # Fill colour of each portal: draw.io's pastel presets. The caption of Figure 1.4.1 names them.
@@ -160,20 +163,28 @@ def screen_flow():
     top = 80
     # Top row: Office Staff, Teacher, School Board.
     os_id, os_x, os_top, os_bottom, os_end = portal(d, X[0], top, "Office Staff Dashboard", [
-        ("Student Records", "Student History"), ("School Notices", None), ("Classes & Placement", None)], [
+        ("Student Records", "Student History"), ("School Notices", None), ("Classes & Placement", None),
+        # The four lunch screens, read only (as built; the lunch summary and reports name Office Staff).
+        ("Daily Summary & Lock Meals", None), ("Meal Recipient List", None), ("Change Log", None),
+        ("Lunch Report", None)], [
         ("Parent Accounts", None), ("Administrative Requests", None), ("Attendance Tracking", None),
-        ("School Calendar & Rescheduled", None), ("System Logs", None), ("Profile", None)], FILL_OFFICE_STAFF)
+        ("School Calendar & Rescheduled", None), ("System Logs", None),
+        ("Class Contact Book", None),  # OVR-44: read only
+        ("Profile", None)], FILL_OFFICE_STAFF)
     te_id, te_x, te_top, te_bottom, te_end = portal(d, X[1], top, "Teacher Dashboard", [
         ("Homeroom Class", "Student History"), ("Class Boarding", None), ("Attendance Report", None)], [
         ("Leave Request Approval", None), ("Class Contact Book", None), ("Profile", None)], FILL_TEACHER)
     sb_id, sb_x, sb_top, sb_bottom, sb_end = portal(d, X[2], top, "School Board Dashboard", [
-        ("Classes & Placement", "Student History"), ("School-level Request Approval", None),
+        ("Student Records", "Student History"),  # read only (as built)
+        ("Classes & Placement", None), ("School-level Request Approval", None),
         ("Leave Request Approval", None), ("Attendance Tracking", None)], [
         ("Daily Summary & Lock Meals", None), ("Meal Recipient List", None), ("Change Log", None),
-        ("Lunch Report", None), ("School Notices", None), ("System Logs", None), ("Profile", None)], FILL_SCHOOL_BOARD)
-    # Middle row: the screens every role shares.
+        ("Lunch Report", None), ("School Notices", None), ("System Logs", None), ("Staff List", None),  # OVR-35
+        ("Class Contact Book", None),  # OVR-44: read only
+        ("Profile", None)], FILL_SCHOOL_BOARD)
+    # Middle row: the screens every role shares, the Login Page under the Teacher dashboard.
     pub_y = max(os_end, te_end, sb_end) + 150
-    login, lx = public_row(d, pub_y, 120)
+    login = public_row(d, pub_y, te_x)
     # Bottom row: Admin, Service Staff, Parent.
     bot = pub_y + 200
     ad_id, ad_x, ad_top, ad_bottom, ad_end = portal(d, X[0], bot, "Admin Dashboard", [
@@ -186,15 +197,29 @@ def screen_flow():
         ("Children Profiles", "Student History"), ("E-Contact Book", None), ("Lunch Registration", None)], [
         ("Leave Requests", None), ("Child Attendance", None), ("Requests & Documents", None),
         ("Profile", None)], FILL_PARENT)
-    # Login Page to each dashboard. The gap heights are chosen so that no two lines cross: upward links turn at
-    # different heights above the middle row, downward links turn at different depths below it.
-    ltop = pub_y - 25
-    link_up(d, login, lx, ltop, fraction_below(lx, os_x), os_id, os_x, os_bottom, pub_y - 110, "Office Staff Portal")
-    link_up(d, login, lx, ltop, 0.5, te_id, te_x, te_bottom, pub_y - 90, "Teacher Portal")
-    link_up(d, login, lx, ltop, 0.75, sb_id, sb_x, sb_bottom, pub_y - 70, "School Board Portal")
-    link_down(d, login, lx, fraction_below(lx, ad_x), ad_id, ad_x, ad_top, pub_y + 150, "Admin Portal")
-    link_down(d, login, lx, 0.3, ss_id, ss_x, ss_top, pub_y + 130, "Service Staff Portal")
-    link_down(d, login, lx, 0.6, pa_id, pa_x, pa_top, pub_y + 110, "Parent Portal")
+    # Login Page to each dashboard: the middle portals straight up and down, the others with two turns; the left links
+    # leave the Login Page on its left part, the right links on its right part, so no two links meet.
+    up_turn_y = pub_y - 80
+    down_turn_y = pub_y + 110
+    admin_turn_y = pub_y + 160          # below Change Temporary Password
+    link_straight(d, login, te_id, te_x, True, te_bottom + 14, "Teacher Portal")
+    link_turning(d, login, te_x, LOGIN_LEFT_EXIT, os_id, os_x, True, up_turn_y, os_bottom + 14, "Office Staff Portal")
+    link_turning(d, login, te_x, LOGIN_RIGHT_EXIT, sb_id, sb_x, True, up_turn_y, sb_bottom + 14, "School Board Portal")
+    link_straight(d, login, ss_id, ss_x, False, ss_top - 14, "Service Staff Portal")
+    link_turning(d, login, te_x, LOGIN_LEFT_EXIT, ad_id, ad_x, False, admin_turn_y, ad_top - 14, "Admin Portal")
+    # OVR-40: a System Administrator who still has the operator's temporary password (BR-80) changes it first. The box
+    # stands under Confirm Email Change; its line leaves the Login Page left of the Admin link and enters the Admin
+    # Dashboard left of it, so the two lines never meet.
+    temp_x = te_x - 330
+    temp_y = pub_y + 100
+    temp = d.box(temp_x, temp_y, "Change Temporary Password", w=BW, h=BH, fill=FILL_ADMIN)
+    temp_start_x = te_x - LOGIN_W / 2 + LOGIN_W * LOGIN_TEMP_EXIT
+    d.edge(login, temp, exit=(LOGIN_TEMP_EXIT, 1), entry="right", points=[(temp_start_x, temp_y)])
+    d.text((temp_x + BW / 2 + temp_start_x) / 2, temp_y - 12, "Temporary password", w=110)
+    dashboard_entry_x = ad_x - BW / 2 + 45
+    d.edge(temp, ad_id, exit="left", entry=((dashboard_entry_x - (ad_x - BW / 2)) / BW, 0),
+           points=[(dashboard_entry_x, temp_y)])
+    link_turning(d, login, te_x, LOGIN_RIGHT_EXIT, pa_id, pa_x, False, down_turn_y, pa_top - 14, "Parent Portal")
     bottom = max(ad_end, ss_end, pa_end) + 40
     d.cells.insert(0, "")  # the frame goes first so it is drawn behind
     frame = Diagram()
