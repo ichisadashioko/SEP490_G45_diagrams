@@ -13,7 +13,8 @@ if str(SDD_DIR) not in sys.path:
     sys.path.insert(0, str(SDD_DIR))
 
 IMAGES = SDD_DIR / 'images'
-SCHEMA = SDD_DIR / 'data' / 'schema.json'
+# The one schema snapshot of the app, shared with Report 3 (docs/diagrams/erd/).
+SCHEMA = SDD_DIR.parent / 'erd' / 'data' / 'schema.json'
 
 
 def out(name):

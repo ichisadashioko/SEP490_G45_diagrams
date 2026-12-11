@@ -12,7 +12,9 @@ The team draws Figure 1.1.1 in a shared draw.io file on Drive
 - `fix_fe_package.py` – redraws page "fe package" (Report 4 §1.2.1 Front-End Package Diagram) from
   `sawp-frontend/src`: one package per folder, only `pages` expanded into its portal folders and page files,
   dependencies from the real imports (transitive reduction). Run it after `fix_system_archi.py`.
-- `SAWP_figures_fixed.drawio` – the whole file with both pages fixed; `fig_1_1_1_system_architecture.png`,
+- `fix_software_archi.py` – updates texts of page "software archit" (Report 4 §1.1.2 SAWP Software Architecture);
+  the format the supervisor approved stays. Run it after the two scripts above.
+- `SAWP_figures_fixed.drawio` – the whole file with the fixed pages; `fig_1_1_1_system_architecture.png`,
   `fig_1_2_1_frontend_packages.png` – the two pages.
 
 To publish: in draw.io open the Drive file, or replace it with `SAWP_figures_fixed.drawio` (File → Import / upload a

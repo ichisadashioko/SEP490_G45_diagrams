@@ -5,7 +5,7 @@ UML packages (folders with a tab), one framed group per project whose sub-packag
 the four projects as packages around the solution package in the middle. Colours as in that figure (draw.io
 standard palette): green sub-packages, yellow project packages, blue solution package, black frames.
 
-Content: the folders of each project of SAWP.Backend (code main 07c5ad6, 27/11/2026); folders whose files say
+Content: the folders of each project of SAWP.Backend (code main 99c39aa, 10/12/2026); folders whose files say
 something are expanded and list their files, the others stay plain packages. Arrows as in the front-end
 figure: each group points to its project package, each project package to the solution package. The test project
 is left out, as the front-end figure leaves out its tests.
@@ -20,15 +20,18 @@ FONT = 'fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#000000;'
 
 # A sub-package is (folder, files): files None = a plain package (half the frame width); a list = the package is
 # expanded and lists its files (.cs left off). Only folders whose files say something are expanded. Class
-# placement was removed from the code by the class import change (PR #47, 07c5ad6).
+# placement was removed from the code by the class import change (PR #47, 07c5ad6); the class schedules,
+# notification templates and allergen catalog by PRs #82 to #85.
 # Keep these lists in step with the code: ls the folders of SAWP.Backend on main.
 CONTROLLERS = ['AccountRequestsController', 'AdminController', 'AttendanceController', 'AuthController',
-               'BaseApiController', 'ClassesController', 'ContactBookController', 'GuardiansController',
+               'BaseApiController', 'ClassesController', 'ContactBookController', 'DevClockController',
+               'GuardiansController',
                'LeaveRequestsController', 'LunchController', 'LunchMenuController', 'NotificationsController',
                'ReportsController', 'RequestsController', 'StudentsController', 'SystemController']
 SERVICES = ['AccountLinkService', 'AccountRequestService', 'AdminService', 'AttendanceService', 'AuditService',
-            'AuthService', 'BackgroundWorkQueue', 'ClassImporter', 'ClassService', 'EContactBookService', 'EmailTemplateRenderer',
-            'GuardianMatcher', 'GuardianService', 'LeaveRequestService', 'LunchMenuService', 'LunchService',
+            'AuthService', 'BackgroundWorkQueue', 'ClassImporter', 'ClassService', 'EContactBookService',
+            'EmailAddressRules', 'EmailTemplateRenderer', 'GuardianMatcher', 'GuardianService',
+            'ImportResultWorkbook', 'ImportTemplateHeader', 'LeaveRequestService', 'LunchMenuService', 'LunchService',
             'NotificationService', 'RequestWorkflowEngine', 'SchoolCalendarService', 'SessionValidator',
             'StaffImporter', 'StudentImporter', 'StudentService']
 GROUPS = [
@@ -39,20 +42,20 @@ GROUPS = [
     ('Business logic', 'Services', 'left', [
         ('Implementations', SERVICES),
         ('Interfaces', None),
-        ('EmailTemplates', ['_Layout.html', 'Activation.html', 'PasswordRecovery.html'])]),
+        ('EmailTemplates', ['_Layout.html', 'Activation.html', 'PasswordRecovery.html', 'EmailChange.html',
+                            'EmailChangedNotice.html'])]),
     ('Domain', 'Core', 'right', [
         ('DTOs', ['Accounts/', 'Attendance/', 'Auth/', 'Classes/', 'Common/', 'ContactBook/', 'Guardians/',
-                  'Lunch/', 'Notifications/', 'Requests/', 'Students/', 'System/']),
-        ('Constants', ['SystemMessages', 'SystemMessage', 'NotificationTemplates', 'AuditActions', 'RequestTypes',
-                       'SchoolYearStatuses', 'PasswordPolicy', 'AllergenCatalog']),
+                  'Import/', 'Lunch/', 'Notifications/', 'Requests/', 'Students/', 'System/']),
+        ('Constants', ['SystemMessages', 'SystemMessage', 'AuditActions', 'RequestTypes', 'SchoolYearStatuses',
+                       'PasswordPolicy']),
         ('Configuration', ['SchoolOptions', 'SmtpOptions', 'AccountLinkOptions', 'FirstAdminOptions']),
         ('Entities', None), ('Enums', None), ('Interfaces', None), ('Common', None)]),
     ('Data access', 'Infrastructure', 'right', [
-        ('Data', ['ApplicationDbContext', 'DbInitializer']),
+        ('Data', ['ApplicationDbContext', 'DbInitializer', 'SeedData', 'DemoSeedData']),
         ('ExternalServices', ['EmailService', 'IEmailService', 'FileStorageService', 'IFileStorageService']),
         ('Repositories', ['Repository', 'UnitOfWork', 'UserRepository', 'StudentRepository', 'ClassRepository',
-                          'ClassScheduleRepository', 'AttendanceRepository', 'LunchRepository',
-                          'NotificationRepository']),
+                          'AttendanceRepository', 'LunchRepository', 'NotificationRepository']),
         ('Configurations (Data)', None), ('Migrations (Data)', None), ('Common', None)]),
 ]
 FRAME_W, TAB_W, TAB_H = 462, 126, 34

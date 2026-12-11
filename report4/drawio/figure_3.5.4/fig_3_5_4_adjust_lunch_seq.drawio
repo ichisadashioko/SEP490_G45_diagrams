@@ -418,7 +418,7 @@
         <mxCell id="c117" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
           <mxGeometry x="84.1" y="864.6" width="191.2" height="16.6" as="geometry" />
         </mxCell>
-        <mxCell id="c118" value="16: Chốt suất ăn (after the 08:30" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
+        <mxCell id="c118" value="16: Chốt suất ăn (after the 08:15" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="83.1" y="864.4" width="193.2" height="16.9" as="geometry" />
         </mxCell>
         <mxCell id="c119" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
@@ -526,7 +526,7 @@
         <mxCell id="c146" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
           <mxGeometry x="519.5" y="1242.9" width="189.4" height="16.6" as="geometry" />
         </mxCell>
-        <mxCell id="c147" value="24: Ok(true, &quot;… giờ chốt 08:30&quot;)" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
+        <mxCell id="c147" value="24: Ok(true, &quot;… giờ chốt 08:15&quot;)" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="518.5" y="1242.7" width="191.4" height="16.9" as="geometry" />
         </mxCell>
         <mxCell id="c148" value="" style="html=1;rounded=0;edgeStyle=none;strokeColor=#333333;strokeWidth=1.1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=5.4;startArrow=none;" edge="1" parent="1">

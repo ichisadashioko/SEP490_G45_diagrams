@@ -31,7 +31,7 @@ def main():
         sd.call('repo', 'db', 'SELECT DISTINCT ClassId FROM AttendanceRecords')
         sd.ret('db', 'repo', 'class ids')
         sd.ret('repo', 'svc', 'classes with morning attendance')
-        sd.self_call('svc', 'count active rows (BR-32) per meal type and class; count meals deducted '
+        sd.self_call('svc', 'count active rows (BR-32) per class and in total; count meals deducted '
                             'by attendance / leave')
         sd.ret('svc', 'api', 'Ok(MealHeadcountDto)')
     sd.ret('api', 'fe', '200 OK')

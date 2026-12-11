@@ -262,7 +262,7 @@
         <mxCell id="c77" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
           <mxGeometry x="493.6" y="1181.7" width="255.1" height="17.4" as="geometry" />
         </mxCell>
-        <mxCell id="c78" value="[now ≥ date + School:LunchCutoffTime (08:30)]" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=0;fontColor=#333333;" vertex="1" parent="1">
+        <mxCell id="c78" value="[now ≥ date + School:LunchCutoffTime (08:15)]" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=0;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="492.6" y="1182.6" width="257.1" height="15.6" as="geometry" />
         </mxCell>
         <mxCell id="c79" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#5A5A5A;strokeWidth=1.1;dashed=1;dashPattern=6 4;" edge="1" parent="1">

@@ -1,4 +1,10 @@
-"""Figure 3.6.1 - Administrative Requests class diagram (shared request workflow, as built)."""
+"""Figure 3.6.1 - Administrative Requests class diagram (shared request workflow).
+
+Target design of the SRS (user, 11/12/2026: Report 4 follows the SRS): every status change is recorded in
+RequestStatusHistory (BR-35, UC-43), the files of a request in RequestAttachment and an issued school document in
+IssuedDocument (BR-40, UC-42), the three planned entities of the SRS entity table (1.4.6). The audit log keeps
+recording the actions (BR-11), but the history is not read from it. The app does not have the three tables yet.
+"""
 from common import out
 from sawpdraw.classdiag import ClassDiagram
 
@@ -19,7 +25,7 @@ def main():
     cd.cls('notif', 'Notification', 900, 20, 'entity', color='blue',
            attrs=['+ UserId, Title, Content', '+ Type, LinkUrl, ReferenceKey', '+ IsRead: bool'])
     cd.cls('audit', 'IAuditService', 900, 170, 'interface', color='purple',
-           ops=['+ LogActionAsync(...)', '  (the history of a request is read from it)'])
+           ops=['+ LogActionAsync(...)'])
     cd.cls('ar', 'AdministrativeRequest', 470, 330, 'entity', color='blue',
            attrs=['+ RequestNumber · RequesterUserId · StudentId?', '+ RequestType: Leave | ClassTransfer | Document | Other',
                   '+ Status: RequestStatus', '+ SubmissionDate · ProcessedDate?',
@@ -33,6 +39,13 @@ def main():
     cd.cls('dr', 'DocumentRequestDetail', 600, 560, 'entity', color='blue',
            attrs=['+ DocumentType · NumberOfCopies · Purpose', '+ StaffEndorsement?', '+ IssuedDocumentUrl?',
                   '+ CertificateNumber? · IssuedDate?'])
+    cd.cls('hist', 'RequestStatusHistory', 0, 0, 'entity', color='blue',
+           attrs=['+ FromStatus? · ToStatus: RequestStatus', '+ ActorUserId · Note?', '+ ChangedAt'])
+    cd.cls('att', 'RequestAttachment', 0, 0, 'entity', color='blue',
+           attrs=['+ FileName · StorageKey', '+ ContentType · FileSizeBytes', '+ UploadedByUserId · UploadedAt'])
+    cd.cls('doc', 'IssuedDocument', 0, 0, 'entity', color='blue',
+           attrs=['+ CertificateNumber · IssuedDate', '+ DigitalSignatureInfo?', '+ IssuedByUserId',
+                  '+ RequestAttachmentId?'])
     cd.cls('rs', 'RequestStatus', 900, 330, 'enumeration', color='gray',
            attrs=['Submitted · UnderReview · Approved', 'Rejected · Cancelled · Completed', 'NeedMoreInfo · ReturnedToStaff'])
 
@@ -44,13 +57,21 @@ def main():
     cd.move('eng', xr, 20)
     cd.move('notif', cd.right('eng') + G, 20)
     cd.move('audit', cd.right('eng') + G, cd.bottom('notif') + 20)
-    y1 = max(cd.bottom('eng'), cd.bottom('audit'), cd.bottom('rc')) + 70
+    # The enumeration sits in the top row, above the right end of AdministrativeRequest.
+    cd.move('rs', cd.right('notif') + G, 20)
+    y1 = max(cd.bottom('eng'), cd.bottom('audit'), cd.bottom('rc'), cd.bottom('rs')) + 70
     cd.move('ar', xr, y1)
-    cd.move('rs', cd.right('ar') + G, y1)
     cd.move('lr', 20, y1)
+    # The four parts of a request in one row under it; AdministrativeRequest spans the whole row, so each
+    # composition is one straight vertical line.
     y2 = cd.bottom('ar') + 70
     cd.move('ct', xr, y2)
     cd.move('dr', cd.right('ct') + 40, y2)
+    cd.move('hist', cd.right('dr') + 40, y2)
+    cd.move('att', cd.right('hist') + 40, y2)
+    ar['w'] = cd.right('att') - xr
+    y3 = max(cd.bottom('dr'), cd.bottom('hist'), cd.bottom('att')) + 70
+    cd.move('doc', cd.box('dr')['x'], y3)
 
     cd.rel('rc', 'eng', 'dep', '«use»', at=70)
     cd.rel('eng', 'ar', 'dep', 'manages', 'b', 't')
@@ -59,7 +80,11 @@ def main():
     cd.rel('ar', 'lr', 'comp', None, 'l', 'r', mb='0..1')
     cd.rel('ar', 'ct', 'comp', None, 'b', 't', mb='0..1')
     cd.rel('ar', 'dr', 'comp', None, 'b', 't', mb='0..1')
-    cd.rel('ar', 'rs', 'dep', None, 'r', 'l')
+    cd.rel('ar', 'rs', 'dep', None, 't', 'b')
+    cd.rel('ar', 'hist', 'comp', None, 'b', 't', mb='0..*')
+    cd.rel('ar', 'att', 'comp', None, 'b', 't', mb='0..*')
+    cd.rel('dr', 'doc', 'assoc', None, 'b', 't', mb='0..1')
+    cd.rel('doc', 'att', 'assoc', None, 'r', 'b', mb='0..1')
     cd.render(out('fig_3_6_1_request_classes.png'))
 
 

@@ -31,8 +31,8 @@
         <mxCell id="c10" value="Auth" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="139" y="115.8" width="33.3" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c11" value="LoginPage" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="128.8" y="131.8" width="53.8" height="13" as="geometry" />
+        <mxCell id="c11" value="Login, Forgot/SetPassword, Profile" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="75.4" y="131.8" width="160.5" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c12" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="273.3" y="99.8" width="76.7" height="9" as="geometry" />
@@ -55,8 +55,8 @@
         <mxCell id="c18" value="TeacherPortal" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="563.8" y="115.8" width="85.2" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c19" value="Attendance, LeaveApproval, HomeroomRoster" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=9.8;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="502.3" y="132" width="208.1" height="12.7" as="geometry" />
+        <mxCell id="c19" value="Attendance, LeaveApproval, ContactBook" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="510.5" y="131.8" width="191.7" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c20" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="48" y="159.8" width="85.4" height="9" as="geometry" />
@@ -67,8 +67,8 @@
         <mxCell id="c22" value="ParentPortal" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="117" y="175.8" width="77.4" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c23" value="ChildDashboard, ChildAttendance, LeaveRequest" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=9.2;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="50.6" y="192.3" width="210.1" height="12" as="geometry" />
+        <mxCell id="c23" value="ChildDashboard, Lunch, Requests, EContactBook" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=9.2;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="50.1" y="192.3" width="211.2" height="12" as="geometry" />
         </mxCell>
         <mxCell id="c24" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="273.3" y="159.8" width="108.7" height="9" as="geometry" />
@@ -79,20 +79,20 @@
         <mxCell id="c26" value="OfficeStaffPortal" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="330.7" y="175.8" width="100.7" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c27" value="Students · Classes · LinkRequests" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="301.3" y="191.8" width="159.4" height="13" as="geometry" />
+        <mxCell id="c27" value="Students · Classes · AccountRequests" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="292.7" y="191.8" width="176.7" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c28" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;strokeWidth=1;" vertex="1" parent="1">
-          <mxGeometry x="498.7" y="159.8" width="117.4" height="9" as="geometry" />
+          <mxGeometry x="498.7" y="159.8" width="118.4" height="9" as="geometry" />
         </mxCell>
         <mxCell id="c29" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="498.7" y="168.8" width="215.3" height="41" as="geometry" />
         </mxCell>
-        <mxCell id="c30" value="ServiceStaffPortal" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
-          <mxGeometry x="551.6" y="175.8" width="109.4" height="15.6" as="geometry" />
+        <mxCell id="c30" value="Admin · System · Shared" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="532.3" y="175.8" width="148.1" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c31" value="MealHeadcount" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="568.3" y="191.8" width="76.1" height="13" as="geometry" />
+        <mxCell id="c31" value="Users, Config, AuditLogs, Broadcast" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="523" y="191.8" width="166.7" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c32" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.3;" vertex="1" parent="1">
           <mxGeometry x="752" y="64" width="111.7" height="23.8" as="geometry" />
@@ -157,8 +157,8 @@
         <mxCell id="c52" value="classes" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="356.3" y="351.8" width="49.4" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c53" value="assign teacher / students, batch init" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="299.6" y="367.8" width="162.8" height="13" as="geometry" />
+        <mxCell id="c53" value="class dialogs, placement, import" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="306.8" y="367.8" width="148.3" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c54" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="498.7" y="335.8" width="64" height="9" as="geometry" />
@@ -169,8 +169,8 @@
         <mxCell id="c56" value="students" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="578.3" y="351.8" width="56" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c57" value="create, detail, Excel import, duplicates" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="519.1" y="367.8" width="174.4" height="13" as="geometry" />
+        <mxCell id="c57" value="student form, Excel import, guardians" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="520.5" y="367.8" width="171.6" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c58" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="48" y="395.8" width="50.7" height="9" as="geometry" />
@@ -181,8 +181,8 @@
         <mxCell id="c60" value="parent" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="134.3" y="411.8" width="42.7" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c61" value="child selector, link child" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="101.8" y="427.8" width="107.7" height="13" as="geometry" />
+        <mxCell id="c61" value="child selector" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="123.5" y="427.8" width="64.4" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c62" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="273.3" y="395.8" width="39.3" height="9" as="geometry" />
@@ -193,8 +193,8 @@
         <mxCell id="c64" value="auth" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="365.3" y="411.8" width="31.3" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c65" value="ChangePasswordModal" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="324.9" y="427.8" width="112.2" height="13" as="geometry" />
+        <mxCell id="c65" value="password forms" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="342.7" y="427.8" width="76.6" height="13" as="geometry" />
         </mxCell>
         <mxCell id="c66" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="498.7" y="395.8" width="64" height="9" as="geometry" />
@@ -277,8 +277,8 @@
         <mxCell id="c92" value="implementations" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=12;fontStyle=1;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="245.3" y="665.4" width="101.4" height="15.6" as="geometry" />
         </mxCell>
-        <mxCell id="c93" value="authApi · studentApi · classApi · guardianApi · attendanceApi · leaveRequestApi · lunchApi · notificationApi" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=10;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
-          <mxGeometry x="55.9" y="685" width="480.2" height="13" as="geometry" />
+        <mxCell id="c93" value="auth · student · class · guardian · attendance · leaveRequest · lunch · administrativeRequest · contactBook · accountRequest · admin · notification" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=8;fontStyle=0;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="34" y="686.3" width="524" height="10.4" as="geometry" />
         </mxCell>
         <mxCell id="c94" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;strokeWidth=1;" vertex="1" parent="1">
           <mxGeometry x="48" y="715.8" width="78.7" height="9" as="geometry" />

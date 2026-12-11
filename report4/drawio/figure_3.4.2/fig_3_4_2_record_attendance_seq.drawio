@@ -550,7 +550,7 @@
         <mxCell id="c157" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
           <mxGeometry x="781" y="1282.9" width="112.2" height="16.6" as="geometry" />
         </mxCell>
-        <mxCell id="c158" value="before 08:30 cutoff" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
+        <mxCell id="c158" value="before 08:15 cutoff" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=center;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="780" y="1282.7" width="114.2" height="16.9" as="geometry" />
         </mxCell>
         <mxCell id="c159" value="" style="html=1;rounded=0;edgeStyle=none;strokeColor=#1F1F1F;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;startArrow=none;" edge="1" parent="1">

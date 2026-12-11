@@ -143,7 +143,7 @@ def ellipse_x(y, side):
 
 
 d = Diagram("Figure 1.1.1 Context diagram for SAWP system")
-d.vertex(CX, CY, 2 * RX, 2 * RY, "<b>SAWP</b><br>School Administration and Workflow Platform<br>for Primary Schools",
+d.vertex(CX, CY, 2 * RX, 2 * RY, "<b><font style=\"font-size: 26px;\">SAWP</font></b><br>School Administration and Workflow Platform<br>for Primary Schools",
          f"ellipse;strokeColor={SYSTEM_BORDER};fontSize=15;", fill=SYSTEM_FILL)
 
 

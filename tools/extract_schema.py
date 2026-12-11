@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Extract the physical database schema of SAWP from the EF Core model snapshot of the back end.
 
-The ERDs of Report 3 (report3/data/schema.json) and Report 4 (report4/data/schema.json) are drawn from the JSON
+The one ERD of Reports 3 and 4 (erd/data/schema.json) is drawn from the JSON
 file written by this script, so they match the EF Core model of the app.
 
 Usage:
-    python3 tools/extract_schema.py --backend <path to SAWP.Backend> --out report3/data/schema.json
+    python3 tools/extract_schema.py --backend <path to SAWP.Backend> --out erd/data/schema.json
 
 Only the standard library is used. The script reads, inside the back end folder:
   * Infrastructure/Data/Migrations/ApplicationDbContextModelSnapshot.cs

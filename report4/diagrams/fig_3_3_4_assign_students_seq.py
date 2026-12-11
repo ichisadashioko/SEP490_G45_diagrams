@@ -1,4 +1,9 @@
-"""Figure 3.3.4 - Assign Students to Class and publish the placement (UC-16)."""
+"""Figure 3.3.4 - Assign Students to Class and publish the placement (UC-16).
+
+Target design (user, 11/12/2026): an age that differs from the standard age of the class's grade is a warning, never
+a refusal (BR-79, UC-16 E2): the first save returns the warnings (MSG99 older, MSG324 younger); Office Staff
+acknowledge them and save again, and the audit entry records the acknowledged warnings.
+"""
 from common import out
 from seq_common import new, page, ctl, svc, repo, db
 
@@ -21,7 +26,7 @@ def main():
     sd.ret('svc', 'api', 'RosterStudentItemDto[]')
     sd.ret('api', 'fe', '200 OK')
     sd.call('u', 'fe', 'tick students, save')
-    sd.call('fe', 'api', 'POST /api/classes/{id}/assign-students {studentIds}')
+    sd.call('fe', 'api', 'POST /api/classes/{id}/assign-students {studentIds, ageWarningsAcknowledged}')
     sd.call('api', 'svc', 'AssignStudentsToClassAsync(classId, dto, actor)')
     sd.call('svc', 'repo', 'Classes.GetClassWithDetailsAsync(classId); active assignments in year')
     sd.call('repo', 'db', 'SELECT Classes, ClassAssignments')
@@ -33,8 +38,13 @@ def main():
         sd.ret('svc', 'api', 'Fail(MSG15)')
         a.else_('a student already has an active class in the year (BR-17)')
         sd.ret('svc', 'api', 'Fail(MSG15)')
-        a.else_('valid')
-        sd.call('svc', 'repo', 'add ClassAssignment per student (IsActive, StartDate); SaveChanges; audit')
+        a.else_('an age differs from the standard age of the grade, not yet acknowledged (BR-79)')
+        sd.ret('svc', 'api', 'Warning(MSG99 / MSG324 per student); nothing saved')
+        sd.ret('api', 'fe', '200 OK with the warnings')
+        sd.ret('fe', 'u', 'show the warnings; Office Staff acknowledge and save again')
+        a.else_('valid (any age warning acknowledged)')
+        sd.call('svc', 'repo', 'add ClassAssignment per student (IsActive, StartDate); SaveChanges; '
+                               'audit with the acknowledged age warnings')
         sd.call('repo', 'db', 'INSERT ClassAssignments, AuditLogs')
         sd.ret('db', 'repo', 'ok')
         sd.ret('repo', 'svc', 'saved')

@@ -6,8 +6,8 @@ exports from it, so each directory can be linked from the report on its own (e.g
 
 The figure scripts draw through sawpdraw.core.Canvas. This script swaps in DrawioCanvas, which records the
 same calls as draw.io cells (boxes, ellipses, text, edges with arrowheads) instead of painting pixels, runs
-each fig_*.py unchanged, then lets the draw.io desktop CLI render the PNGs. The ERD (fig_2_1) is built
-natively by export_erd_drawio.py (swimlane tables, edges attached to rows).
+each fig_*.py unchanged, then lets the draw.io desktop CLI render the PNGs. The ERD (Figure 2.1) is not here: it
+is the shared logical ERD of erd/diagrams (also Figure 1.4.6 of Report 3).
 
 Usage: python3 diagrams/export_drawio.py [name-filter] [--no-png]
 Needs Pillow (text metrics) and the draw.io desktop app (`drawio` on PATH) for the PNG step.
@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import common  # noqa: E402
 import sawpdraw.core as core  # noqa: E402
-import sawpdraw.sequence, sawpdraw.classdiag, sawpdraw.erd  # noqa: E402,F401
+import sawpdraw.sequence, sawpdraw.classdiag  # noqa: E402,F401
 from sawpdraw.classdiag import KINDS  # noqa: E402
 
 OUT_DIR = common.SDD_DIR / 'drawio'
@@ -296,7 +296,7 @@ def native_class_render(self, path):
 def install():
     core.Canvas = DrawioCanvas
     sawpdraw.classdiag.ClassDiagram.render = native_class_render
-    for m in (sawpdraw.sequence, sawpdraw.classdiag, sawpdraw.erd):
+    for m in (sawpdraw.sequence, sawpdraw.classdiag):
         m.Canvas = DrawioCanvas
 
     def out(name):                      # figure scripts ask for images/<name>; we want drawio/figure_<n>/<name>
@@ -331,9 +331,7 @@ def main():
     failed = []
     scripts = sorted(p for p in HERE.glob('fig_*.py') if flt in p.name)
     for p in scripts:
-        if p.name == 'fig_2_1_erd.py':
-            p = HERE / 'export_erd_drawio.py'      # native ERD, not the recorded one
-        elif p.name == 'fig_1_2_2_backend_packages.py':
+        if p.name == 'fig_1_2_2_backend_packages.py':
             p = HERE / 'export_backend_packages_drawio.py'   # native draw.io, styled like the team's Figure 1.2.1
         try:
             runpy.run_path(str(p), run_name='__main__')

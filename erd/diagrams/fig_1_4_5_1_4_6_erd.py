@@ -1,8 +1,11 @@
 """Figures 1.4.5 Entity Relationship Diagram (conceptual) and 1.4.6 Logical ERD, generated from the app's schema.
 
+The one ERD of SAWP, shared by Report 3 (Figures 1.4.5 and 1.4.6) and Report 4 (Figure 2.1 Database Design, the
+logical ERD). No report keeps its own schema copy or ERD script.
+
 Input (nothing is placed by hand):
   ../data/schema.json   tables, columns, keys and foreign keys of the app, extracted from the EF Core model snapshot:
-                        python3 tools/extract_schema.py --backend <SAWP.Backend> --out report3/data/schema.json
+                        python3 tools/extract_schema.py --backend <SAWP.Backend> --out erd/data/schema.json
   erd_overlay.py        what the SRS changes on top of it: tables left out, planned entities, feature groups and the
                         relationship names (see its docstring)
 Output: ../figures/fig_1_4_5_conceptual_erd.drawio / .png and ../figures/fig_1_4_6_logical_erd.drawio / .png
@@ -37,12 +40,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import erd_overlay as ov
-from srsdraw import export_png
+
+# The draw.io helpers (export_png) live with the other draw.io figures, in report3/diagrams.
+REPORT3_DIAGRAMS = Path(__file__).resolve().parents[2] / "report3" / "diagrams"
+sys.path.insert(0, str(REPORT3_DIAGRAMS))
+from srsdraw import export_png  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-REPORT = HERE.parent
-SCHEMA = REPORT / "data" / "schema.json"
-FIG = REPORT / "figures"
+ERD_DIR = HERE.parent
+SCHEMA = ERD_DIR / "data" / "schema.json"
+FIG = ERD_DIR / "figures"
 G = 10                      # routing grid
 
 

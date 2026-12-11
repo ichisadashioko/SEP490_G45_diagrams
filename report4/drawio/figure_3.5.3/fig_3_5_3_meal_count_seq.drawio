@@ -562,7 +562,7 @@
         <mxCell id="c155" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
           <mxGeometry x="723" y="546.1" width="89.9" height="16.6" as="geometry" />
         </mxCell>
-        <mxCell id="c156" value="or now ≥ 08:30" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=left;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
+        <mxCell id="c156" value="or now ≥ 08:15" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=left;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
           <mxGeometry x="722" y="545.9" width="91.9" height="16.9" as="geometry" />
         </mxCell>
         <mxCell id="c157" value="" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#1F1F1F;strokeWidth=1.3;" edge="1" parent="1">
@@ -587,10 +587,10 @@
           <mxGeometry x="722" y="1072.2" width="177.2" height="16.9" as="geometry" />
         </mxCell>
         <mxCell id="c161" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
-          <mxGeometry x="723" y="1089" width="180.3" height="16.6" as="geometry" />
+          <mxGeometry x="723" y="1089" width="162.3" height="16.6" as="geometry" />
         </mxCell>
-        <mxCell id="c162" value="per meal type and class; count" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=left;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
-          <mxGeometry x="722" y="1088.8" width="182.3" height="16.9" as="geometry" />
+        <mxCell id="c162" value="per class and in total; count" style="text;html=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;verticalAlign=middle;align=left;spacing=0;spacingLeft=0;spacingRight=0;fontSize=13;fontStyle=0;fontColor=#1F1F1F;" vertex="1" parent="1">
+          <mxGeometry x="722" y="1088.8" width="164.3" height="16.9" as="geometry" />
         </mxCell>
         <mxCell id="c163" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1">
           <mxGeometry x="723" y="1105.6" width="188.3" height="16.6" as="geometry" />

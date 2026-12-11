@@ -26,8 +26,6 @@ def main():
     cd.cls('n', 'Notification', 820, 20, 'entity', color='blue',
            attrs=['+ Id, UserId: int', '+ Title (≤ 200), Content', '+ Type (≤ 50), LinkUrl?',
                   '+ ReferenceKey? (unique per user)', '+ IsRead: bool', '+ CreatedAt: DateTime'])
-    cd.cls('tpl', 'NotificationTemplates', 820, 250, 'constants', color='gray',
-           attrs=['+ Type, Title and Content texts of the built-in events'])
     cd.cls('dto', 'PaginatedResult<NotificationDto>', 420, 420, 'DTO · returned by GetNotifications', color='gray',
            attrs=['+ Items, TotalCount', '+ PageIndex, PageSize'])
     cd.cls('prod', 'Producers (services)', 820, 400, 'writers', color='green',
@@ -47,7 +45,6 @@ def main():
     cd.move('dto', xc, cd.box('ns')['y'])
     cd.move('n', xc, cd.box('repo')['y'])
     cd.move('prod', xc, cd.bottom('n') + 60)
-    cd.move('tpl', cd.box('prod')['x'] - G - cd.box('tpl')['w'], cd.box('prod')['y'])
 
     cd.rel('bell', 'hook', 'dep', None, 't', 'b')
     cd.rel('hook', 'api', 'dep', None, 't', 'b')
@@ -57,7 +54,6 @@ def main():
     cd.rel('ns', 'dto', 'dep', '«create»', 'r', 'l')
     cd.rel('repo', 'n', 'dep', 'reads / updates', 'r', 'l')
     cd.rel('prod', 'n', 'dep', '«create»', 't', 'b')
-    cd.rel('prod', 'tpl', 'dep', None, 'l', 'r')
     cd.render(out('fig_3_7_1_notification_classes.png'))
 
 

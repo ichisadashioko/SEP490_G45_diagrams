@@ -8,11 +8,11 @@ packages to the centre.
 Replaces page "fe package" (id nFfdYR6iat1ABoQXpdM7) of the team's draw.io file. Run after fix_system_archi.py:
 it reads and rewrites SAWP_figures_fixed.drawio (falls back to the original download).
 
-Content comes from sawp-frontend/src (checkout f05a172), following its folders:
+Content comes from sawp-frontend/src (code main 99c39aa, 10/12/2026), following its folders:
   - SAWP (src) contains pages, assets, components, constants, contexts, hooks, layouts, services, styles, types,
     utils and the root files App.tsx / main.tsx (entry point and routes); every folder is one package;
   - only pages is expanded: its folders (AdminPortal, Auth, Dashboard, OfficeStaffPortal, ParentPortal,
-    SchoolBoardPortal, ServiceStaffPortal, SystemPortal, TeacherPortal) are packages inside it, and each one's View
+    SchoolBoardPortal, ServiceStaffPortal, Shared, SystemPortal, TeacherPortal) are packages inside it, and each one's View
     frame lists its page components (file names without "Page.tsx").
 """
 import html
@@ -26,10 +26,13 @@ PNG = HERE / "fig_1_2_1_frontend_packages.png"
 PAGE_ID, PAGE_NAME = "nFfdYR6iat1ABoQXpdM7", "fe package"
 
 PORTALS = [  # (folder, pages) - from sawp-frontend/src/pages
-    ("Auth", ["LoginPage", "ForgotPasswordPage", "SetPasswordPage", "ChangeTemporaryPasswordPage", "ProfilePage"]),
+    ("Auth", ["LoginPage", "ForgotPasswordPage", "SetPasswordPage", "ChangeTemporaryPasswordPage",
+              "ConfirmEmailChangePage", "ProfilePage"]),
     ("Dashboard", ["DashboardPage"]),
-    ("AdminPortal", ["UsersManagementPage", "AccountRequestReviewPage", "SystemConfigPage"]),
-    ("OfficeStaffPortal", ["StudentsPage", "ClassesPage", "AccountRequestsPage", "AdminRequestsManagementPage"]),
+    ("AdminPortal", ["UsersManagementPage", "StaffListPage", "StaffImportPage", "ParentAccountsAdminPage",
+                     "SystemConfigPage"]),
+    ("OfficeStaffPortal", ["StudentsPage", "ClassesPage", "ClassImportPage", "SchoolCalendarPage",
+                           "AccountRequestsPage", "AdminRequestsManagementPage"]),
     ("ParentPortal", ["ChildDashboardPage", "ChildAttendancePage", "LeaveRequestPage", "ParentLunchPage",
                       "AdministrativeRequestsPage", "EContactBookPage"]),
     ("TeacherPortal", ["AttendancePage", "HomeroomRosterPage", "LeaveApprovalPage", "TeacherBoardingPage",
@@ -37,6 +40,7 @@ PORTALS = [  # (folder, pages) - from sawp-frontend/src/pages
     ("SchoolBoardPortal", ["AdministrativeApprovalPage"]),
     ("ServiceStaffPortal", ["MealHeadcountPage"]),
     ("SystemPortal", ["AuditLogsPage"]),
+    ("Shared", ["BroadcastNotificationsPage"]),
 ]
 
 FOLDER = "shape=folder;tabPosition=left;html=1;whiteSpace=wrap;fontStyle=1;"
@@ -108,7 +112,8 @@ def build():
     CW = 240                                  # centre column width
     fh = lambda n_items: 30 + IG + ((n_items + 1) // 2) * (IH + IG) + 5  # noqa: E731
     rows = [("AdminPortal", "ParentPortal"), ("OfficeStaffPortal", "TeacherPortal"),
-            ("SchoolBoardPortal", "ServiceStaffPortal"), ("SystemPortal", "Dashboard")]
+            ("SchoolBoardPortal", "ServiceStaffPortal"), ("SystemPortal", "Dashboard"),
+            ("Shared", None)]          # None: the row has a package on the left side only
     lf = 40
     lu = lf + FW + GAP_FU
     cx0 = lu + UW + GAP_UC
@@ -126,7 +131,10 @@ def build():
     ua = pkg(mid - UW / 2, 40 + auth_h + 40, UW, UH, "Auth", YELLOW)
     arrow(fa, ua, ARROW_BLACK, 0.5, 1, 0.5, 0)
     y0 = 40 + auth_h + 40 + UH + 60
-    row_h = [fh(max(len(pages[a]), len(pages[b]))) for a, b in rows]
+    row_h = []
+    for left_name, right_name in rows:
+        item_counts = [len(pages[name]) for name in (left_name, right_name) if name is not None]
+        row_h.append(fh(max(item_counts)))
     py0, py1 = y0, y0 + sum(row_h) + ROWGAP * (len(rows) - 1)
     pages_pkg = pkg(cx0, py0, CW, py1 - py0, "pages", YELLOW, tab=80)
     arrow(ua, pages_pkg, ARROW_GOLD, 0.5, 1, 0.5, 0)
@@ -134,6 +142,8 @@ def build():
     for (a, b), h in zip(rows, row_h):
         cy = y + h / 2
         for name, xf, xu, left in ((a, lf, lu, True), (b, rf, ru, False)):
+            if name is None:
+                continue
             f = vertex(xf, y, FW, h, "View", FRAME)
             for k, item in enumerate(pages[name]):
                 pkg(xf + IG + (k % 2) * (IW + IG), y + 30 + IG + (k // 2) * (IH + IG), IW, IH, item, GREEN, tab=36)

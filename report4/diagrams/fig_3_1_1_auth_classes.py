@@ -25,7 +25,8 @@ def main():
            ops=['+ GetByEmailWithRolesAsync(email)', '    : User?', '+ GetByIdWithRolesAsync(id): User?'])
     cd.cls('user', 'User', 880, 350, 'entity', color='blue',
            attrs=['+ Id: int', '+ Email: string (sign-in name)', '+ PasswordHash: string (BCrypt)',
-                  '+ FullName: string', '+ PhoneNumber: string?', '+ Status: AccountStatus'])
+                  '+ FullName: string', '+ PhoneNumber: string?', '+ Status: AccountStatus',
+                  '+ IsEnabled: bool (set by the System Administrator)'])
     cd.cls('ur', 'UserRole', 880, 640, 'entity', color='blue', attrs=['+ UserId: int', '+ RoleId: int',
                                                                          '+ AssignedAt: DateTime'])
     cd.cls('role', 'Role', 1130, 640, 'entity', color='blue', attrs=['+ Id: int', '+ Name: string',

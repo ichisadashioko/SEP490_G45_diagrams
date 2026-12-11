@@ -1,4 +1,8 @@
-"""Figure 3.9.1 - E-Contact Book class diagram (UC-61 to UC-64)."""
+"""Figure 3.9.1 - E-Contact Book class diagram (UC-61 to UC-64).
+
+The controller shows who may call what: the homeroom Teacher writes; Parents read their child's class and comment;
+Office Staff and the School Board read the contact book of any class and change nothing (UC-62 A3, UC-63, BR-57).
+"""
 from common import out
 from sawpdraw.classdiag import ClassDiagram
 
@@ -6,13 +10,16 @@ from sawpdraw.classdiag import ClassDiagram
 def main():
     cd = ClassDiagram()
     cd.cls('cc', 'ContactBookController', 20, 20, 'controller', color='orange',
+           attrs=['read: Teacher, Parent, OfficeStaff, SchoolBoard', 'write: homeroom Teacher; comment: Parent',
+                  'OfficeStaff, SchoolBoard: any class, read only'],
            ops=['+ GetPosts(classId) · UploadAttachment(file)', '+ CreatePost · UpdatePost · DeletePost',
                 '+ TogglePin(id) · ToggleCommentsLock(id)', '+ AddComment · DeleteComment · ToggleReaction',
                 '+ GetEvaluationRoster(classId, week)', '+ SaveEvaluation · Finalize · Unlock · FinalizeWeek',
                 '+ GetStudentEvaluations(studentId)', '+ Acknowledge(id, dto)'])
     cd.cls('cs', 'EContactBookService', 450, 20, 'service · IEContactBookService', color='green',
            ops=['+ GetClassPostsAsync(user, classId)', '+ CreateClassPostAsync(teacher, dto)',
-                '+ AddCommentAsync(user, postId, dto)', '+ ToggleReactionAsync(user, postId, type)',
+                '+ AddCommentAsync(user, postId, dto)', '+ DeleteCommentAsync(user, commentId)',
+                '+ ToggleReactionAsync(user, postId, type)',
                 '+ GetClassEvaluationsRosterAsync(teacher, classId, week)',
                 '+ CreateOrUpdateEvaluationAsync(teacher, dto)', '+ FinalizeEvaluationAsync(teacher, id)',
                 '+ AcknowledgeEvaluationAsync(guardian, id, dto)', '+ CanAccessAttachmentAsync(user, path)'])

@@ -1,4 +1,8 @@
-"""Figure 3.6.2 - Submit class transfer or school document request (UC-36, UC-40). Planned."""
+"""Figure 3.6.2 - Submit class transfer or school document request (UC-36, UC-40).
+
+Target design of the SRS (user, 11/12/2026): the supporting files go into RequestAttachments and the first status
+history entry (→ Submitted) into RequestStatusHistories (BR-35), besides the audit entry. The app has neither table yet.
+"""
 from common import out
 from seq_common import new, page, ctl, svc, repo, db
 
@@ -12,9 +16,9 @@ def main():
     repo(sd, 'repo')
     db(sd)
     sd.call('u', 'fe', 'choose child, request type, fill details (+ attachments)')
-    sd.call('fe', 'api', 'POST /api/requests/class-transfer {studentId, toClassId, reason} '
-                         'or POST /api/requests/documents {studentId, documentType, copies, purpose}')
-    sd.call('api', 'eng', 'SubmitClassTransferRequestAsync / SubmitDocumentRequestAsync(userId, dto)')
+    sd.call('fe', 'api', 'POST /api/requests/class-transfer {studentId, toClassId, reason} · …/document '
+                         '{studentId, documentType, copies, purpose} · …/other {studentId, title, content}')
+    sd.call('api', 'eng', 'SubmitClassTransferRequestAsync / SubmitDocumentRequestAsync / SubmitOtherRequestAsync')
     sd.call('eng', 'repo', 'IsGuardianOf(student, user); current class; open requests of the same type')
     sd.call('repo', 'db', 'SELECT StudentGuardians, ClassAssignments, AdministrativeRequests')
     sd.ret('db', 'repo', 'rows')
@@ -25,9 +29,8 @@ def main():
         sd.ret('eng', 'api', 'Fail(MSG01)')
         a.else_('valid')
         sd.call('eng', 'repo', 'BeginTransaction; AdministrativeRequest (RequestNumber, Submitted) + '
-                               'ClassTransferDetail or DocumentRequestDetail')
-        sd.call('eng', 'repo', 'RequestStatusHistory (→ Submitted); RequestAttachments')
-        sd.call('eng', 'repo', 'notify Office Staff (BR-42); audit; Commit')
+                               'ClassTransferDetail or DocumentRequestDetail + RequestAttachments')
+        sd.call('eng', 'repo', 'status history (→ Submitted, BR-35); audit entry; notify Office Staff (BR-42); Commit')
         sd.call('repo', 'db', 'INSERT …')
         sd.ret('db', 'repo', 'committed')
         sd.ret('repo', 'eng', 'request id')

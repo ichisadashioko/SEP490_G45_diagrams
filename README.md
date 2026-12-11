@@ -9,15 +9,17 @@ and its PNG is built from that source. PNG files are build output and are never 
 | Folder | Source | Output |
 | --- | --- | --- |
 | `report2/diagrams/fig_*.py` | Pillow scripts (use `report4/sawpdraw`) | `report2/images/*.png` |
-| `report3/diagrams/fig_*.py` | write `.drawio` via `srsdraw.py`, exported by the draw.io CLI; the ERDs are generated from the app schema (below) | `report3/figures/*.drawio`, `*.png` |
-| `report4/diagrams/fig_*.py` | Pillow scripts (`report4/sawpdraw`); ERD from `report4/data/schema.json` | `report4/images/*.png` |
+| `erd/diagrams/fig_*.py` | the one ERD of SAWP, shared by Report 3 (Figures 1.4.5, 1.4.6) and Report 4 (Figure 2.1), generated from `erd/data/schema.json` (below) | `erd/figures/*.drawio`, `*.svg`, `*.png` |
+| `report3/diagrams/fig_*.py` | write `.drawio` via `srsdraw.py`, exported by the draw.io CLI | `report3/figures/*.drawio`, `*.png` |
+| `report4/diagrams/fig_*.py` | Pillow scripts (`report4/sawpdraw`) | `report4/images/*.png` |
 | `report4/diagrams/export_drawio.py` | the same scripts recorded as draw.io cells | `report4/drawio/figure_<n>/*.drawio`, `*.png` |
-| `report4/live_fig_1_1_1/` | fixes of the team's live draw.io file (Figures 1.1.1 and 1.2.1) | `fig_1_1_1_*.png`, `fig_1_2_1_*.png` |
+| `report4/live_fig_1_1_1/` | fixes of the team's live draw.io file (Figures 1.1.1, 1.1.2 and 1.2.1) | `fig_1_1_1_*.png`, `fig_1_1_2_*.png`, `fig_1_2_1_*.png` |
 
 A `.drawio` or `.svg` file that no script writes is exported on its own by `build.py` (every page of a `.drawio`).
 
-`tools/extract_schema.py` writes the app's database schema (`report3/data/schema.json`, `report4/data/schema.json`)
-from the EF Core model snapshot of `SAWP.Backend` (see "Report 3 ERDs").
+`tools/extract_schema.py` writes the app's database schema (`erd/data/schema.json`) from the EF Core model snapshot
+of `SAWP.Backend` (see "Shared ERD"). There is one snapshot and one ERD for both reports; `build.py report3` and
+`build.py report4` build `erd` first.
 
 ## Diagram rules
 
@@ -66,19 +68,23 @@ python3 build.py --list       # what would run
 
 The PNG files are written next to their sources and copied to `dist/<report>/…`.
 
-## Report 3 ERDs (generated)
+## Shared ERD (generated)
 
-`report3/diagrams/fig_1_4_5_1_4_6_erd.py` draws Figure 1.4.5 (conceptual, Chen) and Figure 1.4.6 (logical, tables
+`erd/` holds the one ERD of SAWP. Report 3 shows it as Figures 1.4.5 (conceptual) and 1.4.6 (logical); Report 4 shows
+the logical ERD as Figure 2.1 Database Design, and its table schemas cover the same tables. No report keeps its own
+schema copy or ERD script.
+
+`erd/diagrams/fig_1_4_5_1_4_6_erd.py` draws Figure 1.4.5 (conceptual, Chen) and Figure 1.4.6 (logical, tables
 with typed columns and crow's feet) without any hand placement:
 
-- **Tables** come from the app: `report3/data/schema.json`, extracted from the EF Core model snapshot. Refresh it
+- **Tables** come from the app: `erd/data/schema.json`, extracted from the EF Core model snapshot. Refresh it
   after a migration, with the path of the app's `SAWP.Backend` folder:
 
   ```bash
-  python3 tools/extract_schema.py --backend <path to SAWP.Backend> --out report3/data/schema.json
+  python3 tools/extract_schema.py --backend <path to SAWP.Backend> --out erd/data/schema.json
   ```
 
-- **SRS overlay** (`report3/diagrams/erd_overlay.py`): tables left out (out of scope), planned entities that the
+- **SRS overlay** (`erd/diagrams/erd_overlay.py`): tables left out (out of scope), planned entities that the
   app does not have yet, the feature group of each table, and the relationship names. A new table in no group stops
   the build. A foreign key to User is drawn only when it has a name there; the others are shown as `→ User` in their
   table.
@@ -91,21 +97,21 @@ with typed columns and crow's feet) without any hand placement:
   table (1.4.6).
 
 ```bash
-python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py           # both figures
-python3 report3/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model only, no figures
+python3 erd/diagrams/fig_1_4_5_1_4_6_erd.py           # both figures
+python3 erd/diagrams/fig_1_4_5_1_4_6_erd.py --check   # model only, no figures
 ```
 
 ### Conceptual ERD in the G81 style (hand-laid SVG)
 
-`report3/diagrams/fig_1_4_5_conceptual_erd_svg.py` draws Figure 1.4.5 as an SVG like the G81 sample: yellow entities,
+`erd/diagrams/fig_1_4_5_conceptual_erd_svg.py` draws Figure 1.4.5 as an SVG like the G81 sample: yellow entities,
 peach relationship diamonds, straight (also diagonal) lines, hubs in the middle. The content comes from the same
 model as above; the placement is set by hand in `POS` (grid cells), with `DIAMOND_AT` to move a diamond along its
 line and `ROUTES` to bend a line that has no clear straight path. A table without a position stops the build, and
-every run reports a line through an entity or a diamond, or diamonds that overlap. Output: `report3/figures/fig_1_4_5_conceptual_erd_g81.svg` (PNG by `build.py`).
+every run reports a line through an entity or a diamond, or diamonds that overlap. Output: `erd/figures/fig_1_4_5_conceptual_erd_g81.svg` (PNG by `build.py`).
 
 ### Logical ERD in the G81 style (SVG)
 
-`report3/diagrams/fig_1_4_6_logical_erd_svg.py` draws Figure 1.4.6 like the G81 sample: rounded tables with a white
+`erd/diagrams/fig_1_4_6_logical_erd_svg.py` draws Figure 1.4.6 like the G81 sample: rounded tables with a white
 body and a header band coloured by feature group (purple accounts, yellow students and guardians, blue years and
 classes, green attendance, orange lunch and boarding, red requests, grey communication), rows `name: TYPE` with
 `PK` / `FK` in bold, and orthogonal crow's-foot lines (`||` one, `o|` zero or one, `o<` zero or many). Content
@@ -119,7 +125,7 @@ named tables, `ANCHOR` fixes where a line meets a table, and `STRAIGHT` lists re
 straight line (the run reports any that is not). Several foreign keys between the same two tables are drawn as one
 line.
 Output:
-`report3/figures/fig_1_4_6_logical_erd_g81.svg` (PNG by `build.py`).
+`erd/figures/fig_1_4_6_logical_erd_g81.svg` (PNG by `build.py`).
 
 ## Report 3 screen layout wireframes (generated)
 

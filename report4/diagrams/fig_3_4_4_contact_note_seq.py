@@ -29,7 +29,7 @@ def main():
         sd.ret('svc', 'api', 'Fail(MSG09 / MSG10 / MSG01)')
         sd.ret('api', 'fe', '409 / 403 / 400')
         a.else_('valid')
-        sd.call('svc', 'repo', 'INSERT AbsenceContactNotes (author, time); audit without the note text (OVR-26)')
+        sd.call('svc', 'repo', 'INSERT AbsenceContactNotes (author, time); audit without the note text')
         sd.call('repo', 'db', 'INSERT AbsenceContactNotes, AuditLogs')
         sd.ret('db', 'repo', 'committed')
         sd.ret('svc', 'api', 'Ok(AbsenceContactNoteDto)')

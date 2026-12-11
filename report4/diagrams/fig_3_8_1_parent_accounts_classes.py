@@ -6,31 +6,31 @@ from sawpdraw.classdiag import ClassDiagram
 def main():
     cd = ClassDiagram()
     cd.cls('ac', 'AccountRequestsController', 20, 20, 'controller', color='orange',
-           ops=['+ GetGuardiansWithoutAccount(search, page)', '+ CheckRows(guardianIds)',
-                '+ Create(SaveAccountRequestDto)', '+ GetMine() · Get(id)', '+ CloseRows(id) · ResubmitRows(id)',
-                '+ ResendActivation(itemId)', '+ CreateEmailChange · ConfirmEmailChange'])
+           ops=['+ GuardiansWithoutAccountPaged(search, page)', '+ Check(guardianIds)',
+                '+ Create(CreateParentAccountsDto)', '+ ResendActivation(itemId)', '+ CreatedPaged(search, page)',
+                '+ GuardiansWithAccountPaged(search, page)', '+ ChangeParentEmail(ChangeParentEmailDto)'])
     cd.cls('as', 'AccountRequestService', 450, 20, 'service · IAccountRequestService', color='green',
-           ops=['+ GetGuardiansWithoutAccountAsync(search)', '+ CheckRowsAsync(guardianIds)',
-                '+ CreateRequestAsync(user, dto)', '+ ResendActivationAsync(user, itemId, dto)',
-                '+ CreateEmailChangeRequestAsync(staff, dto)', '+ ResendEmailChangeLinkAsync(...)'])
+           ops=['+ GetGuardiansWithoutAccountPagedAsync(search)', '+ CheckRowsAsync(guardianIds)',
+                '+ CreateParentAccountsAsync(staff, dto)', '+ ResendActivationAsync(user, itemId, dto)',
+                '+ GetCreatedAccountsPagedAsync(createdBy?, search)', '+ ChangeParentEmailAsync(staff, dto)'])
     cd.cls('link', 'AccountLinkService', 450, 330, 'service · IAccountLinkService', color='green',
-           ops=['+ IssueActivationLinkAsync(user)', '+ CheckLinkAsync(rawToken)', '+ UseLinkAsync(rawToken)'])
+           ops=['+ IssueAsync(user, purpose, newEmail?)', '+ FindUsableAsync(rawToken)',
+                '+ SendActivationLinkAsync(user)', '+ SendEmailChangeLinkAsync(user, newEmail)',
+                '+ SendEmailChangedNoticeAsync(user, oldEmail, at)'])
     cd.cls('mail', 'IEmailService', 880, 330, 'interface · infrastructure', color='purple',
            ops=['+ SendAsync(to, subject, body)'])
     cd.cls('audit', 'IAuditService', 880, 20, 'interface', color='purple', ops=['+ LogActionAsync(...)'])
     cd.cls('req', 'AccountRequest', 20, 620, 'entity', color='blue',
-           attrs=['+ RequestedByUserId: int', '+ Status: AccountRequestStatus', '+ CreatedAt, CompletedAt?'])
+           attrs=['+ CreatedByUserId: int', '+ Source: AccountRequestSource', '+ SourceReference?', '+ CreatedAt'])
     cd.cls('item', 'AccountRequestItem', 340, 620, 'entity', color='blue',
-           attrs=['+ AccountRequestId, GuardianId: int', '+ Email · CheckResult', '+ Status · Reason?',
+           attrs=['+ AccountRequestId, GuardianId: int', '+ Email · CheckResult?', '+ Status · Reason?',
                   '+ CreatedUserId: int?'])
     cd.cls('g', 'Guardian', 660, 620, 'entity', color='blue',
            attrs=['+ FullName, Phone, Email', '+ UserId: int? (the account)'])
     cd.cls('tok', 'VerificationToken', 880, 620, 'entity', color='blue',
-           attrs=['+ UserId · Purpose', '+ TokenHash · ExpiresAt · UsedAt?'])
+           attrs=['+ UserId · Purpose', '+ NewEmail? (e-mail change)', '+ TokenHash · ExpiresAt · UsedAt?'])
     cd.cls('u', 'User', 660, 850, 'entity', color='blue',
-           attrs=['+ Email · Status: AccountStatus', '+ MustChangePassword · SessionVersion'])
-    cd.cls('ecr', 'EmailChangeRequest', 20, 850, 'entity', color='blue',
-           attrs=['+ UserId · NewEmail', '+ Status: EmailChangeRequestStatus'])
+           attrs=['+ Email · Status: AccountStatus · IsEnabled', '+ MustChangePassword · SessionVersion'])
 
     G = 90
     cd.move('ac', 20, 20)
@@ -44,7 +44,6 @@ def main():
     cd.move('g', cd.right('item') + G, y1)
     cd.move('tok', cd.right('g') + G, y1)
     y2 = cd.bottom('item') + 70
-    cd.move('ecr', 20, y2)
     cd.move('u', cd.box('g')['x'], y2)
 
     cd.rel('ac', 'as', 'dep', '«use»', at=70)
@@ -54,7 +53,7 @@ def main():
     cd.rel('req', 'item', 'comp', None, 'r', 'l', ma='1', mb='1..*')
     cd.rel('item', 'g', 'assoc', None, 'r', 'l', ma='0..*', mb='1')
     cd.rel('g', 'u', 'assoc', 'account', 'b', 't', ma='0..1', mb='0..1')
-    cd.rel('ecr', 'u', 'assoc', None, 'r', 'l', ma='0..*', mb='1')
+    cd.rel('tok', 'u', 'assoc', None, 'b', 'r', ma='0..*', mb='1')
     cd.render(out('fig_3_8_1_parent_accounts_classes.png'))
 
 

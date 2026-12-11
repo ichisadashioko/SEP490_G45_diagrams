@@ -35,7 +35,12 @@
     "20261206030839_RemoveGuardianIdentityCardNumber",
     "20261208041500_StudentGuardianContactOrder",
     "20261208120000_RemoveUsername",
-    "20261208152417_SimplifyLunchToOneMeal"
+    "20261208152417_SimplifyLunchToOneMeal",
+    "20261210120000_CreateParentAccountsDirectly",
+    "20261210160000_DropEmailChangeRequests",
+    "20261210200000_RemoveUnusedTablesAndClassRoom",
+    "20261210230000_StudentHistoryRestrictAndOptionalStaffFields",
+    "20261211090000_OneRolePerAccount"
   ],
   "tables": [
     {
@@ -206,31 +211,7 @@
           "identity": true
         },
         {
-          "name": "Title",
-          "clr": "string",
-          "type": "nvarchar(200)",
-          "nullable": false,
-          "max_length": 200,
-          "identity": false
-        },
-        {
-          "name": "Reason",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "Note",
-          "clr": "string",
-          "type": "nvarchar(1000)",
-          "nullable": true,
-          "max_length": 1000,
-          "identity": false
-        },
-        {
-          "name": "RequestedByUserId",
+          "name": "CreatedByUserId",
           "clr": "int",
           "type": "int",
           "nullable": false,
@@ -254,42 +235,10 @@
           "identity": false
         },
         {
-          "name": "FollowsUpRequestId",
-          "clr": "int",
-          "type": "int",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "Status",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
           "name": "CreatedAt",
           "clr": "DateTime",
           "type": "datetime2",
           "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "SubmittedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "CompletedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": true,
           "max_length": null,
           "identity": false
         }
@@ -300,21 +249,7 @@
       "indexes": [
         {
           "columns": [
-            "FollowsUpRequestId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "RequestedByUserId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "Status"
+            "CreatedByUserId"
           ],
           "unique": false,
           "filter": null
@@ -322,22 +257,11 @@
       ],
       "fks": [
         {
-          "column": "FollowsUpRequestId",
-          "ref_entity": "AccountRequest",
-          "ref_table": "AccountRequests",
-          "ref_column": "Id",
-          "navigation": "FollowsUpRequest",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": false
-        },
-        {
-          "column": "RequestedByUserId",
+          "column": "CreatedByUserId",
           "ref_entity": "User",
           "ref_table": "Users",
           "ref_column": "Id",
-          "navigation": "RequestedByUser",
+          "navigation": "CreatedByUser",
           "inverse": null,
           "cardinality": "many-to-one",
           "on_delete": "Restrict",
@@ -412,22 +336,6 @@
           "nullable": true,
           "max_length": null,
           "identity": false
-        },
-        {
-          "name": "DecidedByUserId",
-          "clr": "int",
-          "type": "int",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "DecidedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
         }
       ],
       "pk": [
@@ -437,13 +345,6 @@
         {
           "columns": [
             "CreatedUserId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "DecidedByUserId"
           ],
           "unique": false,
           "filter": null
@@ -482,17 +383,6 @@
           "ref_table": "Users",
           "ref_column": "Id",
           "navigation": "CreatedUser",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": false
-        },
-        {
-          "column": "DecidedByUserId",
-          "ref_entity": "User",
-          "ref_table": "Users",
-          "ref_column": "Id",
-          "navigation": "DecidedByUser",
           "inverse": null,
           "cardinality": "many-to-one",
           "on_delete": "Restrict",
@@ -719,7 +609,7 @@
           "navigation": "Student",
           "inverse": "AdministrativeRequests",
           "cardinality": "many-to-one",
-          "on_delete": "SetNull",
+          "on_delete": "Restrict",
           "required": false
         }
       ]
@@ -1092,7 +982,7 @@
           "navigation": "Student",
           "inverse": "AttendanceRecords",
           "cardinality": "many-to-one",
-          "on_delete": "Cascade",
+          "on_delete": "Restrict",
           "required": true
         },
         {
@@ -1229,137 +1119,6 @@
       ]
     },
     {
-      "entity": "BoardingIncident",
-      "table": "BoardingIncidents",
-      "columns": [
-        {
-          "name": "Id",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": true
-        },
-        {
-          "name": "StudentId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "ClassId",
-          "clr": "int",
-          "type": "int",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "Date",
-          "clr": "DateTime",
-          "type": "date",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "IncidentType",
-          "clr": "string",
-          "type": "nvarchar(50)",
-          "nullable": false,
-          "max_length": 50,
-          "identity": false
-        },
-        {
-          "name": "Note",
-          "clr": "string",
-          "type": "nvarchar(1000)",
-          "nullable": false,
-          "max_length": 1000,
-          "identity": false
-        },
-        {
-          "name": "RecordedByUserId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "CreatedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        }
-      ],
-      "pk": [
-        "Id"
-      ],
-      "indexes": [
-        {
-          "columns": [
-            "ClassId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "RecordedByUserId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "StudentId"
-          ],
-          "unique": false,
-          "filter": null
-        }
-      ],
-      "fks": [
-        {
-          "column": "ClassId",
-          "ref_entity": "Class",
-          "ref_table": "Classes",
-          "ref_column": "Id",
-          "navigation": "Class",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "SetNull",
-          "required": false
-        },
-        {
-          "column": "RecordedByUserId",
-          "ref_entity": "User",
-          "ref_table": "Users",
-          "ref_column": "Id",
-          "navigation": "RecordedByUser",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": true
-        },
-        {
-          "column": "StudentId",
-          "ref_entity": "Student",
-          "ref_table": "Students",
-          "ref_column": "Id",
-          "navigation": "Student",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Cascade",
-          "required": true
-        }
-      ]
-    },
-    {
       "entity": "Class",
       "table": "Classes",
       "columns": [
@@ -1401,14 +1160,6 @@
           "type": "int",
           "nullable": false,
           "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "RoomNumber",
-          "clr": "string",
-          "type": "nvarchar(50)",
-          "nullable": true,
-          "max_length": 50,
           "identity": false
         },
         {
@@ -1621,7 +1372,7 @@
           "navigation": "Student",
           "inverse": "ClassAssignments",
           "cardinality": "many-to-one",
-          "on_delete": "Cascade",
+          "on_delete": "Restrict",
           "required": true
         }
       ]
@@ -1760,157 +1511,6 @@
           "inverse": null,
           "cardinality": "many-to-one",
           "on_delete": "Cascade",
-          "required": true
-        }
-      ]
-    },
-    {
-      "entity": "ClassSchedule",
-      "table": "ClassSchedules",
-      "columns": [
-        {
-          "name": "Id",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": true
-        },
-        {
-          "name": "ClassId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "SchoolYearId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "DayOfWeek",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "Period",
-          "clr": "byte",
-          "type": "tinyint",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "Subject",
-          "clr": "string",
-          "type": "nvarchar(100)",
-          "nullable": false,
-          "max_length": 100,
-          "identity": false
-        },
-        {
-          "name": "TeacherStaffId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "EffectiveFrom",
-          "clr": "DateTime",
-          "type": "date",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "EffectiveTo",
-          "clr": "DateTime",
-          "type": "date",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "IsActive",
-          "clr": "bool",
-          "type": "bit",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        }
-      ],
-      "pk": [
-        "Id"
-      ],
-      "indexes": [
-        {
-          "columns": [
-            "SchoolYearId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "TeacherStaffId",
-            "DayOfWeek"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "ClassId",
-            "DayOfWeek",
-            "Period",
-            "EffectiveFrom"
-          ],
-          "unique": true,
-          "filter": null
-        }
-      ],
-      "fks": [
-        {
-          "column": "ClassId",
-          "ref_entity": "Class",
-          "ref_table": "Classes",
-          "ref_column": "Id",
-          "navigation": "Class",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": true
-        },
-        {
-          "column": "SchoolYearId",
-          "ref_entity": "SchoolYear",
-          "ref_table": "SchoolYears",
-          "ref_column": "Id",
-          "navigation": "SchoolYear",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": true
-        },
-        {
-          "column": "TeacherStaffId",
-          "ref_entity": "StaffProfile",
-          "ref_table": "StaffProfiles",
-          "ref_column": "Id",
-          "navigation": "TeacherStaff",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
           "required": true
         }
       ]
@@ -2252,203 +1852,6 @@
           "inverse": "DocumentRequestDetail",
           "cardinality": "one-to-one",
           "on_delete": "Cascade",
-          "required": true
-        }
-      ]
-    },
-    {
-      "entity": "EmailChangeRequest",
-      "table": "EmailChangeRequests",
-      "columns": [
-        {
-          "name": "Id",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": true
-        },
-        {
-          "name": "TargetUserId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "GuardianId",
-          "clr": "int",
-          "type": "int",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "OldEmail",
-          "clr": "string",
-          "type": "nvarchar(256)",
-          "nullable": false,
-          "max_length": 256,
-          "identity": false
-        },
-        {
-          "name": "NewEmail",
-          "clr": "string",
-          "type": "nvarchar(256)",
-          "nullable": false,
-          "max_length": 256,
-          "identity": false
-        },
-        {
-          "name": "Reason",
-          "clr": "string",
-          "type": "nvarchar(500)",
-          "nullable": false,
-          "max_length": 500,
-          "identity": false
-        },
-        {
-          "name": "Status",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "RequestedByUserId",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "ReviewedByUserId",
-          "clr": "int",
-          "type": "int",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "ReviewNote",
-          "clr": "string",
-          "type": "nvarchar(500)",
-          "nullable": true,
-          "max_length": 500,
-          "identity": false
-        },
-        {
-          "name": "CreatedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "ReviewedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "CompletedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": true,
-          "max_length": null,
-          "identity": false
-        }
-      ],
-      "pk": [
-        "Id"
-      ],
-      "indexes": [
-        {
-          "columns": [
-            "GuardianId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "RequestedByUserId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "ReviewedByUserId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "TargetUserId"
-          ],
-          "unique": false,
-          "filter": null
-        },
-        {
-          "columns": [
-            "Status",
-            "CreatedAt"
-          ],
-          "unique": false,
-          "filter": null
-        }
-      ],
-      "fks": [
-        {
-          "column": "GuardianId",
-          "ref_entity": "Guardian",
-          "ref_table": "Guardians",
-          "ref_column": "Id",
-          "navigation": "Guardian",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "SetNull",
-          "required": false
-        },
-        {
-          "column": "RequestedByUserId",
-          "ref_entity": "User",
-          "ref_table": "Users",
-          "ref_column": "Id",
-          "navigation": "RequestedByUser",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": true
-        },
-        {
-          "column": "ReviewedByUserId",
-          "ref_entity": "User",
-          "ref_table": "Users",
-          "ref_column": "Id",
-          "navigation": "ReviewedByUser",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
-          "required": false
-        },
-        {
-          "column": "TargetUserId",
-          "ref_entity": "User",
-          "ref_table": "Users",
-          "ref_column": "Id",
-          "navigation": "TargetUser",
-          "inverse": null,
-          "cardinality": "many-to-one",
-          "on_delete": "Restrict",
           "required": true
         }
       ]
@@ -2877,7 +2280,7 @@
           "navigation": "Student",
           "inverse": "LunchRegistrations",
           "cardinality": "many-to-one",
-          "on_delete": "Cascade",
+          "on_delete": "Restrict",
           "required": true
         }
       ]
@@ -3158,73 +2561,6 @@
           "required": true
         }
       ]
-    },
-    {
-      "entity": "NotificationTemplate",
-      "table": "NotificationTemplates",
-      "columns": [
-        {
-          "name": "Id",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": true
-        },
-        {
-          "name": "BodyTemplate",
-          "clr": "string",
-          "type": "nvarchar(1000)",
-          "nullable": false,
-          "max_length": 1000,
-          "identity": false
-        },
-        {
-          "name": "Code",
-          "clr": "string",
-          "type": "nvarchar(80)",
-          "nullable": false,
-          "max_length": 80,
-          "identity": false
-        },
-        {
-          "name": "IsActive",
-          "clr": "bool",
-          "type": "bit",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "TitleTemplate",
-          "clr": "string",
-          "type": "nvarchar(200)",
-          "nullable": false,
-          "max_length": 200,
-          "identity": false
-        },
-        {
-          "name": "UpdatedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        }
-      ],
-      "pk": [
-        "Id"
-      ],
-      "indexes": [
-        {
-          "columns": [
-            "Code"
-          ],
-          "unique": true,
-          "filter": null
-        }
-      ],
-      "fks": []
     },
     {
       "entity": "Permission",
@@ -3553,82 +2889,6 @@
       ]
     },
     {
-      "entity": "ReferenceItem",
-      "table": "ReferenceItems",
-      "columns": [
-        {
-          "name": "Id",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": true
-        },
-        {
-          "name": "Category",
-          "clr": "string",
-          "type": "nvarchar(80)",
-          "nullable": false,
-          "max_length": 80,
-          "identity": false
-        },
-        {
-          "name": "Code",
-          "clr": "string",
-          "type": "nvarchar(80)",
-          "nullable": false,
-          "max_length": 80,
-          "identity": false
-        },
-        {
-          "name": "IsActive",
-          "clr": "bool",
-          "type": "bit",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "Label",
-          "clr": "string",
-          "type": "nvarchar(200)",
-          "nullable": false,
-          "max_length": 200,
-          "identity": false
-        },
-        {
-          "name": "SortOrder",
-          "clr": "int",
-          "type": "int",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        },
-        {
-          "name": "UpdatedAt",
-          "clr": "DateTime",
-          "type": "datetime2",
-          "nullable": false,
-          "max_length": null,
-          "identity": false
-        }
-      ],
-      "pk": [
-        "Id"
-      ],
-      "indexes": [
-        {
-          "columns": [
-            "Category",
-            "Code"
-          ],
-          "unique": true,
-          "filter": null
-        }
-      ],
-      "fks": []
-    },
-    {
       "entity": "Role",
       "table": "Roles",
       "columns": [
@@ -3917,7 +3177,7 @@
           "name": "StaffCode",
           "clr": "string",
           "type": "nvarchar(50)",
-          "nullable": false,
+          "nullable": true,
           "max_length": 50,
           "identity": false
         },
@@ -3925,7 +3185,7 @@
           "name": "Position",
           "clr": "string",
           "type": "nvarchar(100)",
-          "nullable": false,
+          "nullable": true,
           "max_length": 100,
           "identity": false
         },
@@ -3933,7 +3193,7 @@
           "name": "Department",
           "clr": "string",
           "type": "nvarchar(100)",
-          "nullable": false,
+          "nullable": true,
           "max_length": 100,
           "identity": false
         },
@@ -3963,7 +3223,7 @@
             "StaffCode"
           ],
           "unique": true,
-          "filter": null
+          "filter": "[StaffCode] IS NOT NULL"
         },
         {
           "columns": [
@@ -4375,7 +3635,7 @@
           "navigation": "Student",
           "inverse": null,
           "cardinality": "many-to-one",
-          "on_delete": "Cascade",
+          "on_delete": "Restrict",
           "required": true
         },
         {
@@ -4651,6 +3911,13 @@
             "RoleId"
           ],
           "unique": false,
+          "filter": null
+        },
+        {
+          "columns": [
+            "UserId"
+          ],
+          "unique": true,
           "filter": null
         }
       ],
@@ -4969,20 +4236,6 @@
     }
   ],
   "enums": {
-    "AccountRequestReason": [
-      {
-        "name": "NewSchoolYearIntake",
-        "value": 1
-      },
-      {
-        "name": "AdditionalGuardian",
-        "value": 2
-      },
-      {
-        "name": "Correction",
-        "value": 3
-      }
-    ],
     "AccountRequestSource": [
       {
         "name": "Manual",
@@ -4993,41 +4246,7 @@
         "value": 2
       }
     ],
-    "AccountRequestStatus": [
-      {
-        "name": "Draft",
-        "value": 1
-      },
-      {
-        "name": "Submitted",
-        "value": 2
-      },
-      {
-        "name": "InReview",
-        "value": 3
-      },
-      {
-        "name": "Completed",
-        "value": 4
-      },
-      {
-        "name": "PartlyCompleted",
-        "value": 5
-      },
-      {
-        "name": "Rejected",
-        "value": 6
-      },
-      {
-        "name": "Closed",
-        "value": 7
-      }
-    ],
     "AccountRequestItemStatus": [
-      {
-        "name": "Waiting",
-        "value": 1
-      },
       {
         "name": "AccountCreated",
         "value": 2
@@ -5037,16 +4256,8 @@
         "value": 3
       },
       {
-        "name": "Rejected",
-        "value": 4
-      },
-      {
-        "name": "Failed",
+        "name": "NotCreated",
         "value": 5
-      },
-      {
-        "name": "Closed",
-        "value": 6
       },
       {
         "name": "EmailFailed",
@@ -5061,10 +4272,6 @@
       {
         "name": "AlreadyHasAccount",
         "value": 2
-      },
-      {
-        "name": "InOpenRequest",
-        "value": 3
       },
       {
         "name": "MissingEmail",
@@ -5085,6 +4292,10 @@
       {
         "name": "DuplicateInRequest",
         "value": 8
+      },
+      {
+        "name": "NoManagedStudent",
+        "value": 9
       }
     ],
     "AccountStatus": [
@@ -5176,28 +4387,6 @@
       },
       {
         "name": "Dessert",
-        "value": 5
-      }
-    ],
-    "EmailChangeRequestStatus": [
-      {
-        "name": "Pending",
-        "value": 1
-      },
-      {
-        "name": "Approved",
-        "value": 2
-      },
-      {
-        "name": "Rejected",
-        "value": 3
-      },
-      {
-        "name": "Completed",
-        "value": 4
-      },
-      {
-        "name": "EmailFailed",
         "value": 5
       }
     ],

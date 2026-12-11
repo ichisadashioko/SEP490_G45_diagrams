@@ -26,11 +26,6 @@ EXCLUDE = {
     "LunchServiceDayDish": "menus and dishes: no use case in the SRS",
     "WeeklyMenuTemplate": "menus and dishes: no use case in the SRS",
     "WeeklyMenuTemplateItem": "menus and dishes: no use case in the SRS",
-    "EmailChangeRequest": "the team's administrator review of a Parent's email change: not decided",
-    "ClassSchedule": "no class timetables in SAWP (OVR-28)",
-    "ReferenceItem": "no reference data use case (OVR-29)",
-    "NotificationTemplate": "no notification template use case (OVR-29)",
-    "BoardingIncident": "no use case; meal and rest supervision out of scope (1.1); unused by the app since 22/11 (OVR-41)",
 }
 DROP_COLUMNS = {
     "User": {"Username": "sign in by email, no username (OVR-09, BR-01)"},
@@ -88,10 +83,9 @@ VERBS = {
     ("AuditLog", "UserId"): "records",
     ("StaffProfile", "UserId"): "is",
     ("Guardian", "UserId"): "is",
-    ("AccountRequest", "RequestedByUserId"): "sends",
-    ("AccountRequest", "FollowsUpRequestId"): "resubmit",      # a follow-up request resubmits rejected rows (UC-67 A2)
+    ("AccountRequest", "CreatedByUserId"): "creates",          # Office Staff create Parent accounts directly (UC-67)
     ("AccountRequestItem", "AccountRequestId"): "contains",
-    ("AccountRequestItem", "GuardianId"): "asks for",
+    ("AccountRequestItem", "GuardianId"): "is for",
     ("StudentGuardian", "GuardianId"): "links",
     ("StudentGuardian", "StudentId"): "links",
     ("SchoolCalendarDay", "SchoolYearId"): "contains",

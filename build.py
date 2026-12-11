@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build every diagram of Reports 2, 3 and 4 into PNG files, then collect them in dist/.
 
+The ERD is shared: erd/ holds the one schema snapshot and the conceptual and logical ERD scripts, used by Report 3
+(Figures 1.4.5, 1.4.6) and Report 4 (Figure 2.1). Building report3 or report4 builds erd first.
+
 Each diagram is built the way its source needs:
 
 - Python script: run it. Report 2 and Report 4 scripts draw with Pillow (report4/sawpdraw); Report 3 scripts write
@@ -18,7 +21,8 @@ uploads dist/ as an artifact.
 
 Usage:
     python3 build.py                  # everything
-    python3 build.py report3          # one report (report2, report3, report4)
+    python3 build.py report3          # one report (report2, report3, report4) and the erd it uses
+    python3 build.py erd              # the shared ERD only
     python3 build.py --list           # show what would run
 
 Needs: Python 3 with Pillow (requirements.txt), the draw.io desktop app as `drawio` on PATH, rsvg-convert (only
@@ -40,6 +44,7 @@ DIST = ROOT / "dist"
 
 # Generators per report, in the order they must run. Globs are relative to ROOT.
 GENERATORS = {
+    "erd": ["erd/diagrams/fig_*.py"],                    # shared by Report 3 and Report 4
     "report2": ["report2/diagrams/fig_*.py"],
     "report3": ["report3/diagrams/fig_*.py"],
     "report4": [
@@ -47,10 +52,14 @@ GENERATORS = {
         "report4/diagrams/export_drawio.py",            # editable .drawio + PNG -> report4/drawio/figure_<n>/
         "report4/live_fig_1_1_1/fix_system_archi.py",   # team's live Figure 1.1.1, fixed
         "report4/live_fig_1_1_1/fix_fe_package.py",     # team's live Figure 1.2.1, redrawn (after the one above)
+        "report4/live_fig_1_1_1/fix_software_archi.py", # team's live Figure 1.1.2, texts updated (after the two above)
     ],
 }
+# Builds that a report needs first: the shared ERD.
+NEEDS = {"report3": ["erd"], "report4": ["erd"]}
 # .drawio files that a generator writes, or that are inputs kept as a record: never exported on their own.
 NO_EXPORT = [
+    "erd/figures/*.drawio",              # written and exported by erd/diagrams
     "report3/figures/*.drawio",          # written and exported by report3/diagrams
     "report4/drawio/**/*.drawio",        # written and exported by export_drawio.py
     "report4/live_fig_1_1_1/*.drawio",   # original download (record) and the fixed file (pages exported by the fixes)
@@ -106,13 +115,20 @@ def standalone(report, suffix):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("reports", nargs="*", metavar="REPORT", help="report2, report3 or report4 (default: all)")
+    ap.add_argument("reports", nargs="*", metavar="REPORT", help="erd, report2, report3 or report4 (default: all)")
     ap.add_argument("--list", action="store_true", help="list the steps without running them")
     args = ap.parse_args()
     bad = [r for r in args.reports if r not in GENERATORS]
     if bad:
         ap.error(f"unknown report(s): {', '.join(bad)}; choose from {', '.join(GENERATORS)}")
-    reports = args.reports or list(GENERATORS)
+    requested = args.reports or list(GENERATORS)
+    reports = []
+    for rep in requested:
+        for needed in NEEDS.get(rep, []):
+            if needed not in reports:
+                reports.append(needed)
+        if rep not in reports:
+            reports.append(rep)
     ok = True
     for rep in reports:
         print(f"== {rep}", flush=True)
